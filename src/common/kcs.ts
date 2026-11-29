@@ -342,30 +342,6 @@ export const isShipUnique = (backs: ApiShipBacks): boolean => {
   return backs >= ApiShipBacks.unique1
 }
 
-export const GoeiKuuboIds: number[] = [
-  380, // taiyou kai
-  381, // sinyou kai
-  382, // unnyou kai
-  396, // Gambier Bay kai
-  526, // taiyou
-  529, // taiyou kaini
-  534, // sinyou
-  536, // sinyou kaini
-  544, // Gambier Bay
-  560, // zuihoukaini otu
-  707, // Gambier Bay Mk.II
-  883, // ryuuhou kaini bo
-  884, // unnyou
-  888, // ryuuhou kaini
-  889, // unnyoukaini
-  925, // Langley
-  930, // Langley kai
-  1023, // Independence
-  1028, // Independence kai
-  1036, // Independence Flight II
-
-]
-
 export const TokumukanIds: number[] = [
   645, // souya
   650, // souya
@@ -5920,7 +5896,7 @@ export class KcsUtil {
    * @returns
    */
   public static isGoeiKuubo(mst: MstShip): boolean {
-    return GoeiKuuboIds.some((el) => mst.api_id === el)
+    return mst.api_stype === ApiShipType.kei_kuubo && (mst.api_tais?.[0] ?? 0) > 0
   }
 
   /**
@@ -6118,6 +6094,7 @@ export interface MstShip extends MstShipBase {
   readonly api_houg: number[]
   readonly api_raig: number[]
   readonly api_tyku: number[]
+  readonly api_tais?: number[]
   readonly api_luck: number[]
   readonly api_leng: ApiRange
   readonly api_maxeq: number[]
