@@ -17,5 +17,21 @@
   "area3": "북방해역",
   "area4": "서방해역",
   "area5": "남방해역",
-  "area6": "남서해역"
+  "area6": "남서해역",
+  "firepower": "화력",
+  "armor": "장갑",
+  "torpedo": "뇌장",
+  "antiAir": "대공",
+  "antiSubmarine": "대잠",
+  "lineOfSight": "색적",
+  "luck": "운",
+  "equip": "장비",
+  "battleshipClass": "전함급",
+  "aircraftCarrier": "항공모함",
+  "heavyCruiserClass": "중순급",
+  "lightCruiserClass": "경순급",
+  "destroyer": "구축함",
+  "coastalDefenseShip": "해방함",
+  "submarine": "잠수함",
+  "auxiliaryShips": "보조 함정"
 }

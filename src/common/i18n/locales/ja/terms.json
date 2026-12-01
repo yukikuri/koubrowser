@@ -17,5 +17,21 @@
   "area3": "北方海域",
   "area4": "西方海域",
   "area5": "南方海域",
-  "area6": "南西海域"
+  "area6": "南西海域",
+  "firepower": "火力",
+  "armor": "装甲",
+  "torpedo": "雷装",
+  "antiAir": "対空",
+  "antiSubmarine": "対潜",
+  "lineOfSight": "索敵",
+  "luck": "運",
+  "equip": "装備",
+  "battleshipClass": "戦艦級",
+  "aircraftCarrier": "航空母艦",
+  "heavyCruiserClass": "重巡級",
+  "lightCruiserClass": "軽巡級",
+  "destroyer": "駆逐艦",
+  "coastalDefenseShip": "海防艦",
+  "submarine": "潜水艦",
+  "auxiliaryShips": "補助艦艇"
 }

@@ -126,5 +126,23 @@
     "onExpedition": "원정 중",
     "thirdFleet": "제3함대",
     "fourthFleet": "제4함대"
+  },
+  "shipList": {
+    "sallyTag": "딱지",
+    "empty": "해당 함선을 찾을 수 없습니다",
+    "typeCounts": "전:{0} 항:{1} 중:{2} 경:{3} 구:{4} 해방:{5} 잠:{6} 보급:{7}",
+    "battleshipCount": "전:{0} ",
+    "carrierCount": "항:{0} ",
+    "heavyCruiserCount": "중:{0} ",
+    "lightCruiserCount": "경:{0} ",
+    "destroyerCount": "구:{0} ",
+    "coastalDefenseCount": "해방:{0} ",
+    "submarineCount": "잠:{0} ",
+    "auxiliaryCount": "보급:{0} ",
+    "keywordPlaceholder": "함선명·장비 입력",
+    "clearFilters": "조건 초기화",
+    "internalId": "내부 ID: ",
+    "shipName": "함선명",
+    "shipCount": "함선 수:"
   }
 }

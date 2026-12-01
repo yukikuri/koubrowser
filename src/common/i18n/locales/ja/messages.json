@@ -126,5 +126,23 @@
     "onExpedition": "遠征中",
     "thirdFleet": "第三艦隊",
     "fourthFleet": "第四艦隊"
+  },
+  "shipList": {
+    "sallyTag": "札",
+    "empty": "該当する艦船が見つかりません",
+    "typeCounts": "戦:{0} 空:{1} 重:{2} 軽:{3} 駆:{4} 海防:{5} 潜:{6} 補:{7}",
+    "battleshipCount": "戦:{0} ",
+    "carrierCount": "空:{0} ",
+    "heavyCruiserCount": "重:{0} ",
+    "lightCruiserCount": "軽:{0} ",
+    "destroyerCount": "駆:{0} ",
+    "coastalDefenseCount": "海防:{0} ",
+    "submarineCount": "潜:{0} ",
+    "auxiliaryCount": "補:{0} ",
+    "keywordPlaceholder": "艦名・装備を入力",
+    "clearFilters": "条件クリア",
+    "internalId": "内部ID: ",
+    "shipName": "艦名",
+    "shipCount": "艦船数："
   }
 }

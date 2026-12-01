@@ -29,7 +29,7 @@ interface ShipInfoData  {
 }
 
 const getSallyAreaText = (data: ShipInfoData): string => {
-  return data.api.api_sally_area ? t('札')+data.api.api_sally_area : '-'
+  return data.api.api_sally_area ? t('shipList.sallyTag')+data.api.api_sally_area : '-'
 }
 
 const getTypeName = (data: ShipInfoData): string => {
@@ -168,7 +168,7 @@ function onFilterClear(): void {
   debouncedKeyword.value = ''
 }
 
-const emptyText = t('該当する艦船が見つかりません');
+const emptyText = computed(() => t('shipList.empty'));
 
 const getFilterType = (): ApiShipType[] => {
   const types: ApiShipType[] = []
@@ -334,33 +334,33 @@ const filteredByTypeCount = computed<string>(() => {
   })
 
   if (filterTypes.length === 0) {
-    return t('戦:{0} 空:{1} 重:{2} 軽:{3} 駆:{4} 海防:{5} 潜:{6} 補:{7}', [counts.sen, counts.kuubo, counts.jyujyun, counts.keijyun, counts.kutikukan, counts.kaiboukan, counts.sensuikan, counts.hojyo])
+    return t('shipList.typeCounts', [counts.sen, counts.kuubo, counts.jyujyun, counts.keijyun, counts.kutikukan, counts.kaiboukan, counts.sensuikan, counts.hojyo])
   }
 
   let ret = ''
   if (filterSenkan.value) {
-    ret += t('戦:{0} ', [counts.sen])
+    ret += t('shipList.battleshipCount', [counts.sen])
   }
   if (filterKuubo.value) {
-    ret += t('空:{0} ', [counts.kuubo])
+    ret += t('shipList.carrierCount', [counts.kuubo])
   }
   if (filterJyujyun.value) {
-    ret += t('重:{0} ', [counts.jyujyun])
+    ret += t('shipList.heavyCruiserCount', [counts.jyujyun])
   }
   if (filterKeijyun.value) {
-    ret += t('軽:{0} ', [counts.keijyun])
+    ret += t('shipList.lightCruiserCount', [counts.keijyun])
   }
   if (filterKutikukan.value) {
-    ret += t('駆:{0} ', [counts.kutikukan])
+    ret += t('shipList.destroyerCount', [counts.kutikukan])
   }
   if (filterKaiboukan.value) {
-    ret += t('海防:{0} ', [counts.kaiboukan])
+    ret += t('shipList.coastalDefenseCount', [counts.kaiboukan])
   }
   if (filterSensuikan.value) {
-    ret += t('潜:{0} ', [counts.sensuikan])
+    ret += t('shipList.submarineCount', [counts.sensuikan])
   }
   if (filterHojyo.value) {
-    ret += t('補:{0} ', [counts.hojyo])
+    ret += t('shipList.auxiliaryCount', [counts.hojyo])
   }
   return ret.trim()
 })
@@ -385,37 +385,37 @@ const perPage = ref<number>(28);
     <div class="filter-content">
       <b-field class="inputs" position="is-centered" multiline>
         <label class="input-checkbox">
-          <b-checkbox v-model="filterSenkan" size="is-small" /><span class="filter-label">{{ t('戦艦級') }}</span>
+          <b-checkbox v-model="filterSenkan" size="is-small" /><span class="filter-label">{{ t('terms.battleshipClass') }}</span>
         </label>
         <label class="input-checkbox">
-          <b-checkbox v-model="filterKuubo" size="is-small" /><span class="filter-label">{{ t('航空母艦') }}</span>
+          <b-checkbox v-model="filterKuubo" size="is-small" /><span class="filter-label">{{ t('terms.aircraftCarrier') }}</span>
         </label>
         <label class="input-checkbox">
-          <b-checkbox v-model="filterJyujyun" size="is-small" /><span class="filter-label">{{ t('重巡級') }}</span>
+          <b-checkbox v-model="filterJyujyun" size="is-small" /><span class="filter-label">{{ t('terms.heavyCruiserClass') }}</span>
         </label>
         <label class="input-checkbox">
-          <b-checkbox v-model="filterKeijyun" size="is-small" /><span class="filter-label">{{ t('軽巡級') }}</span>
+          <b-checkbox v-model="filterKeijyun" size="is-small" /><span class="filter-label">{{ t('terms.lightCruiserClass') }}</span>
         </label>
         <label class="input-checkbox">
-          <b-checkbox v-model="filterKutikukan" size="is-small" /><span class="filter-label">{{ t('駆逐艦') }}</span>
+          <b-checkbox v-model="filterKutikukan" size="is-small" /><span class="filter-label">{{ t('terms.destroyer') }}</span>
         </label>
         <label class="input-checkbox">
-          <b-checkbox v-model="filterKaiboukan" size="is-small" /><span class="filter-label">{{ t('海防艦') }}</span>
+          <b-checkbox v-model="filterKaiboukan" size="is-small" /><span class="filter-label">{{ t('terms.coastalDefenseShip') }}</span>
         </label>
         <label class="input-checkbox">
-          <b-checkbox v-model="filterSensuikan" size="is-small" /><span class="filter-label">{{ t('潜水艦') }}</span>
+          <b-checkbox v-model="filterSensuikan" size="is-small" /><span class="filter-label">{{ t('terms.submarine') }}</span>
         </label>
         <label class="input-checkbox">
-          <b-checkbox v-model="filterHojyo" size="is-small" /><span class="filter-label">{{ t('補助艦艇') }}</span>
+          <b-checkbox v-model="filterHojyo" size="is-small" /><span class="filter-label">{{ t('terms.auxiliaryShips') }}</span>
         </label>
         <label class="input-keyword">
           <b-input 
-            v-model="filterKeyword" :placeholder="t('艦名・装備を入力')"  size="is-small"
+            v-model="filterKeyword" :placeholder="t('shipList.keywordPlaceholder')"  size="is-small"
             @input="onInputKeyword"
           />
         </label>
         <label class="input-clear">
-          <b-button size="is-small" @click="onFilterClear">{{ t('条件クリア') }}</b-button>
+          <b-button size="is-small" @click="onFilterClear">{{ t('shipList.clearFilters') }}</b-button>
         </label>
       </b-field>
     </div>
@@ -455,7 +455,7 @@ const perPage = ref<number>(28);
         <template #default="props">
           <span 
             class="ship-id" 
-            :title="t('内部ID: ')+props.row.api.api_id">{{ props.row.mst.api_id }}</span>
+            :title="t('shipList.internalId')+props.row.api.api_id">{{ props.row.mst.api_id }}</span>
         </template>
       </b-table-column>
 
@@ -466,7 +466,7 @@ const perPage = ref<number>(28);
         cell-class="ship-base-param"
         >
         <template #header>
-          <span>{{ t('札') }}<span v-if="isSortedField('api.api_sally_area')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('shipList.sallyTag') }}<span v-if="isSortedField('api.api_sally_area')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <span class="ship-sally-area">{{ getSallyAreaText(props.row) }}</span>
@@ -477,7 +477,7 @@ const perPage = ref<number>(28);
         :header-class="shipNameClassName" sortable field="mst.api_name"
         :cell-class="shipNameClassName">
         <template #header>
-          <div>{{ t('艦名') }}<span v-if="isSortedField('mst.api_name')" class="order-text">{{ getOrderText() }}</span></div>
+          <div>{{ t('shipList.shipName') }}<span v-if="isSortedField('mst.api_name')" class="order-text">{{ getOrderText() }}</span></div>
         </template>
         <template #default="props">
           <div class="name-content" :class="{ 'in-event': inEvent() }" :title="shipText(props.row.mst.api_name)"><div
@@ -557,7 +557,7 @@ const perPage = ref<number>(28);
         cell-class="ship-base-param"
         >
         <template #header>
-          <span>{{ t('火力') }}<span v-if="isSortedField('ship_fire')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('terms.firepower') }}<span v-if="isSortedField('ship_fire')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <div class="ship-fire"><div 
@@ -575,7 +575,7 @@ const perPage = ref<number>(28);
         cell-class="ship-base-param"
         >
         <template #header>
-          <span>{{ t('装甲') }}<span v-if="isSortedField('ship_armor')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('terms.armor') }}<span v-if="isSortedField('ship_armor')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <div class="ship-armor"><div 
@@ -593,7 +593,7 @@ const perPage = ref<number>(28);
         cell-class="ship-base-param"
         >
         <template #header>
-          <span>{{ t('雷装') }}<span v-if="isSortedField('ship_tor')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('terms.torpedo') }}<span v-if="isSortedField('ship_tor')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <div class="ship-tor"><div
@@ -611,7 +611,7 @@ const perPage = ref<number>(28);
         cell-class="ship-base-param"
         >
         <template #header>
-          <span>{{ t('回避') }}<span v-if="isSortedField('ship_ev')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('terms.evasion') }}<span v-if="isSortedField('ship_ev')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <div class="ship-ev"><div 
@@ -629,7 +629,7 @@ const perPage = ref<number>(28);
         cell-class="ship-base-param"
         >
         <template #header>
-          <span>{{ t('対空') }}<span v-if="isSortedField('ship_aa')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('terms.antiAir') }}<span v-if="isSortedField('ship_aa')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <span class="ship-aa">{{ props.row.ship_aa}}</span>
@@ -642,7 +642,7 @@ const perPage = ref<number>(28);
         cell-class="ship-base-param"
         >
         <template #header>
-          <span>{{ t('対潜') }}<span v-if="isSortedField('ship_asw')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('terms.antiSubmarine') }}<span v-if="isSortedField('ship_asw')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <div class="ship-asw"><div 
@@ -672,7 +672,7 @@ const perPage = ref<number>(28);
         cell-class="ship-base-param"
         >
         <template #header>
-          <span>{{ t('索敵') }}<span v-if="isSortedField('ship_los')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('terms.lineOfSight') }}<span v-if="isSortedField('ship_los')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <span class="ship-los">{{ props.row.ship_los }}</span>
@@ -695,7 +695,7 @@ const perPage = ref<number>(28);
         cell-class="ship-base-param"
         >
         <template #header>
-          <span>{{ t('運') }}<span v-if="isSortedField('ship_luck')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('terms.luck') }}<span v-if="isSortedField('ship_luck')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <div class="ship-luck"><div 
@@ -710,7 +710,7 @@ const perPage = ref<number>(28);
 
       <b-table-column centered header-class="ship-slots" cell-class="ship-slots">
         <template #header>
-          <span>{{ t('装備') }}</span>
+          <span>{{ t('terms.equip') }}</span>
         </template>
         <template #default="props">
           <span class="slots-content"><span 
@@ -721,7 +721,7 @@ const perPage = ref<number>(28);
       </b-table-column>
 
       <div class="counter">
-        <div>{{ t('艦船数：') }}{{ datas.length }}</div>
+        <div>{{ t('shipList.shipCount') }}{{ datas.length }}</div>
         <div class="byType">{{ filteredByTypeCount }}</div>
       </div>
 
