@@ -270,7 +270,6 @@ function loadCommit(event: LoadCommitEvent): void {
   ) {
     debug('loadCommit: game start loading detected', event.url)
     insertModCss()
-    gameFrameScrollOff()
   }
 }
 
@@ -288,6 +287,11 @@ function didFrameFinishLoad(event: DidFrameFinishLoadEvent): void {
     const url = getWebviewUnsafe().getURL()
     debug('didFrameFinishLoad', event, url);
     if (url !== Const.GamePageUrl) {
+
+      if (url === Const.GameLoadedUrl) {
+        observeGameFrameScrolling()
+      }
+
       return 
     }
 
@@ -329,20 +333,44 @@ width: 1200px !important;
   })
 }
 
-function gameFrameScrollOff(): void {
-  const code = `(function(){
-    let a = document.querySelector('#game_frame');
-    if (a) {
-      a.scrolling = 'no';
-      return true;
+function observeGameFrameScrolling(): void {
+  const webview = getWebview()
+  if (!webview || webview.getURL() !== Const.GameLoadedUrl) return
+
+   // comment1: 実行までの間に別ページへ遷移していた場合は何もしない
+   // comment2: 監視開始時点ですでに存在する場合にも対応する
+
+  const code = `(() => {
+    // comment1
+    if (location.href !== ${JSON.stringify(Const.GameLoadedUrl)}) return
+
+    const apply = () => {
+      const frame = document.querySelector('iframe#game_frame')
+      if (!frame) return
+
+      if (frame.getAttribute('scrolling') !== 'no') {
+        frame.setAttribute('scrolling', 'no')
+      }
+      observer.disconnect()
     }
-      return false;
-  })()`
-  getWebviewUnsafe()
-    .executeJavaScript(code)
-    .then((any) => {
-      debug('scrolling set:', any)
+
+    const observer = new MutationObserver(apply)
+    observer.observe(document, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['id']
     })
+
+    // comment2
+    apply()
+  })()`
+
+  void webview.executeJavaScript(code).then(() => {
+    debug('observeGameFrameScrolling executed')
+  }).catch((error) => {
+    debug('observeGameFrameScrolling failed:', error)
+  })
 }
 
 function mediaStartedPlaying(): void {

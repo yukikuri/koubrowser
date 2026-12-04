@@ -342,24 +342,6 @@ export const isShipUnique = (backs: ApiShipBacks): boolean => {
   return backs >= ApiShipBacks.unique1
 }
 
-export const GoeiKuuboIds: number[] = [
-  380, // taiyou kai
-  381, // sinyou kai
-  382, // unnyou kai
-  396, // Gambier Bay kai
-  526, // taiyou
-  529, // taiyou kaini
-  534, // sinyou
-  536, // sinyou kaini
-  544, // Gambier Bay
-  560, // zuihoukaini otu
-  707, // Gambier Bay Mk.II
-  883, // ryuuhou kaini bo
-  884, // unnyou
-  888, // ryuuhou kaini
-  889 // unnyoukaini
-]
-
 export const TokumukanIds: number[] = [
   645, // souya
   650, // souya
@@ -5914,7 +5896,7 @@ export class KcsUtil {
    * @returns
    */
   public static isGoeiKuubo(mst: MstShip): boolean {
-    return GoeiKuuboIds.some((el) => mst.api_id === el)
+    return mst.api_stype === ApiShipType.kei_kuubo && (mst.api_tais?.[0] ?? 0) > 0
   }
 
   /**
@@ -6112,6 +6094,7 @@ export interface MstShip extends MstShipBase {
   readonly api_houg: number[]
   readonly api_raig: number[]
   readonly api_tyku: number[]
+  readonly api_tais?: number[]
   readonly api_luck: number[]
   readonly api_leng: ApiRange
   readonly api_maxeq: number[]
@@ -9447,7 +9430,7 @@ export class SvData {
   }
 
   private getMemberMission(api_data: ApiMissionList): void {
-    assignSafeE(this.apiData.api_mission, api_data.api_list_items)
+    replaceArray(this.apiData.api_mission, api_data.api_list_items)
     ApiCallback.call(KcsApi.Api.GET_MEMBER_MISSION, api_data)
   }
 
@@ -9796,6 +9779,23 @@ export class SvData {
         Object.assign(this.apiData, { api_questlist: api_data })
       } else {
         assignSafeE(this.apiData.api_questlist, api_data)
+      }
+    } else {
+
+      // 別タブ表示の場合、
+      // 現クエスト情報に無ければ追加
+      // 現クエスト情報に有れば更新
+      const questlist = this.apiData.api_questlist
+      if (questlist) {
+        for (const q of api_data.api_list) {
+          const existing = questlist.api_list.find((eq) => eq.api_no === q.api_no)
+          if (existing) {
+            Object.assign(existing, q)
+          } else {
+            questlist.api_list.push(q)
+            questlist.api_list.sort((a, b) => a.api_no - b.api_no)
+          }
+        }
       }
     }
 
