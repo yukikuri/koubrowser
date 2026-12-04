@@ -127,7 +127,11 @@ const clearNosakiTimer = (): void => {
  */
 const NOSAKI_TIMER_INTERVAL_SEC = 15 * 60
 const NOSAKI_TIMER_INTERVAL_MS = NOSAKI_TIMER_INTERVAL_SEC * 1000
-const startNosakiTimer = (addMs: number): void => {
+const startNosakiTimer = (): void => {
+
+  // 0秒のタイミングぴったりでの操作を考慮し、タイマー表示は1秒遅れで表示する
+  const addMs = 1000
+
   debug("startNosakiTimer called with addMs:", addMs)
   clearNosakiTimer()
   nosakiTimerElapsedCount.value = 0
@@ -169,8 +173,7 @@ watch(
     }
 
     if (previous === undefined || current.context !== previous.context) {
-      // 0秒のタイミングぴったりでの操作を考慮し、タイマー表示は1秒遅れで表示する
-      startNosakiTimer(1000)
+      startNosakiTimer()
     }
   },
   { immediate: true }
@@ -441,6 +444,12 @@ function onPort(): void {
   } else {
     fetchTodayExp()    
   }
+
+  // reset nosaki timer
+  if (nosakiTimerElapsedCount.value > 0) {
+    clearNosakiTimer()
+    startNosakiTimer()
+  }
 }
 
 function onMapStart(): void {
@@ -478,10 +487,22 @@ function mapPushCell(): void {
     if (api_map) {
       // set battle result
       const battle_result = svdata.lastBattle
-      if (battle_result && mapcell_labels.length > 0) {
+      const battleMap = svdata.battleMap
+      
+      // debug({
+      //   'L': '1', 
+      //   api_map: toRaw(api_map), 
+      //   battle_result: toRaw(battle_result), 
+      //   mapcell_labels: [...toRaw(mapcell_labels)], 
+      //   'mapCount': battleMap.length})
+
+      if (battle_result && mapcell_labels.length > 0 && battleMap.length > 0) {
         const last_index = mapcell_labels.length - 1
-        const txt = mapcell_labels[last_index]
-        mapcell_labels[last_index] = txt + '(' + (battle_result.result?.api_win_rank ?? '?') + ')'
+        const lastMap = battleMap[last_index]
+        if (! KcsUtil.isNobattleCellValue(lastMap.api_event_kind, lastMap.api_event_id)) {
+          const txt = mapcell_labels[last_index]
+          mapcell_labels[last_index] = txt + '(' + (battle_result.result?.api_win_rank ?? '?') + ')'
+        }
       }
 
       // set map label
@@ -492,6 +513,14 @@ function mapPushCell(): void {
           mapcell_labels.push(spot?.label ?? '?')
         })
       }
+      
+      // debug({
+      //   'L': '2', 
+      //   api_map: toRaw(api_map), 
+      //   battle_result: toRaw(battle_result), 
+      //   mapcell_labels: [...toRaw(mapcell_labels)],
+      //   'mapCount': battleMap.length
+      // })
     }
   }
 }

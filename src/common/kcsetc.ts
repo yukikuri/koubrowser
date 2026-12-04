@@ -3597,6 +3597,26 @@ export const ShipEtcs: ShipEtc[] = [
     api_kaihi: [35, 70],
   },
   {
+    api_id: 750,
+    api_sakuteki: [22, 72],
+    api_kaihi: [47, 88],
+  },
+  {
+    api_id: 751,
+    api_sakuteki: [24, 66],
+    api_kaihi: [47, 88],
+  },
+  {
+    api_id: 752,
+    api_sakuteki: [20, 69],
+    api_kaihi: [51, 94],
+  },
+  {
+    api_id: 753,
+    api_sakuteki: [30, 73],
+    api_kaihi: [41, 84],
+  },
+  {
     api_id: 877,
     api_sakuteki: [6, 29],
     api_kaihi: [21, 40],
