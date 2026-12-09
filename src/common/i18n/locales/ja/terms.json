@@ -34,5 +34,15 @@
   "destroyer": "駆逐艦",
   "coastalDefenseShip": "海防艦",
   "submarine": "潜水艦",
-  "auxiliaryShips": "補助艦艇"
+  "auxiliaryShips": "補助艦艇",
+  "torpedoAccuracy": "雷命",
+  "bombing": "爆装",
+  "fleetAirDefense": "艦防",
+  "weightedAntiAir": "加重",
+  "antiSubmarineAccuracy": "対命",
+  "torpedoEvasion": "雷回",
+  "flagship": "旗艦",
+  "shipType": "艦種",
+  "drumCan": "ドラム缶",
+  "torpedoAttack": "雷撃"
 }

@@ -157,9 +157,9 @@ const itemGetCount2 = computed(() => {
     return ''
   }
   if (1 === props.mission.kitSucceeded2.count) {
-    return props.mission.kitSucceeded2.count + t('(確定)')
+    return props.mission.kitSucceeded2.count + t('missionStateDetail.guaranteed')
   }
-  return '1～'+props.mission.kitSucceeded2.count + t('(確定)')
+  return '1～'+props.mission.kitSucceeded2.count + t('missionStateDetail.guaranteed')
 })
 
 const missionTime = computed((): string => {
@@ -191,7 +191,10 @@ const isFailed = computed(() => result.value.result === MissionResult.failed)
 const isSucceeded = computed(() => result.value.result === MissionResult.succeeded)
 const isSucceeded2 = computed(() => result.value.result === MissionResult.succeeded2)
 const isMonthly = computed(() => props.mission.isMonthly ?? false)
-const missionCheckResult = computed(() => t(MissionStuff.getMissionResultText(result.value.result)))
+const missionCheckResult = computed(() => {
+  const state = result.value.result
+  return state === MissionResult.invalid ? '' : t(`missionStateDetail.result.${state}`)
+})
 const isShowCheckBox = computed(() => {
   return isSucceeded.value || isSucceeded2.value
 })
@@ -362,8 +365,8 @@ onUpdated(() => {
   <div ref="elRoot" class="mission-state-detail">
     <div class="mission-title-content">
       <div class="mission-state-title">
-        <span v-if="isCleared" class="tag state-text">{{ t('済', [], 'badge') }}</span>
-        <span v-if="isMonthly" class="tag state-monthly">{{ t('月') }}</span>
+        <span v-if="isCleared" class="tag state-text">{{ t('missionStateDetail.clearedBadge') }}</span>
+        <span v-if="isMonthly" class="tag state-monthly">{{ t('missionStateDetail.monthlyBadge') }}</span>
         <span class="mission-title" :title="missionName">{{missionName}}</span>
         <span 
           :class="{
@@ -391,40 +394,40 @@ onUpdated(() => {
     <div class="mission-check">
       <span :class="[ isFlagshipLvClear ? 'is-clear' : 'not-clear' ]">
         <check-circle-img v-if="isFlagshipLvClear" />
-        <check-error-img v-if="!isFlagshipLvClear" class="error" />{{ t('旗艦Lv:') }}{{deckFlagshipLv}}({{reqFlagshipLv}})</span>
+        <check-error-img v-if="!isFlagshipLvClear" class="error" />{{ t('missionStateDetail.flagshipLevel') }}{{deckFlagshipLv}}({{reqFlagshipLv}})</span>
       <span v-if="isReqTotalLv" :class="[ isTotalLvClear ? 'is-clear' : 'not-clear']">
         <check-circle-img v-if="isTotalLvClear" />
-        <check-error-img v-if="!isTotalLvClear" class="error" />{{ t('合計Lv:') }}{{deckTotalLv}}({{reqTotalLv}})</span>
+        <check-error-img v-if="!isTotalLvClear" class="error" />{{ t('missionStateDetail.totalLevel') }}{{deckTotalLv}}({{reqTotalLv}})</span>
       <span v-if="isReqFlagshipType" :class="[ isFlagshipTypeClear ? 'is-clear' : 'not-clear' ]">
         <check-circle-img v-if="isFlagshipTypeClear" />
-        <check-error-img v-if="!isFlagshipTypeClear" class="error" />{{ t('旗艦艦種:') }}{{reqFlagshipType}}</span>
+        <check-error-img v-if="!isFlagshipTypeClear" class="error" />{{ t('missionStateDetail.flagshipType') }}{{reqFlagshipType}}</span>
       <span v-if="isReqShipType" :class="[ isShipTypeClear ? 'is-clear' : 'not-clear' ]">
         <check-circle-img v-if="isShipTypeClear" />
-        <check-error-img v-if="!isShipTypeClear" class="error" />{{ t('艦種:') }}{{reqShipType}}</span>
+        <check-error-img v-if="!isShipTypeClear" class="error" />{{ t('missionStateDetail.shipType') }}{{reqShipType}}</span>
       <span v-if="isReqDrumShipCount" :class="[ isDrumShipCountClear ? 'is-clear' : 'not-clear' ]">
         <check-circle-img v-if="isDrumShipCountClear" />
-        <check-error-img  v-if="!isDrumShipCountClear" class="error" />{{ t('ドラム缶搭載隻数:') }}{{deckDrumShipCount}}({{reqDrumShipCount}})</span>
+        <check-error-img  v-if="!isDrumShipCountClear" class="error" />{{ t('missionStateDetail.drumCanShipCount') }}{{deckDrumShipCount}}({{reqDrumShipCount}})</span>
       <span v-if="isReqDrumSlotCount" :class="[ isDrumSlotCountClear ? 'is-clear' : 'not-clear' ]">
         <check-circle-img v-if="isDrumSlotCountClear" />
-        <check-error-img v-if="!isDrumSlotCountClear" class="error" />{{ t('ドラム缶数:') }}{{deckDrumSlotCount}}({{reqDrumSlotCount}})</span>
+        <check-error-img v-if="!isDrumSlotCountClear" class="error" />{{ t('missionStateDetail.drumCanCount') }}{{deckDrumSlotCount}}({{reqDrumSlotCount}})</span>
       <span :class="[ isShipCountClear ? 'is-clear' : 'not-clear' ]">
         <check-circle-img v-if="isShipCountClear" />
-        <check-error-img v-if="!isShipCountClear" class="error" />{{ t('隻数:') }}{{deckShipCount}}({{reqShipCount}})</span>
+        <check-error-img v-if="!isShipCountClear" class="error" />{{ t('missionStateDetail.shipCount') }}{{deckShipCount}}({{reqShipCount}})</span>
       <span v-if="isReqTotalFire" :class="[ isTotalFireClear ? 'is-clear' : 'not-clear']">
         <check-circle-img v-if="isTotalFireClear" />
-        <check-error-img v-if="!isTotalFireClear" class="error" />{{ t('火力:') }}{{deckTotalFire}}<span v-if="deckTotalRemodelFire!='0'" class="remodel-text">+{{deckTotalRemodelFire}}</span>({{reqTotalFire}})</span>
+        <check-error-img v-if="!isTotalFireClear" class="error" />{{ t('missionStateDetail.firepower') }}{{deckTotalFire}}<span v-if="deckTotalRemodelFire!='0'" class="remodel-text">+{{deckTotalRemodelFire}}</span>({{reqTotalFire}})</span>
       <span v-if="isReqTotalTor" :class="[ isTotalTorClear ? 'is-clear' : 'not-clear']">
         <check-circle-img v-if="isTotalTorClear" />
-        <check-error-img v-if="!isTotalTorClear" class="error" />{{ t('雷撃:') }}{{deckTotalTor}}({{reqTotalTor}})</span>
+        <check-error-img v-if="!isTotalTorClear" class="error" />{{ t('missionStateDetail.torpedoAttack') }}{{deckTotalTor}}({{reqTotalTor}})</span>
       <span v-if="isReqTotalAa"  :class="[ isTotalAaClear ? 'is-clear' : 'not-clear']">
         <check-circle-img v-if="isTotalAaClear" />
-        <check-error-img v-if="!isTotalAaClear" class="error" />{{ t('対空:') }}{{deckTotalAa}}<span v-if="deckTotalRemodelAa!='0'" class="remodel-text">+{{deckTotalRemodelAa}}</span>({{reqTotalAa}})</span>
+        <check-error-img v-if="!isTotalAaClear" class="error" />{{ t('missionStateDetail.antiAir') }}{{deckTotalAa}}<span v-if="deckTotalRemodelAa!='0'" class="remodel-text">+{{deckTotalRemodelAa}}</span>({{reqTotalAa}})</span>
       <span v-if="isReqTotalAsw"  :class="[ isTotalAswClear ? 'is-clear' : 'not-clear']">
         <check-circle-img v-if="isTotalAswClear" />
-        <check-error-img v-if="!isTotalAswClear" class="error" />{{ t('対潜:') }}{{deckTotalAsw}}<span v-if="deckTotalRemodelAsw!='0'" class="remodel-text">+{{deckTotalRemodelAsw}}</span>({{reqTotalAsw}})</span>
+        <check-error-img v-if="!isTotalAswClear" class="error" />{{ t('missionStateDetail.antiSubmarine') }}{{deckTotalAsw}}<span v-if="deckTotalRemodelAsw!='0'" class="remodel-text">+{{deckTotalRemodelAsw}}</span>({{reqTotalAsw}})</span>
       <span v-if="isReqTotalLos" :class="[ isTotalLosClear ? 'is-clear' : 'not-clear']">
         <check-circle-img v-if="isTotalLosClear" />
-        <check-error-img v-if="!isTotalLosClear" class="error" />{{ t('索敵:') }}{{deckTotalLos}}<span v-if="deckTotalRemodelLos!='0'" class="remodel-text">+{{deckTotalRemodelLos}}</span>({{reqTotalLos}})</span>
+        <check-error-img v-if="!isTotalLosClear" class="error" />{{ t('missionStateDetail.lineOfSight') }}{{deckTotalLos}}<span v-if="deckTotalRemodelLos!='0'" class="remodel-text">+{{deckTotalRemodelLos}}</span>({{reqTotalLos}})</span>
     </div>
     <div class="ships">
       <div v-for="(ship, ship_index) in ships" :key="ship_index" class="ship">

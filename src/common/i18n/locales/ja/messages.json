@@ -217,5 +217,27 @@
     "filterLandBasedRecAircraft": "噴式戦闘爆撃機",
     "filterSubmarineEquipment": "潜水艦装備",
     "filterSmokeScreen": "発煙装置/防空気球"
+  },
+  "missionStateDetail": {
+    "guaranteed": "(確定)",
+    "clearedBadge": "済",
+    "monthlyBadge": "月",
+    "flagshipLevel": "@:{'terms.flagship'}Lv:",
+    "totalLevel": "合計Lv:",
+    "flagshipType": "@:{'terms.flagship'}@:{'terms.shipType'}:",
+    "shipType": "@:{'terms.shipType'}:",
+    "drumCanShipCount": "@:{'terms.drumCan'}搭載隻数:",
+    "drumCanCount": "@:{'terms.drumCan'}数:",
+    "shipCount": "隻数:",
+    "firepower": "@:{'terms.firepower'}:",
+    "torpedoAttack": "@:{'terms.torpedoAttack'}:",
+    "antiAir": "@:{'terms.antiAir'}:",
+    "antiSubmarine": "@:{'terms.antiSubmarine'}:",
+    "lineOfSight": "@:{'terms.lineOfSight'}:",
+    "result": {
+      "failed": "失敗",
+      "succeeded": "成功",
+      "succeeded2": "大成功"
+    }
   }
 }

@@ -34,5 +34,15 @@
   "destroyer": "구축함",
   "coastalDefenseShip": "해방함",
   "submarine": "잠수함",
-  "auxiliaryShips": "보조 함정"
+  "auxiliaryShips": "보조 함정",
+  "torpedoAccuracy": "뇌격명중",
+  "bombing": "폭장",
+  "fleetAirDefense": "방공",
+  "weightedAntiAir": "가중대공",
+  "antiSubmarineAccuracy": "대잠명중",
+  "torpedoEvasion": "뇌격회피",
+  "flagship": "기함",
+  "shipType": "함종",
+  "drumCan": "드럼통",
+  "torpedoAttack": "뇌격"
 }
