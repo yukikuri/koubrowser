@@ -106,7 +106,7 @@
     "navalBaseArea": "@:{'terms.area1'}",
     "southwestIslandsArea": "@:{'terms.area2'}",
     "northernArea": "@:{'terms.area3'}",
-    "southwestArea": "@:{'terms.area6'}",
+    "southwestArea": "@:{'terms.area7'}",
     "westernArea": "@:{'terms.area4'}",
     "southernArea": "@:{'terms.area5'}",
     "monthly": "マンスリー",
@@ -144,5 +144,19 @@
     "internalId": "内部ID: ",
     "shipName": "艦名",
     "shipCount": "艦船数："
+  },
+  "shipItems": {
+    "ships": "艦船一覧",
+    "equipment": "装備一覧",
+    "items": "アイテム一覧"
+  },
+  "world": {
+    "area1": "1: @:{'terms.area1'}",
+    "area2": "2: @:{'terms.area2'}",
+    "area3": "3: @:{'terms.area3'}",
+    "area4": "4: @:{'terms.area4'}",
+    "area5": "5: @:{'terms.area5'}",
+    "area6": "6: @:{'terms.area6'}",
+    "area7": "7: @:{'terms.area7'}"
   }
 }

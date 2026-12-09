@@ -25,13 +25,13 @@ function onTabChange(valueNew: number): void {
       destroy-on-hide
       @update:model-value="onTabChange"
     >
-      <b-tab-item :label="t('艦船一覧')">
+      <b-tab-item :label="t('shipItems.ships')">
         <ShipList />
       </b-tab-item>
-      <b-tab-item :label="t('装備一覧')">
+      <b-tab-item :label="t('shipItems.equipment')">
         <SlotitemList />
       </b-tab-item>
-      <b-tab-item :label="t('アイテム一覧')">
+      <b-tab-item :label="t('shipItems.items')">
         <ItemList />
       </b-tab-item>
     </b-tabs>
