@@ -221,7 +221,7 @@ function updateTableDatas(): void {
   calcedShipDrop.forEach((el) => {
     //debug('shipId:', el.shipId, 'data:', el.counts);
     const mst = el.shipId > 0 ? svdata.mstShip(el.shipId) : null;
-    const shipName = el.shipId > 0 ? (mst ? shipText(mst.api_name) : '????') : t('ドロップ無し');
+    const shipName = el.shipId > 0 ? (mst ? shipText(mst.api_name) : '????') : t('dropHistoryCell.noDrop');
     let aggType
     if (el.shipId >= 0) {
       aggType = mst ? RecordCalculator.getAggregateShipType(mst) : undefined;
@@ -376,7 +376,7 @@ const emptyText = computed<string>(() => {
     return '';//マップ上のセルを選択してください';
   }
   if (recordFetching.value) {
-    return t('履歴を取得中です...');
+    return t('dropHistoryCell.loading');
   }
 
   const filterShipTypes = selectedShipTypes.value;
@@ -393,9 +393,9 @@ const emptyText = computed<string>(() => {
     isFiltered = true;
   }
   if (isFiltered) {
-    return t('該当する履歴が見つかりません（フィルタ指定有り）');
+    return t('dropHistoryCell.emptyFiltered');
   }
-  return t('該当する履歴が見つかりません');
+  return t('dropHistoryCell.empty');
 })
 
 const isShipTypePieEnable = computed<boolean>(() => {
@@ -441,7 +441,7 @@ function onRankFilterChanged(): void {
 
 <template>
   <section class="drop-history-cell-root">
-    <div v-if="!props.selectedSpot" class="overlay-help">{{ t('マップ上のセルを選択するとドロップ情報が表示されます') }}</div>
+    <div v-if="!props.selectedSpot" class="overlay-help">{{ t('dropHistoryCell.selectCellHelp') }}</div>
     <div v-if="!props.selectedSpot" class="overlay-background"></div>
     <div class="columns">
       <div ref="tableColumn" class="column">
@@ -462,7 +462,7 @@ function onRankFilterChanged(): void {
           <b-table-column 
             centered header-class="drop-rare" sortable field="backs" cell-class="drop-rare">
             <template #header>
-              <span>{{ t('レア度') }}<span v-if="isSortedField('backs')" class="order-text">{{ getOrderText() }}</span></span>
+              <span>{{ t('dropHistoryCell.rarity') }}<span v-if="isSortedField('backs')" class="order-text">{{ getOrderText() }}</span></span>
             </template>
             <template #default="slotProps">
               <span 
@@ -475,7 +475,7 @@ function onRankFilterChanged(): void {
 
           <b-table-column centered header-class="drop-ship-name" sortable field="shipName" cell-class="drop-ship-name">
             <template #header>
-              <span>{{ t('艦名') }}<span v-if="isSortedField('shipName')" class="order-text">{{ getOrderText() }}</span></span>
+              <span>{{ t('dropHistoryCell.shipName') }}<span v-if="isSortedField('shipName')" class="order-text">{{ getOrderText() }}</span></span>
             </template>
             <template #default="slotProps">
               <span 
@@ -489,7 +489,7 @@ function onRankFilterChanged(): void {
 
           <b-table-column centered header-class="drop-rate" sortable field="rate" cell-class="drop-rate">
             <template #header>
-              <span>{{ t('確率') }}<span v-if="isSortedField('rate')" class="order-text">{{ getOrderText() }}</span></span>
+              <span>{{ t('dropHistoryCell.probability') }}<span v-if="isSortedField('rate')" class="order-text">{{ getOrderText() }}</span></span>
             </template>
             <template #default="slotProps">
               <span>{{ slotProps.row.rate }}%</span>
@@ -498,8 +498,8 @@ function onRankFilterChanged(): void {
 
           <b-table-column centered header-class="drop-count" sortable field="count" cell-class="drop-count">
             <template #header>
-              <span>{{ t('ドロップ数') }}<span
-                v-if="totalCount > 0">{{ t('(合計: ') }}{{ totalCount }})</span><span v-if="isSortedField('count')" class="order-text">{{ getOrderText() }}</span></span>
+              <span>{{ t('dropHistoryCell.dropCount') }}<span
+                v-if="totalCount > 0">{{ t('dropHistoryCell.total') }}{{ totalCount }})</span><span v-if="isSortedField('count')" class="order-text">{{ getOrderText() }}</span></span>
             </template>
             <template #default="slotProps">
               <span>{{ slotProps.row.count }} (S:{{ slotProps.row.counts[RankDropCountIndex.S] }} A:{{ slotProps.row.counts[RankDropCountIndex.A] }} B:{{ slotProps.row.counts[RankDropCountIndex.B] }})</span>
@@ -508,7 +508,7 @@ function onRankFilterChanged(): void {
 
           <b-table-column centered header-class="drop-rank" sortable field="rankOrder" cell-class="drop-rank">
             <template #header>
-              <span>{{ t('勝利ランク') }}<span v-if="isSortedField('rankOrder')" class="order-text">{{ getOrderText() }}</span></span>
+              <span>{{ t('dropHistoryCell.winRank') }}<span v-if="isSortedField('rankOrder')" class="order-text">{{ getOrderText() }}</span></span>
             </template>
             <template #default="slotProps">
               <!-- 固定の勝利ランクタグのみを生成し、外部の文字列を含めない -->
@@ -527,7 +527,7 @@ function onRankFilterChanged(): void {
       <div class="column">
         <div class="filter-container">
           <div class="filter-content rare">
-            <div class="filter-title">{{ t('レア度') }}</div>
+            <div class="filter-title">{{ t('dropHistoryCell.rarity') }}</div>
             <b-field class="filters" grouped>
               <b-checkbox-button 
                 v-model="rareGroup" 
@@ -535,25 +535,25 @@ function onRankFilterChanged(): void {
                 native-value="unique" 
                 type="is-checked"
                 @change="onRareFilterChanged" 
-                >{{ t('ユニーク') }}</b-checkbox-button>
+                >{{ t('dropHistoryCell.unique') }}</b-checkbox-button>
               <b-checkbox-button 
                 v-model="rareGroup" 
                 size="is-small" 
                 native-value="rare" 
                 type="is-checked"
                 @change="onRareFilterChanged" 
-                >{{ t('レア') }}</b-checkbox-button>
+                >{{ t('dropHistoryCell.rare') }}</b-checkbox-button>
               <b-checkbox-button 
                 v-model="rareGroup" 
                 size="is-small" 
                 native-value="common" 
                 type="is-checked"
                 @change="onRareFilterChanged" 
-                >{{ t('コモン') }}</b-checkbox-button>
+                >{{ t('dropHistoryCell.common') }}</b-checkbox-button>
             </b-field>
           </div>
           <div class="filter-content">
-            <div class="filter-title">{{ t('勝利ランク') }}</div>
+            <div class="filter-title">{{ t('dropHistoryCell.winRank') }}</div>
             <b-field class="filters" grouped>
               <b-checkbox-button 
                 v-model="rankGroup" 

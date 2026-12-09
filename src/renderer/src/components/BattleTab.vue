@@ -24,10 +24,10 @@ function onTabChange(valueNew: number): void {
       destroy-on-hide
       @update:model-value="onTabChange"
     >
-      <b-tab-item :label="t('戦果')">
+      <b-tab-item :label="t('battleTab.battleResults')">
         <BattleScore />
       </b-tab-item>
-      <b-tab-item :label="t('戦闘履歴')">
+      <b-tab-item :label="t('battleTab.battleHistory')">
         <BattleHistroy />
       </b-tab-item>
     </b-tabs>

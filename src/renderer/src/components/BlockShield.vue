@@ -78,7 +78,7 @@ defineExpose({
 <template>
   <div 
     class="button-cover" 
-    :title="t('大破進撃防止')"
+    :title="t('blockShield.title')"
     :class="{ 'is-guard-hit': isGuardHit }"
     :style="buttonCoverStyle"
     @click.prevent.stop="onButtonCoverClick">

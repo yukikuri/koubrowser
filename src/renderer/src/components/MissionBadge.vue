@@ -69,9 +69,9 @@ watch(
 const stateLabel = computed(() => {
   const state = props.deck.api_mission[0]
   if (state === MissionState.stopped) {
-    return t('帰還中')
+    return t('missionBadge.returning')
   }
-  return t('遠征中')
+  return t('missionBadge.onExpedition')
 })
 
 const tagType = computed(() => {
@@ -90,7 +90,7 @@ const toStr = (v: number, prefix: string): string => {
 
 const stateText = computed((): string => {
   if (completed.value) {
-    return t('完了')
+    return t('missionBadge.completed')
   }
   const d = moment.duration(Math.max(0, durMs.value))
   const hour = d.asHours()

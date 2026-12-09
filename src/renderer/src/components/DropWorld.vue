@@ -61,7 +61,7 @@ const selectedEventTitle = computed((): string => {
   if (selected) {
     return selected.title;
   } else {
-    return t('イベント海域を選択');
+    return t('dropWorld.selectEventArea');
   }
 });
 
@@ -79,43 +79,43 @@ const selectedEventTitle = computed((): string => {
     >
       <b-tab-item>
         <template #header>
-          <img class="world-img" :title="t('1: 鎮守府海域')" src="../assets/img/world/world1.png" />
+          <img class="world-img" :title="t('dropWorld.area1')" src="../assets/img/world/world1.png" />
         </template>
         <DropAreas v-if="index === 0" :area-id="1" />
       </b-tab-item>
       <b-tab-item>
         <template #header>
-          <img class="world-img" :title="t('2: 南西諸島海域')" src="../assets/img/world/world2.png" />
+          <img class="world-img" :title="t('dropWorld.area2')" src="../assets/img/world/world2.png" />
         </template>
         <DropAreas v-if="index === 1" :area-id="2" />
       </b-tab-item>
       <b-tab-item>
         <template #header>
-          <img class="world-img" :title="t('3: 北方海域')" src="../assets/img/world/world3.png" />
+          <img class="world-img" :title="t('dropWorld.area3')" src="../assets/img/world/world3.png" />
         </template>
         <DropAreas v-if="index === 2" :area-id="3" />
       </b-tab-item>
       <b-tab-item>
         <template #header>
-          <img class="world-img" :title="t('7: 南西海域')" src="../assets/img/world/world7.png" />
+          <img class="world-img" :title="t('dropWorld.area7')" src="../assets/img/world/world7.png" />
         </template>
         <DropAreas v-if="index === 3" :area-id="7" />
       </b-tab-item>
       <b-tab-item>
         <template #header>
-          <img class="world-img" :title="t('4: 西方海域')" src="../assets/img/world/world4.png" />
+          <img class="world-img" :title="t('dropWorld.area4')" src="../assets/img/world/world4.png" />
         </template>
         <DropAreas v-if="index === 4" :area-id="4" />
       </b-tab-item>
       <b-tab-item>
         <template #header>
-          <img class="world-img" :title="t('5: 南方海域')" src="../assets/img/world/world5.png" />
+          <img class="world-img" :title="t('dropWorld.area5')" src="../assets/img/world/world5.png" />
         </template>
         <DropAreas v-if="index === 5" :area-id="5" />
       </b-tab-item>
       <b-tab-item>
         <template #header>
-          <img class="world-img" :title="t('6: 中部海域')" src="../assets/img/world/world6.png" />
+          <img class="world-img" :title="t('dropWorld.area6')" src="../assets/img/world/world6.png" />
         </template>
         <DropAreas v-if="index === 6" :area-id="6" />
       </b-tab-item>
