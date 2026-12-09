@@ -168,6 +168,11 @@ it('quest 920 excludes Fletcher Mk.II even though it is a later remodel', () => 
   expect(matches(920, [f.mk2, f.nelson, f.perth])).toBe(false)
 })
 
+it('quest 921 excludes Fletcher kai mod.2 even though Mk.II can remodel into it', () => {
+  expect(matches(921, [f.mk2, f.nelson, f.perth])).toBe(true)
+  expect(matches(921, [f.mod2, f.nelson, f.perth])).toBe(false)
+})
+
 it('quest 922 accepts Fletcher Mk.II as escort and counts all four allied ships', () => {
   expect(matches(922, [f.nelson, f.mk2, f.perth, f.deRuyter])).toBe(true)
   expect(matches(922, [f.mk2, f.nelson, f.perth, f.deRuyter])).toBe(true)
