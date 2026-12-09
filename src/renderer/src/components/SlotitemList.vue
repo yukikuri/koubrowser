@@ -192,73 +192,101 @@ const buildHtmlMap: { [key: string]: {
   levelFunc: (mst: MstSlotitem, level: number | undefined) => number
  } } = {
   'houg': {
-    displayName: t('火力'),
+    get displayName() {
+      return t('terms.firepower')
+    },
     className: 'fire',
     levelFunc: KcsUtil.fireFromLevel,
   },
   'houm': {
-    displayName: t('命中'),
+    get displayName() {
+      return t('terms.accuracy')
+    },
     className: 'hit',
     levelFunc: KcsUtil.hitFromLevel,
   },
   'raig': {
-    displayName: t('雷装'),
+    get displayName() {
+      return t('terms.torpedo')
+    },
     className: 'tor',
     levelFunc: KcsUtil.torFromLevel,
   },
   'raim': {
-    displayName: t('雷命'),
+    get displayName() {
+      return t('terms.torpedoAccuracy')
+    },
     className: 'torHit',
     levelFunc: KcsUtil.torHitFromLevel,
   },
   'baku': {
-    displayName: t('爆装'),
+    get displayName() {
+      return t('terms.bombing')
+    },
     className: 'bom',
     levelFunc: KcsUtil.bomFromLevel,
   },
   'tyku': {
-    displayName: t('対空'),
+    get displayName() {
+      return t('terms.antiAir')
+    },
     className: 'aa',
     levelFunc: KcsUtil.aaFromLevel,
   },
   'kb': {
-    displayName: t('艦防'),
+    get displayName() {
+      return t('terms.fleetAirDefense')
+    },
     className: 'kb',
     levelFunc: KcsUtil.kbFromLevel,
   },
   'kt': {
-    displayName: t('加重'),
+    get displayName() {
+      return t('terms.weightedAntiAir')
+    },
     className: 'kt',
     levelFunc: KcsUtil.ktFromLevel,
   },
   'tais': {
-    displayName: t('対潜'),
+    get displayName() {
+      return t('terms.antiSubmarine')
+    },
     className: 'asw',
     levelFunc: KcsUtil.aswFromLevel,
   },
   'asw_hit': {
-    displayName: t('対命'),
+    get displayName() {
+      return t('terms.antiSubmarineAccuracy')
+    },
     className: 'asw_hit',
     levelFunc: KcsUtil.hitAswFromLevel,
   },
 
   'houk': {
-    displayName: t('回避'),
+    get displayName() {
+      return t('terms.evasion')
+    },
     className: 'ev',
     levelFunc: KcsUtil.evFromLevel,
   },
   'raik': {
-    displayName: t('雷回'),
+    get displayName() {
+      return t('terms.torpedoEvasion')
+    },
     className: 'raik',
     levelFunc: KcsUtil.evTorFromLevel,
   },
   'saku': {
-    displayName: t('索敵'),
+    get displayName() {
+      return t('terms.lineOfSight')
+    },
     className: 'los',
     levelFunc: KcsUtil.losFromLevel,
   },
   'souk': {
-    displayName: t('装甲'),
+    get displayName() {
+      return t('terms.armor')
+    },
     className: 'armor',
     levelFunc: KcsUtil.armorFromLevel,
   }
@@ -319,7 +347,7 @@ const buildRangeHtml = (data: SlotItemData, parts: HtmlParts): void => {
   }
   const className = RangeClassMap[mst.api_leng] || ''
   const rangeText = getRangeText(mst.api_leng)
-  const html = t('<span class=\u0022range nowrap-text\u0022>射程 <span class=\u0022{0}\u0022>{1}</span></span>', [className, rangeText])
+  const html = `<span class="range nowrap-text">${t('terms.range')} <span class="${className}">${rangeText}</span></span>`
   parts.basics.push(html)
 }
 
@@ -530,7 +558,7 @@ function getEquipShipDeckNo(data: SlotItemData): string {
   if (deckNo < 0) {
     return ''
   }
-  return t('第{0}艦隊', [deckNo + 1])
+  return t('slotitemList.fleet', [deckNo + 1])
 }
 
 function getEquipShipLv(data: SlotItemData): string {
@@ -596,9 +624,9 @@ function getOrderText(): string {
 
 const emptyText = computed<string>(() => {
   if (filterGroup.value.length === 0) {
-    return t('表示する装備種別を選択してください');
+    return t('slotitemList.selectEquipmentTypes');
   }
-  return t('該当する装備が見つかりません');
+  return t('slotitemList.empty');
 })
 
 interface FilterCheckboxInfo {
@@ -675,7 +703,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 小口径主砲
     {
       key: FilterKey.smallGun,
-      title: t('小口径主砲'),
+      title: t('slotitemList.filterSmallGun'),
       checkboxImgType: SlotitemImgType.syuhou_syou,
       types: [
         SlotitemType.SmallMainGun,
@@ -688,7 +716,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 小口径主砲(高角砲)
     {
       key: FilterKey.smallAaGun,
-      title: t('小口径主砲(高角砲)'),
+      title: t('slotitemList.filterSmallAaGun'),
       checkboxImgType: SlotitemImgType.koukakuhou,
       types: [
         SlotitemType.SmallMainGun,
@@ -701,7 +729,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 中口径主砲
     {
       key: FilterKey.mediumGun,
-      title: t('中口径主砲'),
+      title: t('slotitemList.filterMediumGun'),
       checkboxImgType: SlotitemImgType.syuhou_tyuu,
       types: [
         SlotitemType.MediumMainGun,
@@ -714,7 +742,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 中口径主砲(高角砲)
     {
       key: FilterKey.mediumAaGun,
-      title: t('中口径主砲(高角砲)'),
+      title: t('slotitemList.filterMediumAaGun'),
       checkboxImgType: SlotitemImgType.koukakuhou,
       types: [
         SlotitemType.MediumMainGun,
@@ -727,7 +755,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 大口径主砲
     {
       key: FilterKey.largeGun,
-      title: t('大口径主砲'),
+      title: t('slotitemList.filterLargeGun'),
       checkboxImgType: SlotitemImgType.syuhou_dai,
       types: [
         SlotitemType.LargeMainGun,
@@ -737,7 +765,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 副砲
     {
       key: FilterKey.secondaryGun,
-      title: t('副砲'),
+      title: t('slotitemList.filterSecondaryGun'),
       checkboxImgType: SlotitemImgType.fukuhou,
       types: [
         SlotitemType.SecondaryGun,
@@ -750,7 +778,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 副砲(高角砲)
     {
       key: FilterKey.secondaryAaGun,
-      title: t('副砲(高角砲)'),
+      title: t('slotitemList.filterSecondaryAaGun'),
       checkboxImgType: SlotitemImgType.koukakuhou,
       types: [
         SlotitemType.SecondaryGun,
@@ -763,7 +791,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 魚雷
     {
       key: FilterKey.torpedo,
-      title: t('魚雷/甲標的/潜水艦魚雷'),
+      title: t('slotitemList.filterTorpedo'),
       checkboxImgType: SlotitemImgType.gyorai,
       types: [
         SlotitemType.Torpedo,
@@ -775,7 +803,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 艦上戦闘機
     {
       key: FilterKey.fighter,
-      title: t('艦上戦闘機'),
+      title: t('slotitemList.filterFighter'),
       checkboxImgType: SlotitemImgType.kanjyou_sentouki,
       types: [
         SlotitemType.Fighter,
@@ -785,7 +813,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 艦上爆撃機
     {
       key: FilterKey.diveBomber,
-      title: t('艦上爆撃機'),
+      title: t('slotitemList.filterDiveBomber'),
       checkboxImgType: SlotitemImgType.kanjyou_bakugekiki,
       types: [
         SlotitemType.DiveBomber,
@@ -795,7 +823,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 艦上攻撃機
     {
       key: FilterKey.torpedoBomber,
-      title: t('艦上攻撃機'),
+      title: t('slotitemList.filterTorpedoBomber'),
       checkboxImgType: SlotitemImgType.kanjyou_kougekiki,
       types: [
         SlotitemType.TorpedoBomber,
@@ -805,7 +833,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 艦上偵察機
     {
       key: FilterKey.recAircraft,
-      title: t('艦上偵察機'),
+      title: t('slotitemList.filterRecAircraft'),
       checkboxImgType: SlotitemImgType.kanjyou_teisatuki,
       types: [
         SlotitemType.RecAircraft,
@@ -815,7 +843,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 水上偵察機
     {
       key: FilterKey.recSeaplane,
-      title: t('水上偵察機'),
+      title: t('slotitemList.filterRecSeaplane'),
       checkboxImgType: SlotitemImgType.suitei,
       types: [
         SlotitemType.RecSeaplane,
@@ -825,7 +853,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 水上戦闘機
     {
       key: FilterKey.seaplaneFighter,
-      title: t('水上戦闘機'),
+      title: t('slotitemList.filterSeaplaneFighter'),
       checkboxImgType: SlotitemImgType.suijyou_sentouki,
       types: [
         SlotitemType.SeaplaneFighter,
@@ -835,7 +863,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 水上爆撃機
     {
       key: FilterKey.seaplaneBomber,
-      title: t('水上爆撃機'),
+      title: t('slotitemList.filterSeaplaneBomber'),
       checkboxImgType: SlotitemImgType.suitei,
       types: [
         SlotitemType.SeaplaneBomber,
@@ -845,7 +873,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 電探
     {
       key: FilterKey.radar,
-      title: t('電探'),
+      title: t('slotitemList.filterRadar'),
       checkboxImgType: SlotitemImgType.dentan,
       types: [
         SlotitemType.SmallRadar,
@@ -856,7 +884,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 対空強化弾
     {
       key: FilterKey.aaShell,
-      title: t('対空強化弾'),
+      title: t('slotitemList.filterAaShell'),
       checkboxImgType: SlotitemImgType.sansikidan,
       types: [
         SlotitemType.AAShell,
@@ -866,7 +894,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 対艦強化弾
     {
       key: FilterKey.apShell,
-      title: t('対艦強化弾'),
+      title: t('slotitemList.filterApShell'),
       checkboxImgType: SlotitemImgType.tekoudan,
       types: [
         SlotitemType.APShell,
@@ -876,7 +904,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // ダメコン
     {
       key: FilterKey.emergencyRepair,
-      title: t('ダメコン'),
+      title: t('slotitemList.filterEmergencyRepair'),
       checkboxImgType: SlotitemImgType.damekon,
       types: [
         SlotitemType.EmergencyRepair,
@@ -885,7 +913,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 機銃
     {
       key: FilterKey.aaGun,
-      title: t('機銃'),
+      title: t('slotitemList.filterAaGun'),
       checkboxImgType: SlotitemImgType.kijyu,
       types: [
         SlotitemType.AAGun,
@@ -895,7 +923,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // ソナー
     {
       key: FilterKey.sonar,
-      title: t('ソナー'),
+      title: t('slotitemList.filterSonar'),
       checkboxImgType: SlotitemImgType.sonar,
       types: [
         SlotitemType.Sonar,
@@ -906,7 +934,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 爆雷
     {
       key: FilterKey.depthCharge,
-      title: t('爆雷'),
+      title: t('slotitemList.filterDepthCharge'),
       checkboxImgType: SlotitemImgType.bakurai,
       types: [
         SlotitemType.DepthCharge,
@@ -916,7 +944,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 機関部強化
     {
       key: FilterKey.engineImp,
-      title: t('機関部強化'),
+      title: t('slotitemList.filterEngineImp'),
       checkboxImgType: SlotitemImgType.engine,
       types: [
         SlotitemType.EngineImp,
@@ -926,7 +954,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 上陸用舟艇
     {
       key: FilterKey.landingCraft,
-      title: t('上陸用舟艇'),
+      title: t('slotitemList.filterLandingCraft'),
       checkboxImgType: SlotitemImgType.daihatu,
       types: [
         SlotitemType.LandingCraft,
@@ -938,7 +966,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // オートジャイロ
     {
       key: FilterKey.autogyro,
-      title: t('オートジャイロ'),
+      title: t('slotitemList.filterAutogyro'),
       checkboxImgType: SlotitemImgType.heri,
       types: [
         SlotitemType.Autogyro,
@@ -948,7 +976,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 対潜哨戒機
     {
       key: FilterKey.aswAircraft,
-      title: t('対潜哨戒機'),
+      title: t('slotitemList.filterAswAircraft'),
       checkboxImgType: SlotitemImgType.taisensyoukaiki,
       types: [
         SlotitemType.ASBAircraft,
@@ -958,7 +986,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // バルジ
     {
       key: FilterKey.bulge,
-      title: t('バルジ'),
+      title: t('slotitemList.filterBulge'),
       checkboxImgType: SlotitemImgType.bulge,
       types: [
         SlotitemType.ExtraArmor,
@@ -970,7 +998,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 探照灯
     {
       key: FilterKey.searchlight,
-      title: t('探照灯'),
+      title: t('slotitemList.filterSearchlight'),
       checkboxImgType: SlotitemImgType.tansyoutou,
       types: [
         SlotitemType.Searchlight,
@@ -981,7 +1009,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // ドラム缶
     {
       key: FilterKey.drumcan,
-      title: t('ドラム缶'),
+      title: t('slotitemList.filterDrumcan'),
       checkboxImgType: SlotitemImgType.drumcan,
       types: [
         SlotitemType.STContainer,
@@ -990,7 +1018,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 艦艇修理施設
     {
       key: FilterKey.repairFacility,
-      title: t('艦艇修理施設'),
+      title: t('slotitemList.filterRepairFacility'),
       checkboxImgType: SlotitemImgType.syuurisisetu,
       types: [
         SlotitemType.RepairFacility,
@@ -999,7 +1027,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 照明弾
     {
       key: FilterKey.starShell,
-      title: t('照明弾'),
+      title: t('slotitemList.filterStarShell'),
       checkboxImgType: SlotitemImgType.syoumeidan,
       types: [
         SlotitemType.StarShell,
@@ -1008,7 +1036,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 司令部施設
     {
       key: FilterKey.commandFacility,
-      title: t('司令部施設'),
+      title: t('slotitemList.filterCommandFacility'),
       checkboxImgType: SlotitemImgType.sireibu,
       types: [
         SlotitemType.CommandFacility,
@@ -1018,7 +1046,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 航空要員
     {
       key: FilterKey.aviationPersonnel,
-      title: t('航空要員'),
+      title: t('slotitemList.filterAviationPersonnel'),
       checkboxImgType: SlotitemImgType.supana,
       types: [
         SlotitemType.AviationPersonnel,
@@ -1028,7 +1056,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 高射装置
     {
       key: FilterKey.aaDirector,
-      title: t('高射装置'),
+      title: t('slotitemList.filterAaDirector'),
       checkboxImgType: SlotitemImgType.kousyasouti,
       types: [
         SlotitemType.AADirector,
@@ -1038,7 +1066,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 対地装備
     {
       key: FilterKey.antiGroundEquipment,
-      title: t('対地装備'),
+      title: t('slotitemList.filterAntiGroundEquipment'),
       checkboxImgType: SlotitemImgType.taiti,
       types: [
         SlotitemType.AntiGroundEquipment,
@@ -1048,7 +1076,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 水上艦要員
     {
       key: FilterKey.shipPersonnel,
-      title: t('水上艦要員'),
+      title: t('slotitemList.filterShipPersonnel'),
       checkboxImgType: SlotitemImgType.mihariin,
       types: [
         SlotitemType.ShipPersonnel,
@@ -1058,7 +1086,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 大型飛行艇
     {
       key: FilterKey.largeFlyingBoat,
-      title: t('大型飛行艇'),
+      title: t('slotitemList.filterLargeFlyingBoat'),
       checkboxImgType: SlotitemImgType.oogata_hikoutei,
       types: [
         SlotitemType.LargeFlyingBoat,
@@ -1068,7 +1096,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 戦闘糧食
     {
       key: FilterKey.combatRation,
-      title: t('戦闘糧食'),
+      title: t('slotitemList.filterCombatRation'),
       checkboxImgType: SlotitemImgType.sentouryousyoku,
       types: [
         SlotitemType.CombatRation,
@@ -1077,7 +1105,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 補給物資
     {
       key: FilterKey.supplies,
-      title: t('補給物資'),
+      title: t('slotitemList.filterSupplies'),
       checkboxImgType: SlotitemImgType.hokyuubussi,
       types: [
         SlotitemType.Supplies,
@@ -1086,7 +1114,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 陸戦
     {
       key: FilterKey.landBasedFighter,
-      title: t('陸上戦闘機'),
+      title: t('slotitemList.filterLandBasedFighter'),
       checkboxImgType: SlotitemImgType.rikusen,
       types: [
         SlotitemType.LandFighter,
@@ -1097,7 +1125,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 陸攻
     {
       key: FilterKey.landBasedAttackAircraft,
-      title: t('陸上攻撃機'),
+      title: t('slotitemList.filterLandBasedAttackAircraft'),
       checkboxImgType: SlotitemImgType.rikukou,
       types: [
         SlotitemType.LandAttackAircraft,
@@ -1110,7 +1138,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 噴式戦闘爆撃機
     {
       key: FilterKey.landBasedRecAircraft,
-      title: t('噴式戦闘爆撃機'),
+      title: t('slotitemList.filterLandBasedRecAircraft'),
       checkboxImgType: SlotitemImgType.funsiki1,
       types: [
         SlotitemType.JetFighter,
@@ -1136,7 +1164,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 潜水艦装備
     {
       key: FilterKey.submarineEquipment,
-      title: t('潜水艦装備'),
+      title: t('slotitemList.filterSubmarineEquipment'),
       checkboxImgType: SlotitemImgType.sensui_soubi,
       types: [
         SlotitemType.SubmarineEquipment,
@@ -1154,7 +1182,7 @@ function filterCheckboxInfos(): FilterCheckboxInfo[] {
     // 発煙装置(気球込み)
     {
       key: FilterKey.smokeScreen,
-      title: t('発煙装置/防空気球'),
+      title: t('slotitemList.filterSmokeScreen'),
       checkboxImgType: SlotitemImgType.hatuensouti,
       types: [
         SlotitemType.SurfaceShipEquipment,
@@ -2093,10 +2121,10 @@ function getRemodelNames(data: SlotItemData): BuildHtmlNameType[] {
             class="type-img"
             :src="getTypeImgSrc(info.checkboxImgType)" />
         </label>
-        <div class="input-buttons" :title="t('フィルタをクリア')">
+        <div class="input-buttons" :title="t('slotitemList.clearFilters')">
           <div class="this-buttons">
-            <b-button size="is-small" @click="checkAllFilters">{{ t('全チェック') }}</b-button>
-            <b-button size="is-small" @click="clearFilters">{{ t('クリア', [], 'input') }}</b-button>
+            <b-button size="is-small" @click="checkAllFilters">{{ t('slotitemList.checkAll') }}</b-button>
+            <b-button size="is-small" @click="clearFilters">{{ t('slotitemList.clearInput') }}</b-button>
           </div>
         </div>
       </div>
@@ -2136,7 +2164,7 @@ function getRemodelNames(data: SlotItemData): BuildHtmlNameType[] {
           <span>ID<span v-if="isSortedField('mst.api_id')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
-          <span :title="t('内部ID: ')+props.row.api.api_id">{{ props.row.mst.api_id }}</span>
+          <span :title="t('slotitemList.internalId')+props.row.api.api_id">{{ props.row.mst.api_id }}</span>
         </template>
       </b-table-column>
 
@@ -2172,7 +2200,7 @@ function getRemodelNames(data: SlotItemData): BuildHtmlNameType[] {
         >
         <template #header>
           <div class="name-header" @click.stop>
-            <span>{{ t('装備名') }}<span v-if="isSortedField('mst.api_name')" class="order-text">{{ getOrderText() }}</span></span>
+            <span>{{ t('slotitemList.equipmentName') }}<span v-if="isSortedField('mst.api_name')" class="order-text">{{ getOrderText() }}</span></span>
             <b-autocomplete
               v-model="slotitemNameFilter"
               size="is-small"
@@ -2181,7 +2209,7 @@ function getRemodelNames(data: SlotItemData): BuildHtmlNameType[] {
               open-on-focus
               clearable
               icon-pack="fa"
-              :placeholder="t('装備名で絞り込み')"
+              :placeholder="t('slotitemList.namePlaceholder')"
               @click.stop
               @select="onSelectSlotitemNameCandidate"
             >
@@ -2190,7 +2218,7 @@ function getRemodelNames(data: SlotItemData): BuildHtmlNameType[] {
                   <span class="type-img-content"><img 
                     class="type-img" 
                       :src="getTypeImgSrcFromMst(props.option.mst)" /></span><span>{{ gameText(props.option.mst.api_name) }}</span><span
-                      class="slotitem-count">{{ t('装備数：') }}{{ props.option.count }}</span>
+                      class="slotitem-count">{{ t('slotitemList.equipmentCount') }}{{ props.option.count }}</span>
                 </div>
               </template>
             </b-autocomplete>
@@ -2210,7 +2238,7 @@ function getRemodelNames(data: SlotItemData): BuildHtmlNameType[] {
         cell-class="slotitem-rare"
         >
         <template #header>
-          <span>{{ t('レア') }}<span v-if="isSortedField('mst.api_rare')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('slotitemList.rarity') }}<span v-if="isSortedField('mst.api_rare')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <template #default="props">
           <span>{{ getRareText(props.row) }}</span>
@@ -2223,7 +2251,7 @@ function getRemodelNames(data: SlotItemData): BuildHtmlNameType[] {
         cell-class="slotitem-detail"
         >
         <template #header>
-          <span>{{ t('アイテム詳細') }}<span v-if="isSortedField('internalDetail')" class="order-text">{{ getOrderText() }}</span></span>
+          <span>{{ t('slotitemList.details') }}<span v-if="isSortedField('internalDetail')" class="order-text">{{ getOrderText() }}</span></span>
         </template>
         <!-- XSS attack対象なし -->
         <!-- eslint-disable vue/no-v-html -->
@@ -2236,7 +2264,7 @@ function getRemodelNames(data: SlotItemData): BuildHtmlNameType[] {
 
       <b-table-column header-class="slotitem-equiped" cell-class="slotitem-equiped">
         <template #header>
-          <span>{{ t('装備艦') }}</span>
+          <span>{{ t('slotitemList.equippedShips') }}</span>
         </template>
         <template #default="props">
           <div 
