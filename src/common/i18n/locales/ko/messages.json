@@ -409,5 +409,15 @@
     "shipName": "함선명",
     "probability": "확률",
     "dropCount": "@:{'terms.drop'} 수"
+  },
+  "dropByShipControl": {
+    "battleshipClass": "@:{'terms.battleshipClass'}",
+    "aircraftCarrier": "@:{'terms.aircraftCarrier'}",
+    "heavyCruiserClass": "@:{'terms.heavyCruiserClass'}",
+    "lightCruiserClass": "@:{'terms.lightCruiserClass'}",
+    "destroyer": "@:{'terms.destroyer'}",
+    "coastalDefenseShip": "@:{'terms.coastalDefenseShip'}",
+    "submarine": "@:{'terms.submarine'}",
+    "auxiliaryShips": "@:{'terms.auxiliaryShips'}"
   }
 }

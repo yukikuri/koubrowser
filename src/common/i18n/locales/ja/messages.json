@@ -409,5 +409,15 @@
     "shipName": "艦名",
     "probability": "確率",
     "dropCount": "@:{'terms.drop'}数"
+  },
+  "dropByShipControl": {
+    "battleshipClass": "@:{'terms.battleshipClass'}",
+    "aircraftCarrier": "@:{'terms.aircraftCarrier'}",
+    "heavyCruiserClass": "@:{'terms.heavyCruiserClass'}",
+    "lightCruiserClass": "@:{'terms.lightCruiserClass'}",
+    "destroyer": "@:{'terms.destroyer'}",
+    "coastalDefenseShip": "@:{'terms.coastalDefenseShip'}",
+    "submarine": "@:{'terms.submarine'}",
+    "auxiliaryShips": "@:{'terms.auxiliaryShips'}"
   }
 }

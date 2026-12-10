@@ -32,16 +32,16 @@ interface TabInfo {
   name: string;
   types: ApiShipType[];
 }
-const tabNames: TabInfo[] = [
-  { name: t('戦艦級'), types: ApiShipTypeSenkanClasses },
-  { name: t('航空母艦'), types: ApiShipTypeKuboClasses },
-  { name: t('重巡級'), types: ApiShipTypeJyujyunClasses },
-  { name: t('軽巡級'), types: ApiShipTypeKeijyunClasses },
-  { name: t('駆逐艦'), types: ApiShipTypeKutikukanClasses },
-  { name: t('海防艦'), types: ApiShipTypeKaiboukanClasses },
-  { name: t('潜水艦'), types: ApiShipTypeSensuikanClasses },
-  { name: t('補助艦艇'), types: ApiShipTypeHojoClasses },
-];
+const tabNames = computed<TabInfo[]>(() => [
+  { name: t('dropByShipControl.battleshipClass'), types: ApiShipTypeSenkanClasses },
+  { name: t('dropByShipControl.aircraftCarrier'), types: ApiShipTypeKuboClasses },
+  { name: t('dropByShipControl.heavyCruiserClass'), types: ApiShipTypeJyujyunClasses },
+  { name: t('dropByShipControl.lightCruiserClass'), types: ApiShipTypeKeijyunClasses },
+  { name: t('dropByShipControl.destroyer'), types: ApiShipTypeKutikukanClasses },
+  { name: t('dropByShipControl.coastalDefenseShip'), types: ApiShipTypeKaiboukanClasses },
+  { name: t('dropByShipControl.submarine'), types: ApiShipTypeSensuikanClasses },
+  { name: t('dropByShipControl.auxiliaryShips'), types: ApiShipTypeHojoClasses },
+]);
 
 // -----------------------------------------------------------------
 //
@@ -142,7 +142,7 @@ const shipsByType = computed(() : ShipInfo[] => {
 
   const msts = dropShips.value
   const ret: ShipInfo[] = [];
-  const tab = tabNames[tabIndex.value];
+  const tab = tabNames.value[tabIndex.value];
   for (const mst of msts) {
     if (tab.types.indexOf(mst.api_stype) >= 0) {
       ret.push({mst});
