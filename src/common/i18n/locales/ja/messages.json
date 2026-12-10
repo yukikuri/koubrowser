@@ -402,5 +402,12 @@
     "dropCount": "@:{'terms.drop'}数",
     "dropCountByRank": "ランク別@:{'terms.drop'}数",
     "winRank": "勝利ランク"
+  },
+  "dropByShipArea": {
+    "noDrop": "@:{'terms.drop'}無し",
+    "total": "合計",
+    "shipName": "艦名",
+    "probability": "確率",
+    "dropCount": "@:{'terms.drop'}数"
   }
 }

@@ -96,7 +96,7 @@ function updateTableDatas(drops: AggregatedShipDrop[]): void {
   const totalCounts: RankDropCounts = [0, 0, 0];
   drops.forEach((drop) => {
     const mst = drop.shipId > 0 ? svdata.mstShip(drop.shipId) : null;
-    const shipName = drop.shipId > 0 ? (mst ? shipText(mst.api_name) : '????') : t('ドロップ無し');
+    const shipName = drop.shipId > 0 ? (mst ? shipText(mst.api_name) : '????') : t('dropByShipArea.noDrop');
     const count = drop.counts.reduce((acc, cur) => acc + cur, 0);
     drop.counts.forEach((c, idx) => {
       totalCounts[idx] += c;
@@ -127,7 +127,7 @@ function updateTableDatas(drops: AggregatedShipDrop[]): void {
   // total row
   const totalRow: DataType = {
     shipId: totalRowId,
-    shipName: t('合計'),
+    shipName: t('dropByShipArea.total'),
     counts: totalCounts,
     rate: -1,
     count: totalCount,
@@ -339,7 +339,7 @@ const locationStyle = computed<string>(() => {
 
           <b-table-column centered header-class="ship-name" cell-class="ship-name">
             <template #header>
-              <span>{{ t('艦名') }}</span>
+              <span>{{ t('dropByShipArea.shipName') }}</span>
             </template>
             <template #default="slotProps">
               <span 
@@ -354,7 +354,7 @@ const locationStyle = computed<string>(() => {
 
           <b-table-column centered header-class="drop-rate" cell-class="drop-rate">
             <template #header>
-              <span>{{ t('確率') }}</span>
+              <span>{{ t('dropByShipArea.probability') }}</span>
             </template>
             <template #default="slotProps">
               <span v-if="slotProps.row.rate >= 0">{{ slotProps.row.rate }}%</span>
@@ -363,7 +363,7 @@ const locationStyle = computed<string>(() => {
 
           <b-table-column centered header-class="drop-count" cell-class="drop-count">
             <template #header>
-              <span>{{ t('ドロップ数') }}</span>
+              <span>{{ t('dropByShipArea.dropCount') }}</span>
             </template>
             <template #default="slotProps">
               <span>S:{{ slotProps.row.counts[RankDropCountIndex.S] }} A:{{ slotProps.row.counts[RankDropCountIndex.A] }} B:{{ slotProps.row.counts[RankDropCountIndex.B] }}</span>

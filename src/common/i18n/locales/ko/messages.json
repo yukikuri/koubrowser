@@ -402,5 +402,12 @@
     "dropCount": "@:{'terms.drop'} 수",
     "dropCountByRank": "등급별 @:{'terms.drop'} 수",
     "winRank": "승리 등급"
+  },
+  "dropByShipArea": {
+    "noDrop": "@:{'terms.drop'} 없음",
+    "total": "합계",
+    "shipName": "함선명",
+    "probability": "확률",
+    "dropCount": "@:{'terms.drop'} 수"
   }
 }
