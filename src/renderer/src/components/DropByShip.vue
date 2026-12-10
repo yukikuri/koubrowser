@@ -299,11 +299,11 @@ onUnmounted(() => {
   console.log('drop ship history destroyed')
 })
 
-const HELP_TEXT_PLEASE_SELECT_SHIP = t('艦名を選択するとドロップ履歴が表示されます');
-const HELP_TEXT_NO_RECORD = t('該当するドロップ履歴が見つかりません');
-const HELP_TEXT_FETCHING = t('ドロップ履歴を取得中です...');
+const HELP_TEXT_PLEASE_SELECT_SHIP = computed(() => t('dropByShip.selectShipHelp'));
+const HELP_TEXT_NO_RECORD = computed(() => t('dropByShip.noHistory'));
+const HELP_TEXT_FETCHING = computed(() => t('dropByShip.loading'));
 const emptyText = computed<string>(() => {
-  return t('該当レコード無し');
+  return t('dropByShip.empty');
 })
 
 // -----------------------------------------------------------------
@@ -349,18 +349,18 @@ const getAreaCellText = (data: ShipDropTableData): string => {
 
 const helpText = computed<string>(() => {
   if (! dropShipId.value) {
-    return HELP_TEXT_PLEASE_SELECT_SHIP;
+    return HELP_TEXT_PLEASE_SELECT_SHIP.value;
   }
   if (recordFetching.value) {
     const mst = svdata.mstShip(dropShipId.value);
-    const shipName = mst ? '「'+shipText(mst.api_name)+t('」の') : '';
-    return shipName + HELP_TEXT_FETCHING;
+    const shipName = mst ? '「'+shipText(mst.api_name)+t('dropByShip.shipNameSuffix') : '';
+    return shipName + HELP_TEXT_FETCHING.value;
   }
-  return HELP_TEXT_NO_RECORD;
+  return HELP_TEXT_NO_RECORD.value;
 });
 
 const noMapInfoTitle = computed<string>(() => {
-  return t('3-5 北方AL海域 K(Boss)')
+  return t('dropByShip.exampleMap')
 });
 
 const isOverlayHelpVisible = computed<boolean>(() => {
@@ -406,7 +406,7 @@ const isInitialState = computed<boolean>(() => {
       >
         <b-table-column centered header-class="drop-area" sortable field="areaId" cell-class="drop-area">
           <template #header>
-            <span>{{ shipHeaderText }}{{ t(' ドロップ海域') }}<span
+            <span>{{ shipHeaderText }}{{ t('dropByShip.dropArea') }}<span
               v-if="isSortedField('areaId')" class="order-text">{{ getOrderText() }}</span></span>
           </template>
           <template #default="props">
@@ -418,7 +418,7 @@ const isInitialState = computed<boolean>(() => {
 
         <b-table-column centered header-class="drop-rate" sortable field="rate" cell-class="drop-rate">
           <template #header>
-            <span>{{ t('確率') }}<span
+            <span>{{ t('dropByShip.probability') }}<span
               v-if="isSortedField('rate')" class="order-text">{{ getOrderText() }}</span></span>
           </template>
           <template #default="props">
@@ -428,7 +428,7 @@ const isInitialState = computed<boolean>(() => {
 
         <b-table-column centered header-class="drop-count" sortable field="dropCount" cell-class="drop-count">
           <template #header>
-            <span>{{ t('ドロップ数') }}<span
+            <span>{{ t('dropByShip.dropCount') }}<span
               v-if="totalDropCount >= 0">({{ totalDropCount }})</span><span 
               v-if="isSortedField('dropCount')" class="order-text">{{ getOrderText() }}</span></span>
           </template>
@@ -439,7 +439,7 @@ const isInitialState = computed<boolean>(() => {
 
         <b-table-column centered header-class="rank-drop-count" sortable field="rankDropCount" cell-class="rank-drop-count">
           <template #header>
-            <span>{{ t('ランク別ドロップ数') }}<span
+            <span>{{ t('dropByShip.dropCountByRank') }}<span
               v-if="isSortedField('rankDropCount')" class="order-text">{{ getOrderText() }}</span></span>
           </template>
           <template #default="props">
@@ -449,7 +449,7 @@ const isInitialState = computed<boolean>(() => {
 
         <b-table-column centered header-class="drop-rank" sortable field="rankOrder" cell-class="drop-rank">
           <template #header>
-            <span>{{ t('勝利ランク') }}<span
+            <span>{{ t('dropByShip.winRank') }}<span
               v-if="isSortedField('rankOrder')" class="order-text">{{ getOrderText() }}</span></span>
           </template>
           <template #default="props">

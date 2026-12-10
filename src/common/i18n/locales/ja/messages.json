@@ -389,5 +389,18 @@
     "combinedFleet": "連合艦隊:",
     "combinedAirPower": "連合艦隊制空値:",
     "airBaseAvailable": "airbase有: "
+  },
+  "dropByShip": {
+    "selectShipHelp": "艦名を選択すると@:{'terms.drop'}履歴が表示されます",
+    "noHistory": "該当する@:{'terms.drop'}履歴が見つかりません",
+    "loading": "@:{'terms.drop'}履歴を取得中です...",
+    "empty": "該当レコード無し",
+    "shipNameSuffix": "」の",
+    "exampleMap": "3-5 北方AL海域 K(Boss)",
+    "dropArea": " @:{'terms.drop'}海域",
+    "probability": "確率",
+    "dropCount": "@:{'terms.drop'}数",
+    "dropCountByRank": "ランク別@:{'terms.drop'}数",
+    "winRank": "勝利ランク"
   }
 }

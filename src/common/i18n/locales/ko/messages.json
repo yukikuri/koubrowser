@@ -389,5 +389,18 @@
     "combinedFleet": "연합함대:",
     "combinedAirPower": "연합함대 제공치:",
     "airBaseAvailable": "airbase 있음: "
+  },
+  "dropByShip": {
+    "selectShipHelp": "함선명을 선택하면 @:{'terms.drop'} 기록을 표시합니다",
+    "noHistory": "해당 @:{'terms.drop'} 기록이 없습니다",
+    "loading": "@:{'terms.drop'} 기록을 불러오는 중...",
+    "empty": "해당 기록 없음",
+    "shipNameSuffix": "」의",
+    "exampleMap": "3-5 북방 AL 해역 K(Boss)",
+    "dropArea": " @:{'terms.drop'} 해역",
+    "probability": "확률",
+    "dropCount": "@:{'terms.drop'} 수",
+    "dropCountByRank": "등급별 @:{'terms.drop'} 수",
+    "winRank": "승리 등급"
   }
 }
