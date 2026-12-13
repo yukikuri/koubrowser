@@ -1,4 +1,5 @@
-import { normalizeLanguage, translate } from '@common/i18n'
+import { normalizeLanguage } from '@common/i18n'
+import { translate } from './i18n'
 import {
   BrowserWindow,
   ipcMain,
@@ -671,7 +672,7 @@ export class KcApp {
     const iconPath = app.isPackaged 
       ? path.join(process.resourcesPath, 'resources/app.ico') : path.join(__dirname, '../../resources/app.ico')
     this.assist_window = new BrowserWindow({
-      title: translate(gameSetting.language, '甲ブラウザ'),
+      title: translate(gameSetting.language, 'kcBrowser.title'),
       icon: iconPath,
       parent: this.main_window,
       useContentSize: true,
@@ -769,7 +770,7 @@ export class KcApp {
     // 非表示で作成
     // 現オプション設定内容を取得後に表示
     this.option_window = new BrowserWindow({
-      title: translate(gameSetting.language, '甲ブラウザ 設定'),
+      title: translate(gameSetting.language, 'kcBrowser.settingsTitle'),
       show: false,
       icon: iconPath,
       frame: false,
@@ -970,54 +971,54 @@ export class KcApp {
 
     const template: (MenuItem | Electron.MenuItemConstructorOptions)[] = [
       {
-        label: translate(gameSetting.language, 'ファイル'),
+        label: translate(gameSetting.language, 'kcBrowser.file'),
         submenu: [
           {
-            label: translate(gameSetting.language, '閉じる'),
+            label: translate(gameSetting.language, 'kcBrowser.close'),
             accelerator: 'Ctrl+W',
             role: 'close',
           }
         ]
       },
       {
-        label: translate(gameSetting.language, '表示'),
+        label: translate(gameSetting.language, 'kcBrowser.view'),
         submenu: [
           {
-            label: translate(gameSetting.language, 'リロード'),
+            label: translate(gameSetting.language, 'kcBrowser.reload'),
             accelerator: 'Ctrl+R',
             role: 'reload',
           },
           {
-            label: translate(gameSetting.language, 'リロード'),
+            label: translate(gameSetting.language, 'kcBrowser.reload'),
             accelerator: 'F5',
             role: 'reload',
             visible: false
           },
           {
-            label: translate(gameSetting.language, 'キャッシュを無視してリロード'),
+            label: translate(gameSetting.language, 'kcBrowser.reloadIgnoringCache'),
             accelerator: 'Ctrl+Shift+R',
             role: 'forceReload',
           },
           {
-            label: translate(gameSetting.language, 'キャッシュを無視してリロード'),
+            label: translate(gameSetting.language, 'kcBrowser.reloadIgnoringCache'),
             accelerator: 'Ctrl+F5',
             role: 'forceReload',
             visible: false
           },
           { type: 'separator' },
           {
-            label: translate(gameSetting.language, '戻る'),
+            label: translate(gameSetting.language, 'kcBrowser.back'),
             accelerator: 'Alt+Left',
             click: (_menuItem, window) => goBackFoward(window?.id ?? -1, true)
           },
           {
-            label: translate(gameSetting.language, '進む'),
+            label: translate(gameSetting.language, 'kcBrowser.forward'),
             accelerator: 'Alt+Right',
             click: (_menuItem, window) => goBackFoward(window?.id ?? -1, false)
           },
           { type: 'separator' },
           {
-            label: translate(gameSetting.language, '開発者ツール'),
+            label: translate(gameSetting.language, 'kcBrowser.developerTools'),
             accelerator: 'F12',
             role: 'toggleDevTools',
           }
@@ -1489,7 +1490,7 @@ export class KcApp {
 
     const result = dialog.showOpenDialogSync(
       this.option_window, {
-      title: translate(gameSetting.language, 'キャプチャ保存先フォルダを選択'),
+      title: translate(gameSetting.language, 'kcBrowser.selectCaptureFolder'),
       properties: ['openDirectory', 'createDirectory']
     })
     if (result && result.length > 0) {
@@ -1510,7 +1511,7 @@ export class KcApp {
 
     const result = dialog.showOpenDialogSync(
       this.option_window, {
-      title: translate(gameSetting.language, '読み込む拡張機能フォルダを選択'),
+      title: translate(gameSetting.language, 'kcBrowser.selectExtensionFolder'),
       properties: ['openDirectory']
     })
     if (result && result.length > 0) {
@@ -1648,7 +1649,7 @@ export class KcApp {
             this.wsRecording.bytesWritten,
             'bytes written'
           )
-          dialog.showErrorBox(translate(gameSetting.language, 'レコーディング失敗'), translate(gameSetting.language, 'ファイル書き込みに失敗しました'))
+          dialog.showErrorBox(translate(gameSetting.language, 'kcBrowser.recordingFailed'), translate(gameSetting.language, 'kcBrowser.fileWriteFailed'))
           const path = this.wsRecording.path
           this.wsRecording.end(() => {
             fs.unlinkSync(path)
@@ -1858,7 +1859,7 @@ export class KcApp {
         const buf = iconv.encode(lines, 'Shift_JIS')
         fs.open(dialog_return.filePath, 'w', (err, fd) => {
           if (err) {
-            dialog.showErrorBox(translate(gameSetting.language, '保存に失敗しました'), dialog_return.filePath ?? translate(gameSetting.language, 'パスがありません'))
+            dialog.showErrorBox(translate(gameSetting.language, 'kcBrowser.saveFailed'), dialog_return.filePath ?? translate(gameSetting.language, 'kcBrowser.missingPath'))
           } else {
             fs.write(fd, buf, 0, buf.length, (err, _written, _buffer) => {
               fs.close(fd, (err) => {
@@ -1869,8 +1870,8 @@ export class KcApp {
               debug('save writed to file', dialog_return.filePath, err)
               if (err) {
                 dialog.showErrorBox(
-                  translate(gameSetting.language, '書き込みに失敗しました'),
-                  dialog_return.filePath ?? translate(gameSetting.language, 'パスがありません')
+                  translate(gameSetting.language, 'kcBrowser.writeFailed'),
+                  dialog_return.filePath ?? translate(gameSetting.language, 'kcBrowser.missingPath')
                 )
               }
             })

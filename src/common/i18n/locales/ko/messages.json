@@ -719,5 +719,24 @@
   "questSchemaUpdate": {
     "applyFailed": "@:{'terms.quests'} 데이터 업데이트를 적용하지 못했습니다.",
     "retryApply": "@:{'terms.quests'} 데이터 업데이트를 적용하지 못했습니다. 클릭하여 다시 시도해 주세요."
+  },
+  "kcBrowser": {
+    "title": "@:{'terms.appName'}",
+    "settingsTitle": "@:{'terms.appName'} 설정",
+    "file": "파일",
+    "close": "닫기",
+    "view": "표시",
+    "reload": "새로고침",
+    "reloadIgnoringCache": "캐시를 무시하고 새로고침",
+    "back": "뒤로",
+    "forward": "앞으로",
+    "developerTools": "개발자 도구",
+    "selectCaptureFolder": "캡처 저장 폴더 선택",
+    "selectExtensionFolder": "불러올 확장 프로그램 폴더 선택",
+    "recordingFailed": "녹화 실패",
+    "fileWriteFailed": "파일을 저장하지 못했습니다",
+    "saveFailed": "저장하지 못했습니다",
+    "missingPath": "경로가 없습니다",
+    "writeFailed": "파일을 쓰지 못했습니다"
   }
 }

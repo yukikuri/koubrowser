@@ -719,5 +719,24 @@
   "questSchemaUpdate": {
     "applyFailed": "@:{'terms.quests'}データの更新を適用できませんでした。",
     "retryApply": "@:{'terms.quests'}データの更新を適用できませんでした。クリックして再試行してください。"
+  },
+  "kcBrowser": {
+    "title": "@:{'terms.appName'}",
+    "settingsTitle": "@:{'terms.appName'} 設定",
+    "file": "ファイル",
+    "close": "閉じる",
+    "view": "表示",
+    "reload": "リロード",
+    "reloadIgnoringCache": "キャッシュを無視してリロード",
+    "back": "戻る",
+    "forward": "進む",
+    "developerTools": "開発者ツール",
+    "selectCaptureFolder": "キャプチャ保存先フォルダを選択",
+    "selectExtensionFolder": "読み込む拡張機能フォルダを選択",
+    "recordingFailed": "レコーディング失敗",
+    "fileWriteFailed": "ファイル書き込みに失敗しました",
+    "saveFailed": "保存に失敗しました",
+    "missingPath": "パスがありません",
+    "writeFailed": "書き込みに失敗しました"
   }
 }
