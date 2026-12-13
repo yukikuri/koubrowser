@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { t } from '../../i18n'
+import { language, t } from '../../i18n'
 
-import { onMounted, onUnmounted, computed, ref } from 'vue'
+import { onMounted, onUnmounted, computed, ref, watch } from 'vue'
 import type { MaterialChartData } from '@common/record'
 import ChartImage from '@assets/img/chart.svg'
 import moment from 'moment'
@@ -90,6 +90,31 @@ const series_state: SeriesStates = {
 let date_from = 0
 let date_to = 0
 
+function rangeButtons(): Highcharts.RangeSelectorButtonsOptions[] {
+  return [
+    { type: 'hour', count: 6, text: '6H' },
+    { type: 'hour', count: 12, text: '12H' },
+    { type: 'day', count: 1, text: t('chartMaterial.day') },
+    { type: 'week', count: 1, text: t('chartMaterial.week') },
+    { type: 'month', count: 1, text: t('chartMaterial.month') },
+    { type: 'month', count: 3, text: t('chartMaterial.threeMonths') },
+    { type: 'month', count: 6, text: t('chartMaterial.sixMonths') },
+    { type: 'ytd', text: t('chartMaterial.yearToDate') },
+    { type: 'year', count: 1, text: t('chartMaterial.year') },
+    { type: 'all', text: t('chartMaterial.all') }
+  ]
+}
+
+watch(language, () => {
+  if (!chart) return
+  // Highcharts keeps the existing no-data label until it is hidden.
+  if ('hideNoData' in chart && typeof chart.hideNoData === 'function') chart.hideNoData()
+  chart.update({
+    lang: { noData: t('chartMaterial.noData') },
+    rangeSelector: { buttons: rangeButtons(), selected: undefined }
+  })
+})
+
 function drawChart(datas: MaterialChartData): void {
   console.log('material record len', datas[0].length);
 
@@ -128,18 +153,6 @@ function drawChart(datas: MaterialChartData): void {
       formatter: xAxisFormatter,
     }
   };
-  const zoom_buttons: Highcharts.RangeSelectorButtonsOptions[] = [
-    { type: 'hour', count: 6, text: '6H' },
-    { type: 'hour', count: 12, text: '12H' },
-    { type: 'day', count: 1, text: t('日') },
-    { type: 'week', count: 1, text: t('週') },
-    { type: 'month', count: 1, text: t('月') },
-    { type: 'month', count: 3, text: t('3ヶ月') },
-    { type: 'month', count: 6, text: t('半年') },
-    { type: 'ytd', text: t('今年') },
-    { type: 'year', count: 1, text: t('1年') },
-    { type: 'all', text: t('全て') }
-  ];
 
   function TooltipFormatter(this: Highcharts.TooltipFormatterContextObject,
     _tooltip: Highcharts.Tooltip): (false|string|Array<(string|null|undefined)>|null|undefined) {
@@ -197,7 +210,7 @@ function drawChart(datas: MaterialChartData): void {
       spacingTop: 61,
     },
     lang: {
-      noData: t('表示するデータがありません。'),
+      noData: t('chartMaterial.noData'),
     },
     noData: {
       style: {
@@ -219,7 +232,7 @@ function drawChart(datas: MaterialChartData): void {
         //align: 'center',
         align: 'left',
       },
-      buttons: zoom_buttons,
+      buttons: rangeButtons(),
       labelStyle: {
         display: 'none',
       },
@@ -399,8 +412,8 @@ defineExpose({
         <button class="buxite" :class="{ 'is-visible': isSeriesBuxiteVisible}" @click="toggleSeries('buxite')"><span class="s-icon titlebar-buxite"><span class="line-word"></span></span></button>
       </div>
       <div v-if="isValidDateRange" class="chart-material-detail">
-        <ChartImage class="chart-image" />{{ t(' 資源チャート: ') }}{{dateFrom}} ～ {{dateTo}}
-        <span :class="{ 'is-visible': isAnySeriesVisible}">{{ t('増減 ') }}</span>
+        <ChartImage class="chart-image" />{{ t('chartMaterial.materialTitle') }}{{dateFrom}} ～ {{dateTo}}
+        <span :class="{ 'is-visible': isAnySeriesVisible}">{{ t('chartMaterial.change') }}</span>
         <span class="fuel mr-1" :class="diffFuelClass"><span class="s-icon titlebar-fuel">{{fuelDiff}}</span></span>
         <span class="bull mr-1" :class="diffBullClass"><span class="s-icon titlebar-bull">{{bullDiff}}</span></span>
         <span class="steel mr-1" :class="diffSteelClass"><span class="s-icon titlebar-steel">{{steelDiff}}</span></span>

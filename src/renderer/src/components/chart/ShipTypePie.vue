@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '../../i18n'
+import { language, t } from '../../i18n'
 
 import { ref, watch, onMounted, onUnmounted } from 'vue';
 import Highcharts from 'highcharts';
@@ -68,7 +68,7 @@ function createChart(): void {
       headerFormat: '',
       formatter: function () {
         const p = this.point;
-        const name = p.name === '-' ? t('なし') : p.name;
+        const name = p.name === '-' ? t('chartPie.none') : p.name;
         return `<span>${name}: ${p.y}</span><br/><span>${Highcharts.numberFormat(p.percentage!,1)}%</span>`;
       },
       padding: 4,
@@ -126,7 +126,7 @@ function createChart(): void {
       }
     },
     series: [{
-      name: t('割合'),
+      name: t('chartPie.ratio'),
       data: props.seriesData ?? [],
       type: 'pie',
     }],
@@ -147,6 +147,13 @@ function updateChartLegends(): void {
   });
   legends.value = localLegends;
 }
+
+watch(language, () => {
+  if (!chart) return;
+  chart.tooltip.hide(0);
+  chart.update({ series: [{ type: 'pie', name: t('chartPie.ratio') }] });
+  updateChartLegends();
+});
 
 onMounted(() => {
   console.log('ShipTypePie mounted. chartEl:', !!chartEl.value);
@@ -179,7 +186,7 @@ function getLegendColorboxStyle(legend: LegendInfo): string {
 
 function getLegendText(legend: LegendInfo): string {
   const pt = legend.pt;
-  const name = pt.name === '-' ? t('なし') : pt.name;
+  const name = pt.name === '-' ? t('chartPie.none') : pt.name;
   const percentage = getPercentage(pt);
   const percentageText = percentage ? ' (' + percentage + ')' : ''
   return `${name} ${pt.y}${percentageText}`;

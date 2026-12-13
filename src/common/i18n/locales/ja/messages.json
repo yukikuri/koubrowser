@@ -564,5 +564,23 @@
     "minimize": "最小化",
     "close": "閉じる",
     "screenshotSaved": " スクリーンショットを保存しました: "
+  },
+  "chartMaterial": {
+    "day": "日",
+    "week": "週",
+    "month": "月",
+    "threeMonths": "3ヶ月",
+    "sixMonths": "半年",
+    "yearToDate": "今年",
+    "year": "1年",
+    "all": "全て",
+    "noData": "表示するデータがありません。",
+    "kitTitle": " 資材チャート: ",
+    "materialTitle": " 資源チャート: ",
+    "change": "増減 "
+  },
+  "chartPie": {
+    "none": "なし",
+    "ratio": "割合"
   }
 }

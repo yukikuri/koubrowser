@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { t } from '../../i18n'
+import { language, t } from '../../i18n'
 
-import { onMounted, onUnmounted, computed, ref } from 'vue'
+import { onMounted, onUnmounted, computed, ref, watch } from 'vue'
 import type { KitChartData } from '@common/record'
 import ChartImage from '@assets/img/chart.svg'
 import moment from 'moment'
@@ -55,6 +55,31 @@ const series_state: SeriesStates = {
 let date_from = 0
 let date_to = 0
 
+function rangeButtons(): Highcharts.RangeSelectorButtonsOptions[] {
+  return [
+    { type: 'hour', count: 6, text: '6H' },
+    { type: 'hour', count: 12, text: '12H' },
+    { type: 'day', count: 1, text: t('chartMaterial.day') },
+    { type: 'week', count: 1, text: t('chartMaterial.week') },
+    { type: 'month', count: 1, text: t('chartMaterial.month') },
+    { type: 'month', count: 3, text: t('chartMaterial.threeMonths') },
+    { type: 'month', count: 6, text: t('chartMaterial.sixMonths') },
+    { type: 'ytd', text: t('chartMaterial.yearToDate') },
+    { type: 'year', count: 1, text: t('chartMaterial.year') },
+    { type: 'all', text: t('chartMaterial.all') },
+  ]
+}
+
+watch(language, () => {
+  if (!chart) return
+  // Highcharts keeps the existing no-data label until it is hidden.
+  if ('hideNoData' in chart && typeof chart.hideNoData === 'function') chart.hideNoData()
+  chart.update({
+    lang: { noData: t('chartMaterial.noData') },
+    rangeSelector: { buttons: rangeButtons(), selected: undefined }
+  })
+})
+
 function drawChart(datas: KitChartData): void {
   console.log('kit record len', datas[0].length);
   
@@ -85,18 +110,6 @@ function drawChart(datas: KitChartData): void {
       year: 'year' },
     labels: { formatter: xAxisFormatter },
   }
-  const zoom_buttons: Highcharts.RangeSelectorButtonsOptions[] = [
-    { type: 'hour', count: 6, text: '6H' },
-    { type: 'hour', count: 12, text: '12H' },
-    { type: 'day', count: 1, text: t('日') },
-    { type: 'week', count: 1, text: t('週') },
-    { type: 'month', count: 1, text: t('月') },
-    { type: 'month', count: 3, text: t('3ヶ月') },
-    { type: 'month', count: 6, text: t('半年') },
-    { type: 'ytd', text: t('今年') },
-    { type: 'year', count: 1, text: t('1年') },
-    { type: 'all', text: t('全て') },
-  ]
 
   function TooltipFormatter(
     this: Highcharts.TooltipFormatterContextObject, 
@@ -137,7 +150,7 @@ function drawChart(datas: KitChartData): void {
   const options: Highcharts.Options = {
     chart: { renderTo: 'chart-kit', backgroundColor: 'transparent', height: 400, spacingTop: 61 },
     lang: {
-      noData: t('表示するデータがありません。'),
+      noData: t('chartMaterial.noData'),
     },
     noData: {
       style: {
@@ -151,7 +164,7 @@ function drawChart(datas: KitChartData): void {
       },
     },
     title: {},
-    rangeSelector: { selected: 4, inputEnabled: false, buttonPosition: { align: 'left' }, buttons: zoom_buttons, labelStyle: { display: 'none' }, floating: true, x: 0, y: -50 },
+    rangeSelector: { selected: 4, inputEnabled: false, buttonPosition: { align: 'left' }, buttons: rangeButtons(), labelStyle: { display: 'none' }, floating: true, x: 0, y: -50 },
     credits: { enabled: false },
     xAxis,
     yAxis,
@@ -278,8 +291,8 @@ onUnmounted(() => {
         <button class="buxite" :class="{ 'is-visible': isSeriesRemodelKitVisible }" @click="toggleSeries('remodel-kit')"><span class="s-icon titlebar-remodel-kit"><span class="line-word"></span></span></button>
       </div>
       <div v-if="isValidDateRange" class="chart-material-detail">
-        <ChartImage class="chart-image" />{{ t(' 資材チャート: ') }}{{ dateFrom }} ～ {{ dateTo }}
-        <span :class="{ 'is-visible': isAnySeriesVisible }">{{ t('増減 ') }}</span>
+        <ChartImage class="chart-image" />{{ t('chartMaterial.kitTitle') }}{{ dateFrom }} ～ {{ dateTo }}
+        <span :class="{ 'is-visible': isAnySeriesVisible }">{{ t('chartMaterial.change') }}</span>
         <span class="mr-1" :class="diffFastRepairClass"><span class="s-icon titlebar-fast-repair">{{ fastRepairDiff }}</span></span>
         <span class="mr-1" :class="diffFastBuildClass"><span class="s-icon titlebar-fast-build">{{ fastBuildDiff }}</span></span>
         <span class="mr-1" :class="diffBuildKitClass"><span class="s-icon titlebar-build-kit">{{ buildKitDiff }}</span></span>
