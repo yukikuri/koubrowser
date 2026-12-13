@@ -4,6 +4,7 @@ const { execFileSync } = require('node:child_process')
 const { parse } = require('@vue/compiler-sfc')
 const dom = require('@vue/compiler-dom')
 const ts = require('typescript')
+const japanese = require('./i18n-catalog.cjs').catalog('ja')
 const ref = process.argv[2] || 'fe80aa3'
 function expression(source) {
   const ast = ts.createSourceFile('expression.ts', `(${source})`, ts.ScriptTarget.Latest, true)
@@ -20,7 +21,7 @@ function expression(source) {
     if (ts.isCallExpression(n) && ts.isIdentifier(n.expression)) {
       if (['gameText', 'shipText'].includes(n.expression.text)) return node(n.arguments[0])
       if (n.expression.text === 't' && ts.isStringLiteral(n.arguments[0])) {
-        const key = n.arguments[0].text
+        const key = japanese.get(n.arguments[0].text) ?? n.arguments[0].text
         const values = n.arguments[1]
         return values && ts.isArrayLiteralExpression(values) && values.elements.length
           ? ['template', key, values.elements.map(node)] : ['string', key]

@@ -1,17 +1,10 @@
 import { createI18n } from 'vue-i18n'
 import jaMessages from '@common/i18n/locales/ja/messages.json'
 import jaTerms from '@common/i18n/locales/ja/terms.json'
-import ko from '@common/i18n/ko.json'
 import koMessages from '@common/i18n/locales/ko/messages.json'
 import koTerms from '@common/i18n/locales/ko/terms.json'
 import { readonly, ref } from 'vue'
-import { 
-  normalizeLanguage, 
-  translate, 
-  translateTerm, 
-  translateShipName, 
-  type MessageValues
-} from '@common/i18n'
+import { normalizeLanguage, translateTerm, translateShipName, type MessageValues } from '@common/i18n'
 import { startTextFit } from '@renderer/fit-text'
 
 const currentLanguage = ref(normalizeLanguage(undefined))
@@ -44,21 +37,19 @@ function styleTexts(): Record<string, string> {
   }
 }
 
-export function t(source: string, values?: MessageValues, context?: string): string {
-
-  // vue i18n trans
-  const key = context ? `${context}::${source}` : source
+export function t(key: string, values: MessageValues = []): string {
   try {
-    const ret = i18n.global.t(key, [...(values ?? [])])
-    console.log(`i18n trans key: ${key}, ret: ${ret}`)
-    return ret
-  } catch (e) {
-    console.error(`i18n translation failed for key: ${context ? `${context}::${source}` : source}`, e)
-    
-    // default trans
-    const ret = translate(currentLanguage.value, source, values, context)
-    console.log(`default trans key:${key} ret: ${ret}`)
-    return ret
+    return i18n.global.t(key, [...values])
+  } catch {
+    // A malformed translation should not prevent the rest of the UI from rendering.
+    if (currentLanguage.value !== 'ja') {
+      try {
+        return i18n.global.t(key, [...values], { locale: 'ja' })
+      } catch {
+        return key
+      }
+    }
+    return key
   }
 }
 
@@ -71,57 +62,16 @@ export function shipText(source: string | null | undefined): string {
   return translateShipName(currentLanguage.value, source ?? '')
 }
 
-function messageResolver(obj: unknown, path: string): string | null {
-
-  console.log(`messageResolver called with path: ${path}, obj:`, obj)
-
-  if (typeof obj !== 'object' || obj === null) return null
-
-  // まず、キー全体の完全一致で探す
-  if (Object.hasOwn(obj, path)) {
-    const value = (obj as Record<string, unknown>)[path]
-    return typeof value === 'string' ? value : null
-  }
-
-  // なければ、ドット区切りで階層をたどる
-  let value: unknown = obj
-
-  for (const key of path.split('.')) {
-    if (
-      typeof value !== 'object' ||
-      value === null ||
-      !Object.hasOwn(value, key)
-    ) {
-      return null
-    }
-
-    value = (value as Record<string, unknown>)[key]
-  }
-
-  return typeof value === 'string' ? value : null
-}
-
 export const i18n = createI18n({
   legacy: false,
   locale: 'ja',
-
-  // 言語が見つからない場合のフォールバック
   fallbackLocale: 'ja',
-
-  // キーが見つからない場合、警告をコンソールに出す
-  missingWarn: true,
-
-  // キーが見つからない場合、フォールバック言語も探し、それでも見つからない場合はキー値自体を出力する
-  fallbackFormat: true,
-
-  messageResolver,
   messages: {
     ja: {
       ...jaMessages,
       terms: jaTerms
     },
     ko: {
-      ...ko,
       ...koMessages,
       terms: koTerms
     }

@@ -2,14 +2,17 @@ const fs = require('node:fs')
 const path = require('node:path')
 const root = path.resolve(__dirname, '..')
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'))
-const ko = read('src/common/i18n/ko.json')
+const { catalog } = require('./i18n-catalog.cjs')
+const ja = catalog('ja')
+const ko = catalog('ko')
 const terms = read('src/common/i18n/terminology.json')
 const runtime = read('src/common/i18n/terms.json')
 const seen = new Set()
 const errors = []
 const placeholders = (text) => [...text.matchAll(/\{(\d+)\}/g)].map((match) => match[1]).sort().join(',')
-for (const [source, text] of Object.entries(ko)) {
-  if (!text || placeholders(source) !== placeholders(text)) errors.push(`Invalid message parameters: ${source}`)
+for (const key of new Set([...ja.keys(), ...ko.keys()])) {
+  if (!ja.has(key) || !ko.has(key)) errors.push('Missing translation: ' + key)
+  else if (placeholders(ja.get(key)) !== placeholders(ko.get(key))) errors.push('Invalid parameters: ' + key)
 }
 for (const term of terms) {
   if (seen.has(term.source)) errors.push(`Duplicate term: ${term.source}`)
@@ -21,13 +24,19 @@ for (const term of terms) {
   } else if (Object.hasOwn(runtime, term.source)) errors.push(`Unconfirmed term in runtime: ${term.source}`)
 }
 for (const source of Object.keys(runtime)) if (!seen.has(source)) errors.push(`Runtime term without glossary: ${source}`)
-for (const text of Object.values(ko)) {
-  for (const match of text.matchAll(/\{term:([^{}]+)\}/g)) if (!seen.has(match[1])) errors.push(`Missing terminology reference: ${match[1]}`)
+const { references, inventory } = require('./i18n-extract.cjs').extract()
+for (const { key, file, line } of references) {
+  if (!ja.has(key)) errors.push(`Unknown UI key: ${key} (${file}:${line})`)
 }
-// Every UI source literal must be translated or explicitly represented in the review queue.
-const inventory = read('docs/localization/ja-inventory.json')
+// These game labels and line-break patterns are not UI translation keys.
+const gameLiterals = new Map([
+  ['src/renderer/src/util.ts', new Set(['家具箱(小)', '家具箱(中)', '家具箱(大)'])],
+  ['src/renderer/src/components/World.vue', new Set(['反撃！', '反撃！\n'])]
+])
 for (const entry of inventory) {
-  if (entry.uses.some((use) => use.file.startsWith('src/renderer/')) && !Object.hasOwn(ko, entry.source) && !seen.has(entry.source)) errors.push(`Untracked UI string: ${entry.source}`)
+  if (entry.uses.some(use => use.file.startsWith('src/renderer/') && !gameLiterals.get(use.file)?.has(entry.source)) && !seen.has(entry.source)) {
+    errors.push('Untracked UI string: ' + entry.source)
+  }
 }
 if (errors.length) { console.error(errors.slice(0,20).join('\n'), errors.length > 20 ? `... ${errors.length} errors total` : ''); process.exitCode = 1 }
-else console.log(`Localization check passed: ${Object.keys(ko).length} UI messages, ${Object.keys(runtime).length} confirmed terms, ${terms.filter((term) => term.status !== 'confirmed').length} explicit fallbacks.`)
+else console.log(`Localization check passed: ${ko.size} UI messages and terms, ${Object.keys(runtime).length} confirmed terms, ${terms.filter((term) => term.status !== 'confirmed').length} explicit fallbacks.`)

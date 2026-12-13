@@ -6,6 +6,7 @@ const { parse } = require('@vue/compiler-sfc')
 const dom = require('@vue/compiler-dom')
 const root = path.resolve(__dirname, '..')
 const entries = new Map()
+const references = []
 const japanese = /[\u3040-\u30ff\u3400-\u9fff]/
 function add(source, file, line, kind) {
   if (!japanese.test(source)) return
@@ -17,6 +18,11 @@ function script(source, file, offset = 0) {
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true)
   function visit(node) {
     const line = () => offset + ast.getLineAndCharacterOfPosition(node.getStart()).line + 1
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
+      const name = node.expression.text
+      const key = name === 't' ? node.arguments[0] : name === 'translate' ? node.arguments[1] : null
+      if (key && ts.isStringLiteralLike(key)) references.push({ key: key.text, file, line: line() })
+    }
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       add(node.text, file, line(), 'literal')
     } else if (ts.isTemplateExpression(node)) {
@@ -65,8 +71,19 @@ function walk(dir) {
     } else script(source, file)
   }
 }
-walk('src')
-walk('resources')
-const result = [...entries.values()].sort((a, b) => a.source.localeCompare(b.source, 'ja'))
-fs.writeFileSync(path.join(root, 'docs/localization/ja-inventory.json'), JSON.stringify(result, null, 2) + '\n')
-console.log(`Inventoried ${result.length} Japanese source strings (includes internal diagnostics).`)
+function extract() {
+  entries.clear()
+  references.length = 0
+  walk('src')
+  walk('resources')
+  const inventory = [...entries.values()].sort((a, b) => a.source.localeCompare(b.source, 'ja'))
+  return { inventory, references }
+}
+
+module.exports = { extract }
+
+if (require.main === module) {
+  const { inventory } = extract()
+  fs.writeFileSync(path.join(root, 'docs/localization/ja-inventory.json'), JSON.stringify(inventory, null, 2) + '\n')
+  console.log(`Inventoried ${inventory.length} Japanese source strings (includes internal diagnostics).`)
+}

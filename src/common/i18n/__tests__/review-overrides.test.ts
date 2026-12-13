@@ -10,11 +10,11 @@ vi.mock('../terms.json', async (importOriginal) => {
   } }
 })
 
-import { translate, translateShipName } from '../index'
+import { translateTerm, translateShipName } from '../index'
 
-it('applies reviewed terms to labels and derived ship names while retaining explicit UI contexts', () => {
-  expect(translate('ko', '戦艦級')).toBe('검수된 함종')
+it('applies reviewed terms to game labels and derived ship names', () => {
+  expect(translateTerm('ko', '戦艦級')).toBe('검수된 함종')
   expect(translateShipName('ko', '金剛改二')).toBe('검수된 함명 개2')
-  expect(translate('ko', 'クリア', [], 'input')).toBe('지우기')
-  expect(translate('ja', '戦艦級')).toBe('戦艦級')
+  expect(translateTerm('ko', 'クリア')).toBe('검수된 게임 표기')
+  expect(translateTerm('ja', '戦艦級')).toBe('戦艦級')
 })

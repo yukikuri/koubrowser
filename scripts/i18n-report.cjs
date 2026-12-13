@@ -4,18 +4,18 @@ const root = path.resolve(__dirname, '..')
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'))
 const write = (file, value) => fs.writeFileSync(path.join(root, file), value)
 const inventory = read('docs/localization/ja-inventory.json')
-const messages = read('src/common/i18n/ko.json')
+const { catalog } = require('./i18n-catalog.cjs')
+const messages = catalog('ja')
+const uiStrings = new Set(messages.values())
 const previous = read('src/common/i18n/terminology.json')
 const bySource = new Map(previous.map((entry) => [entry.source, entry]))
 const usesBySource = new Map(inventory.map((entry) => [entry.source, entry.uses]))
-const domainFile = /src\/common\/(locale|kcs|kcsetc|enemy_etc|area_name|mission|kcquest|kcquest_formatter)\.ts|^resources\//
-const sources = new Set(inventory.filter((entry) =>
-  !Object.hasOwn(messages, entry.source) && entry.uses.some((use) => domainFile.test(use.file) || use.file.startsWith('src/renderer/'))
-).map((entry) => entry.source))
-for (const message of Object.values(messages)) {
-  for (const match of message.matchAll(/\{term:([^{}]+)\}/g)) sources.add(match[1])
+const domainFile = /^src\/common\/(kcs|kcsetc|enemy_etc|area_name|mission|kcquest)\.ts$|^resources\//
+// Keep all review decisions, including game names that also occur in UI labels.
+const sources = new Set(bySource.keys())
+for (const entry of inventory) {
+  if (!uiStrings.has(entry.source) && entry.uses.some((use) => domainFile.test(use.file))) sources.add(entry.source)
 }
-for (const entry of previous) if (entry.status === 'confirmed' || !Object.hasOwn(messages, entry.source)) sources.add(entry.source)
 
 const kinds = {
   system: '게임 용어',
@@ -83,4 +83,4 @@ write('KOREAN_REVIEW.md', `# 한국어 검수 목록
 # 2. 일본어로 표시하는 항목
 ` + Object.keys(kinds).filter((kind) => kind !== 'quest').map((kind) => section(pending, kind, '| 일본어 | 사용 위치 | 비고 |\n| --- | --- | --- |',
   (entry) => `| ${esc(name(entry))} | ${where(entry)} | ${esc(entry.note ?? '')} |`)).join('') + questSummary)
-console.log(`Glossary: ${confirmed.length} confirmed, ${pending.length} kept in Japanese; ${Object.keys(messages).length} UI messages.`)
+console.log(`Glossary: ${confirmed.length} confirmed, ${pending.length} kept in Japanese; ${messages.size} UI messages and terms.`)
