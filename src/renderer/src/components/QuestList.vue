@@ -157,7 +157,7 @@ const quests = computed<QuestContent[]>(() => {
     const ret = {
       completed: progress >= 100,
       progress,
-      progressText: progress >= 100 ? t('達成!') : progress + '%',
+      progressText: progress >= 100 ? t('questList.completed') : progress + '%',
       categoryClass: RUtil.questCategoryClass(el.quest),
       categoryText: QuestCategoryText[el.quest.api_category] ?? '?',
       typeClass: RUtil.questTypeClass(el.quest),
@@ -187,7 +187,7 @@ onMounted(() => {
 
 <template>
   <section class="questlist">
-    <div class="questlist-title">{{ t('任務情報 遂行中: ') }}{{ questLen }}/{{ maxQuest }}</div>
+    <div class="questlist-title">{{ t('questList.activeQuests') }}{{ questLen }}/{{ maxQuest }}</div>
     <b-tooltip
        v-for="(quest, index) in quests"
       :key="index"
@@ -203,7 +203,7 @@ onMounted(() => {
         <div class="quest-tip">
           <div class="tiptitle">
             <span>{{ quest.record.no }}: {{ gameText(quest.record.quest.api_title) }}</span>
-            <span>{{ t('達成度: ') }}{{ quest.progressText }}</span>
+            <span>{{ t('questList.progress') }}{{ quest.progressText }}</span>
           </div>
           <hr />
           <div class="tipdetail">{{ gameText(quest.tipDetail) }}</div>
@@ -216,9 +216,9 @@ onMounted(() => {
           quest.progressText
         }}</span>
         <span class="quest-title">
-          <span v-if="quest.is_special" class="quest-category is-special pl-1 pr-1">{{ t('限定') }}</span>
+          <span v-if="quest.is_special" class="quest-category is-special pl-1 pr-1">{{ t('questList.limited') }}</span>
           <span v-if="quest.senka > 0" class="quest-category is-senka pl-1 pr-1"
-            >{{ t('戦果') }}{{ quest.senka }}</span
+            >{{ t('questList.battleResults') }}{{ quest.senka }}</span
           >
           <span class="ml-1">{{ gameText(quest.record.quest.api_title) }}</span>
         </span>
@@ -231,8 +231,8 @@ onMounted(() => {
               :class="state.className"
             />
             <span class="quest-progress-text" :class="{ 'stext': quest.is_stext}">
-              <span v-if="quest.deckOk == true" class="deckOk">{{ t('編成:OK') }}</span>
-              <span v-if="quest.deckOk == false" class="deckNg">{{ t('編成:NG') }}</span>
+              <span v-if="quest.deckOk == true" class="deckOk">{{ t('questList.formationOk') }}</span>
+              <span v-if="quest.deckOk == false" class="deckNg">{{ t('questList.formationNg') }}</span>
               <!-- XSS attack対象なし -->
               <!-- eslint-disable-next-line vue/no-v-html -->
               <span v-if="quest.progressDetail" v-html="quest.progressDetail"></span>

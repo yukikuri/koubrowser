@@ -99,57 +99,57 @@ const planeStatus = (slot: SlotInfo): Status[] => {
   const type = KcsUtil.slotitemType(mst)
 
   if (mst.api_houg) {
-    ret.push({ name: t('火力'), status: mst.api_houg.toString() })
+    ret.push({ name: t('airBase.firepower'), status: mst.api_houg.toString() })
   }
 
   if (mst.api_raig) {
-    ret.push({ name: t('雷撃'), status: mst.api_raig.toString() })
+    ret.push({ name: t('airBase.torpedoAttack'), status: mst.api_raig.toString() })
   }
 
   if (mst.api_baku) {
-    ret.push({ name: t('爆装'), status: mst.api_baku.toString() })
+    ret.push({ name: t('airBase.bombing'), status: mst.api_baku.toString() })
   }
 
   if (mst.api_tyku) {
-    ret.push({ name: t('対空'), status: mst.api_tyku.toString() })
+    ret.push({ name: t('airBase.antiAir'), status: mst.api_tyku.toString() })
   }
 
   if (mst.api_tais) {
-    ret.push({ name: t('対潜'), status: mst.api_tais.toString() })
+    ret.push({ name: t('airBase.antiSubmarine'), status: mst.api_tais.toString() })
   }
 
   if (mst.api_houm) {
     ret.push({
-      name: type === SlotitemType.LandFighter ? t('対爆') : t('命中'),
+      name: type === SlotitemType.LandFighter ? t('airBase.antiBombing') : t('airBase.accuracy'),
       status: mst.api_houm.toString()
     })
   }
 
   if (mst.api_houk) {
     ret.push({
-      name: type === SlotitemType.LandFighter ? t('追撃') : t('回避'),
+      name: type === SlotitemType.LandFighter ? t('airBase.interception') : t('airBase.evasion'),
       status: mst.api_houk.toString()
     })
   }
 
   if (type === SlotitemType.LandFighter) {
     ret.push({
-      name: t('出撃'),
+      name: t('airBase.sortie'),
       status: MathUtil.floor(mst.api_tyku + mst.api_houk * 1.5, 1).toString()
     })
-    ret.push({ name: t('防空'), status: (mst.api_tyku + mst.api_houk + mst.api_houm * 2).toString() })
+    ret.push({ name: t('airBase.airDefense'), status: (mst.api_tyku + mst.api_houk + mst.api_houm * 2).toString() })
   }
 
   if (mst.api_saku) {
-    ret.push({ name: t('索敵'), status: mst.api_saku.toString() })
+    ret.push({ name: t('airBase.lineOfSight'), status: mst.api_saku.toString() })
   }
 
   if (mst.api_souk) {
-    ret.push({ name: t('装甲'), status: mst.api_souk.toString() })
+    ret.push({ name: t('airBase.armor'), status: mst.api_souk.toString() })
   }
 
   if (mst.api_distance) {
-    ret.push({ name: t('半径'), status: mst.api_distance.toString() })
+    ret.push({ name: t('airBase.radius'), status: mst.api_distance.toString() })
   }
 
   return ret
@@ -263,8 +263,8 @@ const targetLabelText2 = computed<string>(() => {
     <div class="airbase-info">
       <!--<span class="airbase-no">{{noText}}</span>-->
       <span class="airbase-action" :class="actionClass">{{ actionText }}</span>
-      <span class="airbase-range">{{ t('半:') }}{{ distanceBaseText }}{{ distanceBonusText }}</span>
-      <span class="airbase-aa">{{ t('制空:') }}{{ seikuText }}</span>
+      <span class="airbase-range">{{ t('airBase.radiusLabel') }}{{ distanceBaseText }}{{ distanceBonusText }}</span>
+      <span class="airbase-aa">{{ t('airBase.airPowerLabel') }}{{ seikuText }}</span>
       <span class="airbase-spot">{{ targetLabelText1 }}</span>
       <span class="airbase-spot">{{ targetLabelText2 }}</span>
     </div>
@@ -287,7 +287,7 @@ const targetLabelText2 = computed<string>(() => {
             <div class="slot-tip-status">
               <!-- <div><SlotItemImage :mst_id="slot!.slot.mst.api_id" /></div> -->
               <div>
-                <div v-if="slot!.seiku > 0">{{ t('制空: ') }}{{ slot!.seiku }}</div>
+                <div v-if="slot!.seiku > 0">{{ t('airBase.slotAirPowerLabel') }}{{ slot!.seiku }}</div>
                 <div class="slot-tip-grid">
                   <div v-for="(status, statusIndex) in slot!.statuses" :key="statusIndex">
                     {{ status.name }}: {{ status.status }}

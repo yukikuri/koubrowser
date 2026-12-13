@@ -215,8 +215,8 @@ const ships = computed<ShipInfoDmg[]>(() => {
 function _eshipTitle(info: EShipInfo): string {
   let ret = `${info.status.api_id}: ${shipText(info.status.api_name)}`
   if (info.status.api_id) {
-    ret += t(' 耐久: {0}', [info.status.api_taik])
-    ret += t(' 回避: {0}', [info.status.api_kaih])
+    ret += t('enemyList.hp', [info.status.api_taik])
+    ret += t('enemyList.evasion', [info.status.api_kaih])
   }
   return ret
 }

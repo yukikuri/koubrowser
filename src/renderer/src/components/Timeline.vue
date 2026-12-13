@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { gameText, t, shipText } from '../i18n'
+import { gameText, language, t, shipText } from '../i18n'
 
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Highcharts from 'highcharts/highstock'
@@ -91,7 +91,7 @@ const battleRecords = computed<TimelineBattleRecord[]>(() => {
 })
 
 const questCountText = computed(
-  () => t(' 遂行中: {0} 受託可能: {1}', [quests.value.length, props.data[0].quest_max])
+  () => t('timeline.questCount', [quests.value.length, props.data[0].quest_max])
 )
 
 function questCategoryText(quest: ApiQuest): string {
@@ -124,7 +124,7 @@ function isQuestStateVisible(quest: ApiQuest): boolean {
 
 function questStateText(quest: ApiQuest): string {
   if (quest.api_state === ApiQuestState.completed) {
-    return t('達成')
+    return t('timeline.completed')
   }
   const text = ['', '50%', '80%'] as const
   return text[quest.api_progress_flag] ?? ''
@@ -179,7 +179,7 @@ function airSearchResultText(record: TimelineBattleRecord): string {
   if (! ret) {
     return ''
   }
-  return t('航空偵察：{0}', [ret])
+  return t('timeline.aerialRecon', [ret])
 }
 
 function getNoBattleText(record: TimelineBattleRecord): string {
@@ -187,7 +187,7 @@ function getNoBattleText(record: TimelineBattleRecord): string {
   if (! isNobattle) {
     return ''
   }
-  return t('戦闘なし')
+  return t('timeline.noBattle')
 }
 
 function getInfoText(record: TimelineBattleRecord): string {
@@ -616,13 +616,13 @@ function drawDailyScoreChart(
     series: [
       {
         type: 'column',
-        name: t('当日戦果'),
+        name: t('timeline.dailyScore'),
         data: scores,
         color: '#60fa4b'
       },
       {
         type: 'spline',
-        name: t('累積戦果'),
+        name: t('timeline.cumulativeScore'),
         data: cumulativeScores,
         yAxis: 1,
         color: grad,
@@ -644,8 +644,23 @@ function drawDailyScoreChart(
   dailyScoreChart.update(options, true, true)
 }
 
-const scoreChartStateText = ref(svdata.isShipDataOk ? t('当月戦果データを取得中...') : t('GAME開始前により戦果チャートが表示できません'));
+watch(language, () => {
+  dailyScoreChart?.update({
+    series: [
+      { type: 'column', name: t('timeline.dailyScore') },
+      { type: 'spline', name: t('timeline.cumulativeScore') }
+    ]
+  })
+})
+
+const scoreChartFailed = ref(false)
+const scoreChartStateText = computed(() => {
+  if (scoreChartFailed.value) return t('timeline.scoreError')
+  return svdata.isShipDataOk ? t('timeline.loadingScore') : t('timeline.beforeGame')
+})
+
 async function fetchAndDrawDailyScoreChart(): Promise<void> {
+  scoreChartFailed.value = false
   try {
     const { categories, tooltipCategories, scores, cumulativeScores } = await fetchCurrentMonthDailyScores()
     // クエリできればデータなしでも成功
@@ -656,7 +671,7 @@ async function fetchAndDrawDailyScoreChart(): Promise<void> {
     drawDailyScoreChart(categories, tooltipCategories, scores, cumulativeScores)
   } catch (err) {
     console.error('timeline fetchCurrentMonthDailyScores error:', err)
-    scoreChartStateText.value = t('当月戦果データの取得に失敗しました。')
+    scoreChartFailed.value = true
     hasDailyScore.value = false
   }
 }
@@ -691,7 +706,7 @@ const isNoAssist = computed(() => !gameSetting.assistInGame)
   >
     <section v-if="isShowQuestList">
       <div class="timeline-title px-1">
-        <div>{{ t('遂行中任務') }}</div>
+        <div>{{ t('timeline.activeQuests') }}</div>
         <div v-if="isQuestsValid">{{ questCountText }}</div>
       </div>
       <div class="px-2 py-1">
@@ -716,24 +731,24 @@ const isNoAssist = computed(() => !gameSetting.assistInGame)
         </div>
         <div v-else class="quest-content">
           <div class="quest-help help-text">
-            <span class="img mr-2"><InfoImg /></span>{{ t('クエスト情報が未取得です。任務(クエスト)画面を開いてください。 ') }}</div>
+            <span class="img mr-2"><InfoImg /></span>{{ t('timeline.noQuestData') }}</div>
         </div>
       </div>
     </section>
     <section v-if="isGimmickFlagDetected">
-      <div class="timeline-title px-1">{{ t('ギミック') }}</div>
-      <div>{{ t('ギミック解除音を検知しました。') }}</div>
-      <div>{{ t('直近戦闘 ') }}{{ lastBattleInfo }}</div>
+      <div class="timeline-title px-1">{{ t('timeline.gimmick') }}</div>
+      <div>{{ t('timeline.gimmickDetected') }}</div>
+      <div>{{ t('timeline.lastBattle') }}{{ lastBattleInfo }}</div>
     </section>
     <section v-if="isMapChangeDetected">
-      <div class="timeline-title px-1">{{ t('海域変化ギミック') }}</div>
-      <div>{{ t('海域変化を検知しました。') }}</div>
-      <div>{{ t('直近戦闘 ') }}{{ lastBattleInfo }}</div>
+      <div class="timeline-title px-1">{{ t('timeline.mapChangeGimmick') }}</div>
+      <div>{{ t('timeline.mapChangeDetected') }}</div>
+      <div>{{ t('timeline.lastBattle') }}{{ lastBattleInfo }}</div>
     </section>
     <section>
       <div class="timeline-title px-1">
-        <span>{{ t('当日戦果') }}</span>
-        <span class="is-right">{{ t('累積戦果') }}</span>
+        <span>{{ t('timeline.dailyScore') }}</span>
+        <span class="is-right">{{ t('timeline.cumulativeScore') }}</span>
       </div>
       <div class="px-2 py-0 daily-score-chart-container">
         <div ref="dailyScoreChartEl" class="daily-score-chart"></div>
@@ -743,7 +758,7 @@ const isNoAssist = computed(() => !gameSetting.assistInGame)
       </div>
     </section>
     <section>
-      <div class="timeline-title px-1">{{ t('出撃履歴') }}</div>
+      <div class="timeline-title px-1">{{ t('timeline.sortieHistory') }}</div>
       <div v-if="isBattleRecordsValid">
         <div v-for="(record, b_index) in battleRecords" :key="b_index" class="card">
           <div class="card-content">
@@ -756,7 +771,7 @@ const isNoAssist = computed(() => !gameSetting.assistInGame)
               <div class="media-content is-overflow-hidden">
                 <p class="subtitle is-7">
                   {{ toLocalDateText(record.date) }}
-                  <span v-if="record.drop && record.drop.shipId === -2">{{ t('母港FULL') }}</span>
+                  <span v-if="record.drop && record.drop.shipId === -2">{{ t('timeline.portFull') }}</span>
                   <span v-if="record.drop && record.drop.shipId > 0"
                     >Drop: {{ shipText(record.drop.shipName) }}</span
                   >
@@ -790,7 +805,7 @@ const isNoAssist = computed(() => !gameSetting.assistInGame)
       </div>
       <div v-else>
         <div class="mx-2 my-2 timeline-battle help-text">
-          <span class="img mr-2"><InfoImg /></span>{{ t('出撃履歴がありません。 ') }}</div>
+          <span class="img mr-2"><InfoImg /></span>{{ t('timeline.noSortieHistory') }}</div>
       </div>
     </section>
   </div>

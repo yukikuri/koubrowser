@@ -542,7 +542,7 @@ function battleSpotTitle(bs: BattleSpot): string {
                 rankE: bs.record.rank === 'E',              
               }"><span 
               v-if="bs.record.midnightJson" 
-              class="nightbattle-label">{{ t('夜') }}</span>{{ bs.record.rank }}</span><span
+              class="nightbattle-label">{{ t('battleHistoryArea.night') }}</span>{{ bs.record.rank }}</span><span
               v-if="bs.dropShip" 
               class="drop" 
               :class="{

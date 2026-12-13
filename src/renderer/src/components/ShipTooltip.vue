@@ -150,7 +150,7 @@ const toNaNTxt = (v: number): string => {
 
 const THCutinTag = (ships: ShipInfoSp[], st: THCutinState): string => {
   const kongos: THCutin[] = [THCutin.Kongou, THCutin.Hiei, THCutin.Haruna, THCutin.Kirisima]
-  const name = kongos.includes(st.type) ? t('夜戦突撃') : t('特殊砲撃')
+  const name = kongos.includes(st.type) ? t('shipTooltip.nightAssault') : t('shipTooltip.specialAttack')
   const rate = KcsUtil.rateTH(st, ships)
   const rateV = MathUtil.floor((rate?.rate ?? NaN) * 100.0, 1)
   return `<span class="sp"><span class="tag ${st.enable ? 'is-danger is-tokuhou' : 'is-disable'} ">${name}</span><span class="sp-rate">${toNaNTxt(rateV)}%</span></span>`
@@ -158,7 +158,7 @@ const THCutinTag = (ships: ShipInfoSp[], st: THCutinState): string => {
 
 const TKCutinTag = (tk: TKCutinState): string => {
   const rates = tk.type.map((el) => toNaNTxt(MathUtil.floor(KcsUtil.rateTK(el) * 100.0, 1)) + '%')
-  return t('<span class=\u0022sp\u0022><span class=\u0022tag is-info\u0022>{0}種 対空CI</span><span class=\u0022sp-rate\u0022>{1}</span></span>', [tk.type.join('/'), rates.join(' ')])
+  return t('shipTooltip.antiAirCutIn', [tk.type.join('/'), rates.join(' ')])
 }
 
 const SenseiTaisenTag = (st: SenseiTaisenState): string => {
@@ -166,7 +166,7 @@ const SenseiTaisenTag = (st: SenseiTaisenState): string => {
 }
 
 const SenseiRaigekiTag = (_st: SenseiRaigekiState): string => {
-  return t('<span class=\u0022sp\u0022><span class=\u0022tag is-info\u0022>先制雷撃</span></span>')
+  return t('shipTooltip.openingTorpedo')
 }
 
 const FunsindanmakuTag = (ship: ShipInfoSp): string => {
@@ -175,7 +175,7 @@ const FunsindanmakuTag = (ship: ShipInfoSp): string => {
   if (fdrate) {
     rateTxt = toNaNTxt(MathUtil.floor(fdrate.rate * 100, 1))
   }
-  return t('<span class=\u0022sp\u0022><span class=\u0022tag is-primary\u0022>噴弾</span><span class=\u0022sp-rate\u0022>{0}%</span></span>', [rateTxt])
+  return t('shipTooltip.rocketBarrage', [rateTxt])
 }
 
 const YateiTag = (ship: ShipInfoSp): string => {
@@ -184,7 +184,7 @@ const YateiTag = (ship: ShipInfoSp): string => {
   if (rate) {
     rate_txt = toNaNTxt(MathUtil.floor(rate.rate * 100, 1))
   }
-  return t('<span class=\u0022sp\u0022><span class=\u0022tag is-dark\u0022>夜偵</span><span class=\u0022sp-rate\u0022>{0}%</span></span>', [rate_txt])
+  return t('shipTooltip.nightRecon', [rate_txt])
 }
 
 const FACutinTag = (ship: ShipInfoSp, ships: ShipInfoSp[]): string => {
@@ -200,7 +200,7 @@ const FACutinTag = (ship: ShipInfoSp, ships: ShipInfoSp[]): string => {
     })
     const totalKakuho = MathUtil.floor(MathUtil.totalRate(calcRates[0]).total * 100, 1)
     const totalYuusei = MathUtil.floor(MathUtil.totalRate(calcRates[1]).total * 100, 1)
-    totalHtml = t('<span class=\u0022sp\u0022><span class=\u0022tag is-danger\u0022>合計</span><span class=\u0022sp-rate\u0022>{0}%/{1}%</span></span>', [toNaNTxt(totalKakuho), toNaNTxt(totalYuusei)])
+    totalHtml = t('shipTooltip.totalRates', [toNaNTxt(totalKakuho), toNaNTxt(totalYuusei)])
   }
 
   const html = rates.reduce((acc, rate) => {
@@ -226,7 +226,7 @@ const AACutinTag = (ship: ShipInfoSp, ships: ShipInfoSp[]): string => {
     })
     const totalKakuho = MathUtil.floor(MathUtil.totalRate(calcRates[0]).total * 100, 1)
     const totalYuusei = MathUtil.floor(MathUtil.totalRate(calcRates[1]).total * 100, 1)
-    totalHtml = t('<span class=\u0022sp\u0022><span class=\u0022tag is-danger\u0022>合計</span><span class=\u0022sp-rate\u0022>{0}%/{1}%</span></span>', [toNaNTxt(totalKakuho), toNaNTxt(totalYuusei)])
+    totalHtml = t('shipTooltip.totalRates', [toNaNTxt(totalKakuho), toNaNTxt(totalYuusei)])
   }
 
   const html = rates.reduce((acc, rate) => {
@@ -248,7 +248,7 @@ const YCutinTag = (ship: ShipInfoSp, ships: ShipInfoSp[]): string => {
   if (multiCi.length > 1) {
     const calcRates: number[] = multiCi.map((rate) => rate.rate)
     const total = MathUtil.floor(MathUtil.totalRate(calcRates).total * 100, 1)
-    totalHtml = t('<span class=\u0022sp\u0022><span class=\u0022tag is-dark\u0022>合計</span><span class=\u0022sp-rate\u0022>{0}%</span></span>', [toNaNTxt(total)])
+    totalHtml = t('shipTooltip.totalRate', [toNaNTxt(total)])
   }
 
 
@@ -269,7 +269,7 @@ const YSCutinTag = (ship: ShipInfoSp, ships: ShipInfoSp[]): string => {
   if (rates.length > 1) {
     const calcRates: number[] = rates.map((rate) => rate.rate)
     const total = MathUtil.floor(MathUtil.totalRate(calcRates).total * 100, 1)
-    totalHtml = t('<span class=\u0022sp\u0022><span class=\u0022tag is-dark\u0022>合計</span><span class=\u0022sp-rate\u0022>{0}%</span></span>', [toNaNTxt(total)])
+    totalHtml = t('shipTooltip.totalRate', [toNaNTxt(total)])
   }
 
   const html = rates.reduce((acc, rate) => {
@@ -391,45 +391,45 @@ onMounted(() => {
     <div>
       Lv. {{ api.api_lv }} <span class="name">{{ shipText(mst.api_name) }}</span>
       <span class="exp"
-        ><span class="next-level-exp">{{ t('次のレベルまで') }}</span> {{ api.api_exp[1] }}
+        ><span class="next-level-exp">{{ t('shipTooltip.nextLevel') }}</span> {{ api.api_exp[1] }}
         <span class="next-level-exp">exp</span></span
       >
     </div>
     <hr class="hr" />
     <div class="status">
-      <span class="s-icon fuel">{{ t('燃料: ') }}{{ api.api_fuel }}</span>
-      <span class="s-icon bull">{{ t('弾薬: ') }}{{ api.api_bull }}</span>
-      <span class="s-icon aa">{{ t('加重対空: ') }}{{ kajuTaiku }}<span v-html="remodelKTHtml"></span></span>
-      <span class="s-icon aa">{{ t('艦隊防空: ') }}{{ bouku }}<span v-html="remodelBoukuHtml"></span></span>
-      <span class="s-icon range">{{ t('命中率 ') }}{{ hit }}% <span v-html="remodelHitHtml"></span></span>
-      <span class="s-icon ev">{{ t('回避率 ') }}{{ kaihi }}% <span v-html="remodelKaihiHtml"></span></span>
+      <span class="s-icon fuel">{{ t('shipTooltip.fuel') }}{{ api.api_fuel }}</span>
+      <span class="s-icon bull">{{ t('shipTooltip.ammo') }}{{ api.api_bull }}</span>
+      <span class="s-icon aa">{{ t('shipTooltip.weightedAntiAir') }}{{ kajuTaiku }}<span v-html="remodelKTHtml"></span></span>
+      <span class="s-icon aa">{{ t('shipTooltip.fleetAirDefense') }}{{ bouku }}<span v-html="remodelBoukuHtml"></span></span>
+      <span class="s-icon range">{{ t('shipTooltip.hitRate') }}{{ hit }}% <span v-html="remodelHitHtml"></span></span>
+      <span class="s-icon ev">{{ t('shipTooltip.evasionRate') }}{{ kaihi }}% <span v-html="remodelKaihiHtml"></span></span>
     </div>
     <hr class="hr" />
     <div class="status">
-      <span class="s-icon hp">{{ t('耐久: ') }}{{ api.api_nowhp }}/{{ api.api_maxhp }}</span>
+      <span class="s-icon hp">{{ t('shipTooltip.hp') }}{{ api.api_nowhp }}/{{ api.api_maxhp }}</span>
       <span class="s-icon fire"
-        >{{ t('火力: ') }}{{ api.api_karyoku[0] }}<span class="remodel">{{ remodelFire }}</span></span
+        >{{ t('shipTooltip.firepower') }}{{ api.api_karyoku[0] }}<span class="remodel">{{ remodelFire }}</span></span
       >
       <span class="s-icon armor"
-        >{{ t('装甲: ') }}{{ api.api_soukou[0] }}<span class="remodel">{{ remodelArmor }}</span></span
+        >{{ t('shipTooltip.armor') }}{{ api.api_soukou[0] }}<span class="remodel">{{ remodelArmor }}</span></span
       >
       <span class="s-icon tor"
-        >{{ t('雷装: ') }}{{ api.api_raisou[0] }}<span class="remodel">{{ remodelTor }}</span></span
+        >{{ t('shipTooltip.torpedo') }}{{ api.api_raisou[0] }}<span class="remodel">{{ remodelTor }}</span></span
       >
       <span class="s-icon ev"
-        >{{ t('回避: ') }}{{ api.api_kaihi[0] }}<span class="remodel">{{ remodelEv }}</span></span
+        >{{ t('shipTooltip.evasion') }}{{ api.api_kaihi[0] }}<span class="remodel">{{ remodelEv }}</span></span
       >
-      <span class="s-icon aa">{{ t('対空: ') }}{{ api.api_taiku[0] }}</span>
-      <span class="s-icon tousai">{{ t('搭載: ') }}{{ tousai }}</span>
+      <span class="s-icon aa">{{ t('shipTooltip.antiAir') }}{{ api.api_taiku[0] }}</span>
+      <span class="s-icon tousai">{{ t('shipTooltip.capacity') }}{{ tousai }}</span>
       <span class="s-icon asw"
-        >{{ t('対潜: ') }}{{ api.api_taisen[0] }}<span class="remodel">{{ remodelAsw }}</span></span
+        >{{ t('shipTooltip.antiSubmarine') }}{{ api.api_taisen[0] }}<span class="remodel">{{ remodelAsw }}</span></span
       >
-      <span class="s-icon speed">{{ t('速力: ') }}{{ sokuText }}</span>
+      <span class="s-icon speed">{{ t('shipTooltip.speed') }}{{ sokuText }}</span>
       <span class="s-icon los"
-        >{{ t('索敵: ') }}{{ api.api_sakuteki[0] }}<span class="remodel">{{ remodelLos }}</span></span
+        >{{ t('shipTooltip.lineOfSight') }}{{ api.api_sakuteki[0] }}<span class="remodel">{{ remodelLos }}</span></span
       >
-      <span class="s-icon range">{{ t('射程: ') }}{{ syateiText }}</span>
-      <span class="s-icon luck">{{ t('運: ') }}{{ api.api_lucky[0] }}</span>
+      <span class="s-icon range">{{ t('shipTooltip.range') }}{{ syateiText }}</span>
+      <span class="s-icon luck">{{ t('shipTooltip.luck') }}{{ api.api_lucky[0] }}</span>
     </div>
     <hr class="hr" />
     <div v-for="(slot, index) in slots" :key="index" class="slot">
@@ -444,43 +444,43 @@ onMounted(() => {
     <hr v-if="hasSp" class="hr" />
     <div v-if="htmlTH" class="sp-parts">
       <div class="sp-container">
-        <div class="sp-title one-line">{{ t('特殊砲撃') }}</div>
+        <div class="sp-title one-line">{{ t('shipTooltip.specialAttack') }}</div>
         <div class="sp-content" v-html="htmlTH"></div>
       </div>
     </div>
     <div v-if="htmlFA" class="sp-parts">
       <div class="sp-container">
-        <div class="sp-title">{{ t('弾着') }}<br>{{ t('観測射撃') }}</div>
+        <div class="sp-title">{{ t('shipTooltip.artillerySpotting') }}<br>{{ t('shipTooltip.observationFire') }}</div>
         <div class="sp-content" v-html="htmlFA"></div>
       </div>
     </div>
     <div v-if="htmlAA" class="sp-parts">
       <div class="sp-container">
-        <div class="sp-title">{{ t('空母') }}<br>{{ t('カットイン') }}</div>
+        <div class="sp-title">{{ t('shipTooltip.carrier') }}<br>{{ t('shipTooltip.cutIn') }}</div>
         <div class="sp-content" v-html="htmlAA"></div>
       </div>
     </div>
     <div v-if="htmlTK" class="sp-parts">
       <div class="sp-container">
-        <div class="sp-title">{{ t('対空') }}<br>{{ t('カットイン') }}</div>
+        <div class="sp-title">{{ t('shipTooltip.antiAirTitle') }}<br>{{ t('shipTooltip.cutIn') }}</div>
         <div class="sp-content" v-html="htmlTK"></div>
       </div>
     </div>
     <div v-if="htmlYC" class="sp-parts">
       <div class="sp-container">
-        <div class="sp-title">{{ t('夜戦') }}<br>{{ t('カットイン') }}</div>
+        <div class="sp-title">{{ t('shipTooltip.nightBattle') }}<br>{{ t('shipTooltip.cutIn') }}</div>
         <div class="sp-content" v-html="htmlYC"></div>
       </div>
     </div>
     <div v-if="htmlYS" class="sp-parts">
       <div class="sp-container">
-        <div class="sp-title">{{ t('夜襲') }}<br>{{ t('カットイン') }}</div>
+        <div class="sp-title">{{ t('shipTooltip.nightAirAttack') }}<br>{{ t('shipTooltip.cutIn') }}</div>
         <div class="sp-content" v-html="htmlYS"></div>
       </div>
     </div>
     <div v-if="htmlEtc" class="sp-parts">
       <div class="sp-container">
-        <div class="sp-title one-line">{{ t('その他') }}</div>
+        <div class="sp-title one-line">{{ t('shipTooltip.other') }}</div>
         <div class="sp-content" v-html="htmlEtc"></div>
       </div>
     </div>
