@@ -686,5 +686,38 @@
     "everyTwelveHours": "12時間ごと",
     "notifyOnly": "更新を自動適用せず、タイトルバーに通知する",
     "notifyOnlyDescription": "定期確認で更新が見つかった場合にタイトルバーに「@:{'terms.quests'}データ更新あり」表示を行います。"
+  },
+  "style": {
+    "sortie": "出撃中",
+    "escaped": "退避",
+    "missionFailed": "失敗",
+    "missionSucceeded": "成功",
+    "missionGreatSuccess": "大成功",
+    "ship": "艦",
+    "equipment": "装"
+  },
+  "main": {
+    "assistTitle": "@:{'terms.appName'} アシストウィンドウ",
+    "title": "@:{'terms.appName'}"
+  },
+  "update": {
+    "restartFailed": "再起動に失敗しました",
+    "updateFailed": "更新に失敗しました",
+    "checkFailed": "更新チェックに失敗しました",
+    "download": "更新をダウンロード",
+    "restart": "再起動",
+    "check": "更新をチェック",
+    "checking": "更新をチェック中...",
+    "available": "更新が見つかりました。バージョン {0} が利用可能です。",
+    "upToDate": "最新バージョンを使用中です。",
+    "downloading": "更新をダウンロード中...",
+    "downloadProgress": "更新をダウンロード中... {0}%",
+    "ready": "更新の準備が整いました。再起動すると更新が適用されます。",
+    "checkError": "更新チェックエラー({0})",
+    "applyOnExit": "または、アプリケーション終了時に更新が適用されます。"
+  },
+  "questSchemaUpdate": {
+    "applyFailed": "@:{'terms.quests'}データの更新を適用できませんでした。",
+    "retryApply": "@:{'terms.quests'}データの更新を適用できませんでした。クリックして再試行してください。"
   }
 }

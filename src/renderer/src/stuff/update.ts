@@ -99,7 +99,7 @@ export async function clickUpdateButton(): Promise<void> {
       applyUpdateState({
         status: 'error',
         availableVersion: '',
-        errorMessage: error instanceof Error ? error.message : t('再起動に失敗しました'),
+        errorMessage: error instanceof Error ? error.message : t('update.restartFailed'),
         downloadPercent: null,
       })
     }
@@ -114,7 +114,7 @@ export async function clickUpdateButton(): Promise<void> {
       applyUpdateState({
         status: 'error',
         availableVersion: '',
-        errorMessage: error instanceof Error ? error.message : t('更新に失敗しました'),
+        errorMessage: error instanceof Error ? error.message : t('update.updateFailed'),
         downloadPercent: null,
       })
     }
@@ -139,7 +139,7 @@ export async function checkForUpdates(): Promise<void> {
     applyUpdateState({
       status: 'error',
       availableVersion: '',
-      errorMessage: error instanceof Error ? error.message : t('更新チェックに失敗しました'),
+      errorMessage: error instanceof Error ? error.message : t('update.checkFailed'),
       downloadPercent: null,
     })
   }
@@ -147,10 +147,10 @@ export async function checkForUpdates(): Promise<void> {
 
 export const updateButtonText = computed(() =>
   updateState.value === 'available'
-    ? t('更新をダウンロード')
+    ? t('update.download')
     : updateState.value === 'ready'
-      ? t('再起動')
-      : t('更新をチェック')
+      ? t('update.restart')
+      : t('update.check')
 )
 
 export const updateButtonDisable = computed(() =>
@@ -162,26 +162,26 @@ export const updateStateText = computed(() => {
     case 'idle':
       return ''
     case 'checking':
-      return t('更新をチェック中...')
+      return t('update.checking')
     case 'available':
-      return t('更新が見つかりました。バージョン {0} が利用可能です。', [updateAvailableVersion.value])
+      return t('update.available', [updateAvailableVersion.value])
     case 'latest':
-      return t('最新バージョンを使用中です。')
+      return t('update.upToDate')
     case 'updating':
       return updateDownloadPercent.value === null
-        ? t('更新をダウンロード中...')
-        : t('更新をダウンロード中... {0}%', [updateDownloadPercent.value])
+        ? t('update.downloading')
+        : t('update.downloadProgress', [updateDownloadPercent.value])
     case 'ready':
-      return t('更新の準備が整いました。再起動すると更新が適用されます。')
+      return t('update.ready')
     case 'error':
-      return t('更新チェックエラー({0})', [updateErrorMessage.value])
+      return t('update.checkError', [updateErrorMessage.value])
   }
   return ''
 })
 
 export const updateStateSubText = computed(() =>
   updateState.value === 'ready'
-    ? t('または、アプリケーション終了時に更新が適用されます。')
+    ? t('update.applyOnExit')
     : ''
 )
 export const isUadeteIdle = computed(() => updateState.value === 'idle')

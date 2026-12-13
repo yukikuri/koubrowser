@@ -30,7 +30,7 @@ if (EnvRenderer.language) {
 
 // if assist window change title
 if (EnvRenderer.isAssist) {
-  document.title = t('甲ブラウザ アシストウィンドウ');
+  document.title = t('main.assistTitle');
 }
 
 // ボタン状態はアプリコンポ表示前に反映させておく
@@ -46,7 +46,7 @@ if (! EnvRenderer.isAssist) {
 
 streamInitialize(async () => {
 
-  document.title = t(EnvRenderer.isAssist ? '甲ブラウザ アシストウィンドウ' : '甲ブラウザ')
+  document.title = t(EnvRenderer.isAssist ? 'main.assistTitle' : 'main.title')
 
   // initialized svdata. start vue app.
   const app = createApp(App)
@@ -66,7 +66,7 @@ const ipcRenderer = window.electron.ipcRenderer
 
 ipcRenderer.on(MainMessage.language_changed, (_event, value: unknown) => {
   setLanguage(value)
-  document.title = t(EnvRenderer.isAssist ? '甲ブラウザ アシストウィンドウ' : '甲ブラウザ')
+  document.title = t(EnvRenderer.isAssist ? 'main.assistTitle' : 'main.title')
 })
 
 ipcRenderer.on(GameChannel.set_game_setting, (_event, setting: GameSetting) => {

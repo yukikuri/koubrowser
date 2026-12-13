@@ -686,5 +686,38 @@
     "everyTwelveHours": "12시간마다",
     "notifyOnly": "자동 적용 대신 제목 표시줄에 알림 표시",
     "notifyOnlyDescription": "정기 확인에서 업데이트를 찾으면 제목 표시줄에 「@:{'terms.quests'} 데이터 갱신」을 표시합니다."
+  },
+  "style": {
+    "sortie": "출격 중",
+    "escaped": "퇴피",
+    "missionFailed": "실패",
+    "missionSucceeded": "성공",
+    "missionGreatSuccess": "대성공",
+    "ship": "함선",
+    "equipment": "장비"
+  },
+  "main": {
+    "assistTitle": "@:{'terms.appName'} 보조 창",
+    "title": "@:{'terms.appName'}"
+  },
+  "update": {
+    "restartFailed": "다시 시작하지 못했습니다",
+    "updateFailed": "업데이트하지 못했습니다",
+    "checkFailed": "업데이트를 확인하지 못했습니다",
+    "download": "업데이트 다운로드",
+    "restart": "다시 시작",
+    "check": "업데이트 확인",
+    "checking": "업데이트 확인 중...",
+    "available": "업데이트가 있습니다. 버전 {0}을 사용할 수 있습니다.",
+    "upToDate": "최신 버전을 사용 중입니다.",
+    "downloading": "업데이트 다운로드 중...",
+    "downloadProgress": "업데이트 다운로드 중... {0}%",
+    "ready": "업데이트 준비가 완료되었습니다. 다시 시작하면 적용됩니다.",
+    "checkError": "업데이트 확인 오류({0})",
+    "applyOnExit": "앱을 종료할 때도 업데이트가 적용됩니다."
+  },
+  "questSchemaUpdate": {
+    "applyFailed": "@:{'terms.quests'} 데이터 업데이트를 적용하지 못했습니다.",
+    "retryApply": "@:{'terms.quests'} 데이터 업데이트를 적용하지 못했습니다. 클릭하여 다시 시도해 주세요."
   }
 }

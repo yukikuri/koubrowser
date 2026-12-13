@@ -34,13 +34,13 @@ export function setLanguage(value: unknown): void {
 /** Texts that stylesheets show with `content: var(...)`. */
 function styleTexts(): Record<string, string> {
   return {
-    '--text-sortie': t('出撃中'),
-    '--text-escaped': t('退避'),
-    '--text-mission-failed': t('失敗'),
-    '--text-mission-succeeded': t('成功'),
-    '--text-mission-succeeded2': t('大成功'),
-    '--text-titlebar-ship': t('艦'),
-    '--text-titlebar-slotitem': t('装')
+    '--text-sortie': t('style.sortie'),
+    '--text-escaped': t('style.escaped'),
+    '--text-mission-failed': t('style.missionFailed'),
+    '--text-mission-succeeded': t('style.missionSucceeded'),
+    '--text-mission-succeeded2': t('style.missionGreatSuccess'),
+    '--text-titlebar-ship': t('style.ship'),
+    '--text-titlebar-slotitem': t('style.equipment')
   }
 }
 
