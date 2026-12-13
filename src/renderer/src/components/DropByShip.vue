@@ -21,7 +21,7 @@ const dropShipId = ref(0);
 
 // -----------------------------------------------------------------
 // table header ship text
-const shipHeaderText = ref('');
+const shipHeaderText = computed(() => shipText(svdata.mstShip(dropShipId.value)));
 
 // -----------------------------------------------------------------
 // ship drop map select
@@ -223,7 +223,6 @@ watch(dropShipId, (newShipId) => {
         }
       });
       recordFetching.value = false;
-      shipHeaderText.value = shipText(svdata.mstShip(newShipId)?.api_name);
 
       // 頭行選択の為、テーブルではなくこちらでソートする
       if (currentSortField.value) {
@@ -353,7 +352,7 @@ const helpText = computed<string>(() => {
   }
   if (recordFetching.value) {
     const mst = svdata.mstShip(dropShipId.value);
-    const shipName = mst ? '「'+shipText(mst.api_name)+t('dropByShip.shipNameSuffix') : '';
+    const shipName = mst ? '「'+shipText(mst)+t('dropByShip.shipNameSuffix') : '';
     return shipName + HELP_TEXT_FETCHING.value;
   }
   return HELP_TEXT_NO_RECORD.value;

@@ -238,11 +238,11 @@ function onTabChange(valueNew: number): void {
             <span 
               :id="'ship-selector-'+ship.mst.api_id"
               class="ship-selector"
-              :title="ship.mst.api_id.toString() + ' ' + shipText(ship.mst.api_name)"
+              :title="ship.mst.api_id.toString() + ' ' + shipText(ship.mst)"
               @click="shipSelected(ship.mst.api_id)"
             ><ShipBanner 
               :mst-id="ship.mst.api_id" /><span 
-              class="ship-name">{{ shipText(ship.mst.api_name) }}</span></span>
+              class="ship-name">{{ shipText(ship.mst) }}</span></span>
           </span>
         </div>
       </b-tab-item>

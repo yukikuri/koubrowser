@@ -539,7 +539,7 @@ const taihaShipInfos = computed<TaihaShipInfo[]>(() => {
 
     const api = info.api_ship
     const mst = svdata.mstShip(api.api_ship_id)
-    const shipText = `Lv.${api.api_lv}${shipNameText(mst?.api_name)}`
+    const shipText = `Lv.${api.api_lv}${shipNameText(mst)}`
     const subText = subTexts.join(',')
 
     return {

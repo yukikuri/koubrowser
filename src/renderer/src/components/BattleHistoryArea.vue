@@ -462,7 +462,7 @@ function battleSpotTitle(bs: BattleSpot): string {
   bs.enemyIds.forEach((eid) => {
     const mst = svdata.mstShip(eid);
     if (mst) {
-      enemies.push(shipText(mst.api_name));
+      enemies.push(shipText(mst));
     }
   })
   if (bs.enemyIds2) {
@@ -470,7 +470,7 @@ function battleSpotTitle(bs: BattleSpot): string {
     bs.enemyIds2.forEach((eid) => {
       const mst = svdata.mstShip(eid);
       if (mst) {
-        enemies2.push(shipText(mst.api_name));
+        enemies2.push(shipText(mst));
       }
     })
   }
@@ -549,7 +549,7 @@ function battleSpotTitle(bs: BattleSpot): string {
                 'is-rare': isShipRare(bs.dropShip.api_backs), 
                 'is-unique': isShipUnique(bs.dropShip.api_backs)
               }"
-              >{{ shipText(bs.dropShip.api_name) }}</span><span v-else class="drop"></span>
+              >{{ shipText(bs.dropShip) }}</span><span v-else class="drop"></span>
         </div>
         <div 
           v-if="bs.showFormations"

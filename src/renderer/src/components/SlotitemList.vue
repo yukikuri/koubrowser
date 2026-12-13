@@ -544,8 +544,7 @@ function getEquipShipName(data: SlotItemData): string {
   if (! api) {
     return ''
   }
-  const mst = svdata.mstShip(api.api_ship_id)
-  return mst ? mst.api_name : ''
+  return shipText(svdata.mstShip(api.api_ship_id))
 }
 
 function getEquipShipDeckNo(data: SlotItemData): string {
@@ -2272,7 +2271,7 @@ function getRemodelNames(data: SlotItemData): BuildHtmlNameType[] {
             class="equiped"  
             :title="getEquipShipTitle(props.row)"><div 
               class="lv">Lv {{ getEquipShipLv(props.row) }} {{ getEquipShipDeckNo(props.row) }}</div><div 
-              class="name">{{ shipText(getEquipShipName(props.row)) }}</div></div>
+              class="name">{{ getEquipShipName(props.row) }}</div></div>
         </template>
       </b-table-column>
 

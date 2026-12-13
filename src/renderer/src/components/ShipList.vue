@@ -214,7 +214,7 @@ const isMatchKeyword = (api: ApiShip, mst: MstShip, keyword: string): boolean =>
 
   // check shipname
   const name = mst.api_name.trim().toLowerCase()
-  if(name.includes(keyword) || shipText(mst.api_name).toLowerCase().includes(keyword)) {
+  if(name.includes(keyword) || shipText(mst).toLowerCase().includes(keyword)) {
     return true
   }
 
@@ -480,9 +480,9 @@ const perPage = ref<number>(28);
           <div>{{ t('shipList.shipName') }}<span v-if="isSortedField('mst.api_name')" class="order-text">{{ getOrderText() }}</span></div>
         </template>
         <template #default="props">
-          <div class="name-content" :class="{ 'in-event': inEvent() }" :title="shipText(props.row.mst.api_name)"><div
+          <div class="name-content" :class="{ 'in-event': inEvent() }" :title="shipText(props.row.mst)"><div
               class="type">{{ getTypeName(props.row) }}</div><div 
-              class="name">{{ shipText(props.row.mst.api_name) }}</div><span
+              class="name">{{ shipText(props.row.mst) }}</div><span
                 v-if="isDeckShip(props.row)" 
                 class="deck-no">/{{ getDeckNo(props.row) }}</span>
               <span 

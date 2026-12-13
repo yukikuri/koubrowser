@@ -96,7 +96,7 @@ function updateTableDatas(drops: AggregatedShipDrop[]): void {
   const totalCounts: RankDropCounts = [0, 0, 0];
   drops.forEach((drop) => {
     const mst = drop.shipId > 0 ? svdata.mstShip(drop.shipId) : null;
-    const shipName = drop.shipId > 0 ? (mst ? shipText(mst.api_name) : '????') : t('dropByShipArea.noDrop');
+    const shipName = drop.shipId > 0 ? (mst ? shipText(mst) : '????') : t('dropByShipArea.noDrop');
     const count = drop.counts.reduce((acc, cur) => acc + cur, 0);
     drop.counts.forEach((c, idx) => {
       totalCounts[idx] += c;

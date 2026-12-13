@@ -73,7 +73,7 @@ const kdocks = computed<KDockInfo[]>(() => {
           </span>
           <span class="kdock-info">
             <span class="kdock-info-item"
-              ><span v-if="info.isLargeFlag">{{ t('kDockList.largeConstruction') }}</span>{{ shipText(info.mst?.api_name) }}</span
+              ><span v-if="info.isLargeFlag">{{ t('kDockList.largeConstruction') }}</span>{{ shipText(info.mst) }}</span
             >
             <span class="kdock-info-item"
               >{{ t('kDockList.remaining') }}<DockTimer :complete-time="info.kdock.api_complete_time" />

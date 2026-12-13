@@ -441,7 +441,7 @@ onUpdated(() => {
             </span>
           </div>
           <div class="line2">
-            <span class="ship-name">Lv:{{ship.api.api_lv}} {{ shipText(ship.mst.api_name) }}</span>
+            <span class="ship-name">Lv:{{ship.api.api_lv}} {{ shipText(ship.mst) }}</span>
             <span class="s-icon cond" :class="condClass(ship.api)">{{ship.api.api_cond}}</span>
             <span class="s-icon fire" :class="{ 'remodel-text' : ship.remodel.fire>0 }">{{ship.api.api_karyoku[0]+ship.remodel.fire}}</span>
             <span class="s-icon tor">{{ship.api.api_raisou[0]}}</span>

@@ -773,7 +773,7 @@ const isNoAssist = computed(() => !gameSetting.assistInGame)
                   {{ toLocalDateText(record.date) }}
                   <span v-if="record.drop && record.drop.shipId === -2">{{ t('timeline.portFull') }}</span>
                   <span v-if="record.drop && record.drop.shipId > 0"
-                    >Drop: {{ shipText(record.drop.shipName) }}</span
+                    >Drop: {{ shipText({ api_id: record.drop.shipId, api_name: record.drop.shipName }) }}</span
                   >
                 </p>
                 <p class="title is-6">

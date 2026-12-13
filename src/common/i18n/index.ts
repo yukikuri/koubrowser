@@ -1,5 +1,4 @@
-import shipNames from './ship-names.json'
-import shipSuffixes from './ship-suffixes.json'
+import koShipNames from './locales/ko/ship-names.json'
 import confirmedTerms from './terms.json'
 
 export const supportedLanguages = ['ja', 'ko'] as const
@@ -18,25 +17,10 @@ export function translateTerm(language: Language, source: string): string {
   return language === 'ko' && Object.hasOwn(terms, source) ? terms[source] : source
 }
 
-// Ship base names and remodel suffixes are composed only in ship-name display contexts.
-const names: Readonly<Record<string, string>> = shipNames
-const suffixes: Readonly<Record<string, string>> = shipSuffixes
-const nameKeys = Object.keys(names).sort((a, b) => b.length - a.length)
-const suffixKeys = Object.keys(suffixes).sort((a, b) => b.length - a.length)
+type ShipNames = Readonly<Partial<Record<number, string>>>
+const shipNames: Partial<Record<Language, ShipNames>> = { ko: koShipNames }
 
-export function translateShipName(language: Language, source: string): string {
-  if (language !== 'ko') return source
-  const exact = translateTerm(language, source)
-  if (exact !== source) return exact
-  const base = nameKeys.find((name) => source.startsWith(name))
-  if (!base) return source
-  let rest = source.slice(base.length)
-  let result = Object.hasOwn(terms, base) ? terms[base] : names[base]
-  while (rest) {
-    const suffix = suffixKeys.find((value) => rest.startsWith(value))
-    if (!suffix) return source
-    result += suffixes[suffix]
-    rest = rest.slice(suffix.length)
-  }
-  return result
+// Always use the master ID, not the instance ID of a ship in the player's fleet.
+export function translateShipName(language: Language, masterId: number, originalName: string): string {
+  return shipNames[language]?.[masterId] || originalName
 }

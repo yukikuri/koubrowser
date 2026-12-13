@@ -389,7 +389,7 @@ onMounted(() => {
   <!-- eslint-disable vue/no-v-html -->
   <div ref="rootEl" class="shipTooltip">
     <div>
-      Lv. {{ api.api_lv }} <span class="name">{{ shipText(mst.api_name) }}</span>
+      Lv. {{ api.api_lv }} <span class="name">{{ shipText(mst) }}</span>
       <span class="exp"
         ><span class="next-level-exp">{{ t('shipTooltip.nextLevel') }}</span> {{ api.api_exp[1] }}
         <span class="next-level-exp">exp</span></span

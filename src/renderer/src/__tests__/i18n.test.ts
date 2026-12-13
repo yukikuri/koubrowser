@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { gameText, i18n, setLanguage, t } from '@renderer/i18n'
+import { computed } from 'vue'
+import { gameText, i18n, setLanguage, shipText, t } from '@renderer/i18n'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -32,4 +33,15 @@ it('falls back to Japanese and then the key on compilation errors', () => {
   expect(t('update.downloadProgress', [37])).toBe('更新をダウンロード中... 37%')
   translate.mockImplementation(fail)
   expect(t('update.downloadProgress', [37])).toBe('update.downloadProgress')
+})
+
+it('reacts to language changes using the master ID and preserves unregistered names', () => {
+  const label = computed(() => shipText({ api_id: 591, api_name: '金剛改二丙' }))
+  expect(label.value).toBe('金剛改二丙')
+  setLanguage('ko')
+  expect(label.value).toBe('콩고 개2 병')
+  expect(shipText({ api_id: 999999, api_name: '金剛' })).toBe('金剛')
+  expect(shipText(undefined)).toBe('')
+  setLanguage('ja')
+  expect(label.value).toBe('金剛改二丙')
 })

@@ -9,6 +9,12 @@ const terms = read('src/common/i18n/terminology.json')
 const runtime = read('src/common/i18n/terms.json')
 const seen = new Set()
 const errors = []
+const shipNames = read('src/common/i18n/locales/ko/ship-names.json')
+for (const [id, name] of Object.entries(shipNames)) {
+  if (!/^[1-9]\d*$/.test(id) || typeof name !== 'string' || !name.trim()) {
+    errors.push('Invalid ship translation: ' + id)
+  }
+}
 const placeholders = (text) => [...text.matchAll(/\{(\d+)\}/g)].map((match) => match[1]).sort().join(',')
 for (const key of new Set([...ja.keys(), ...ko.keys()])) {
   if (!ja.has(key) || !ko.has(key)) errors.push('Missing translation: ' + key)

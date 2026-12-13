@@ -170,7 +170,7 @@ const tktipHtml = computed<string>(() => {
   const api = svdata.ship(shipId)
   const mst = svdata.mstShip(api?.api_ship_id ?? 0)
   if (!api || ! mst || !tk) return ''
-  const header = `Lv: ${api.api_lv} ${shipText(mst.api_name)}`
+  const header = `Lv: ${api.api_lv} ${shipText(mst)}`
   const tktag = TipTKCiTag({ entry: [], type: [tk] })
   const src = RUtil.shipBannerImg(api.api_ship_id, false, true)
   const rate = MathUtil.floor(KcsUtil.rateTK(tk) * 100.0, 1)
@@ -752,7 +752,7 @@ function rowClass(row: DeckShip | null): string {
         <b-table-column v-slot="slotProps" label="name" centered cell-class="cell-name">
           <div v-if="slotProps.row !== null" :class="slotProps.row.hpClassTT">
             <div class="stype">{{ slotProps.row.stype }}</div>
-            <div class="name">{{ shipText(slotProps.row.ship.mst.api_name) }}</div>
+            <div class="name">{{ shipText(slotProps.row.ship.mst) }}</div>
           </div>
           <div v-else class="ship-empty"></div>
         </b-table-column>

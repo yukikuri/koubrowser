@@ -221,7 +221,7 @@ function updateTableDatas(): void {
   calcedShipDrop.forEach((el) => {
     //debug('shipId:', el.shipId, 'data:', el.counts);
     const mst = el.shipId > 0 ? svdata.mstShip(el.shipId) : null;
-    const shipName = el.shipId > 0 ? (mst ? shipText(mst.api_name) : '????') : t('dropHistoryCell.noDrop');
+    const shipName = el.shipId > 0 ? (mst ? shipText(mst) : '????') : t('dropHistoryCell.noDrop');
     let aggType
     if (el.shipId >= 0) {
       aggType = mst ? RecordCalculator.getAggregateShipType(mst) : undefined;

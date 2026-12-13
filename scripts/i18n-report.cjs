@@ -46,11 +46,6 @@ const confirmed = glossary.filter((entry) => entry.status === 'confirmed' && ent
 const pending = glossary.filter((entry) => !confirmed.includes(entry))
 const toMap = (list) => JSON.stringify(Object.fromEntries(list.map((entry) => [entry.source, entry.korean])), null, 2) + '\n'
 write('src/common/i18n/terms.json', toMap(confirmed.filter((entry) => entry.kind !== 'suffix')))
-// Base names and suffixes for composing remodel names such as 金剛改二.
-write('src/common/i18n/ship-names.json', toMap(confirmed.filter((entry) => entry.kind === 'ship' || entry.kind === 'abyssal')))
-write('src/common/i18n/ship-suffixes.json', JSON.stringify(Object.fromEntries(confirmed.filter((entry) => entry.kind === 'suffix')
-  .map((entry) => [entry.source.replace(/^suffix::/, ''), entry.korean])), null, 2) + '\n')
-
 const esc = (text) => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('|', '\\|').replace(/\r?\n/g, ' ↵ ')
 const name = (entry) => entry.source.replace(/^suffix::/, '')
 const where = (entry) => [...new Set(entry.uses.map((use) => `\`${use.file.replace(/^src\//, '')}\``))].join(', ') || '게임 데이터'

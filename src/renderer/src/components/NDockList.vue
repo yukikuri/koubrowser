@@ -66,7 +66,7 @@ const ndocks = computed<NDockInfo[]>(() => {
           </span>
           <span class="ndock-info">
             <span class="ndock-info-item"
-              >Lv {{ info.info?.api.api_lv }} {{ shipText(info.info?.mst.api_name) }}
+              >Lv {{ info.info?.api.api_lv }} {{ shipText(info.info?.mst) }}
               {{ info.info?.api.api_nowhp }}/{{ info.info?.api.api_maxhp }}</span
             >
             <span class="ndock-info-item"

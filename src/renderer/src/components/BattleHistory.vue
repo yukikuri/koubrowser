@@ -714,7 +714,7 @@ const totalBossCount = computed((): number => {
 // helper functions
 function shipNameFromId(shipId: number): string {
   const mst = shipId > 0 ? svdata.mstShip(shipId) : null
-  return mst ? shipText(mst.api_name) : `id:${shipId}`
+  return mst ? shipText(mst) : `id:${shipId}`
 }
 
 function areaNoText(data: BattleTableData): string {

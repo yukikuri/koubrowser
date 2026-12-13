@@ -1,3 +1,4 @@
+import type { MstShipBase } from '@common/kcs'
 import { createI18n } from 'vue-i18n'
 import jaMessages from '@common/i18n/locales/ja/messages.json'
 import jaTerms from '@common/i18n/locales/ja/terms.json'
@@ -58,8 +59,10 @@ export function gameText(source: string | null | undefined): string {
   return translateTerm(currentLanguage.value, source ?? '')
 }
 
-export function shipText(source: string | null | undefined): string {
-  return translateShipName(currentLanguage.value, source ?? '')
+type ShipNameSource = Pick<MstShipBase, 'api_id' | 'api_name'>
+
+export function shipText(mst: ShipNameSource | null | undefined): string {
+  return mst ? translateShipName(currentLanguage.value, mst.api_id, mst.api_name) : ''
 }
 
 export const i18n = createI18n({

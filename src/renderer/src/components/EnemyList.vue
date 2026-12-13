@@ -213,7 +213,7 @@ const ships = computed<ShipInfoDmg[]>(() => {
 })
 
 function _eshipTitle(info: EShipInfo): string {
-  let ret = `${info.status.api_id}: ${shipText(info.status.api_name)}`
+  let ret = `${info.status.api_id}: ${shipText(info.status)}`
   if (info.status.api_id) {
     ret += t('enemyList.hp', [info.status.api_taik])
     ret += t('enemyList.evasion', [info.status.api_kaih])
@@ -228,7 +228,7 @@ function stype(ship: ShipInfo): string {
   return gameText(svdata.mstStypeFromSafe(ship.mst))
 }
 function shipName(ship: ShipInfo): string {
-  return shipText(ship.mst.api_name)
+  return shipText(ship.mst)
 }
 const currentDeckName = computed<string>(() => gameText(deck.value.api_name ?? ''))
 function hpClassesTT(ship: ShipInfo): object {
@@ -278,7 +278,7 @@ function hpClassesTT(ship: ShipInfo): object {
                     <div>
                       <div class="tip-name">
                         <span>ID:{{ eship.info.status.api_id }}&nbsp;</span
-                        >{{ shipText(eship.info.status.api_name)
+                        >{{ shipText(eship.info.status)
                         }}<span
                           v-if="eship.info.status.api_yomi !== '-'"
                           :class="eship.info.status.api_yomi"
