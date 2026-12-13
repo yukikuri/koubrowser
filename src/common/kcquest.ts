@@ -23,7 +23,8 @@ import type { Quest } from '@common/record'
 import { QuestType, QuestKey } from '@common/kcquest_types'
 import type { QuestMap, QuestMapCell, QuestMapOrCell, QuestWinRank } from '@common/kcquest_definition'
 import { 
-  detailFormat, 
+  type QuestTranslate,
+  detailFormat,
   detailFormatByMap, 
   detailFormatMaps, 
   detailFormatOne, 
@@ -77,7 +78,7 @@ export interface QuestCommon {
  * クエスト状況フォーマッタ
  */
 export interface QuestFormatter {
-  formatter(quest: Quest): string
+  formatter(quest: Quest, t?: QuestTranslate): string
 }
 
 /**
@@ -3049,8 +3050,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static need_win = true
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['戦闘勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['battleVictory'], quest, t)
     }
   }
 )
@@ -3064,8 +3065,8 @@ register(
     static key = QuestKey.infer
     static area_id = 0
     static area_no = 0
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie'], quest, t)
     }
   }
 )
@@ -3080,8 +3081,8 @@ register(
     static maps: QuestMap[] = [
       [1, 1, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -3095,8 +3096,8 @@ register(
     static key = QuestKey.infer
     static area_id = 1
     static area_no = 2
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃 1-2：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie1_2'], quest, t)
     }
   }
 )
@@ -3111,8 +3112,8 @@ register(
     static maps: QuestMap[] = [
       [1, 2, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -3126,8 +3127,8 @@ register(
     static key = QuestKey.infer
     static area_id = 0
     static area_no = 0
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 4) {
@@ -3151,8 +3152,8 @@ register(
     static key = QuestKey.infer
     static area_id = 0
     static area_no = 0
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, [ship_ids[0]])
@@ -3170,8 +3171,8 @@ register(
     static key = QuestKey.infer
     static area_id = 0
     static area_no = 0
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, [ship_ids[0]])
@@ -3189,8 +3190,8 @@ register(
     static key = QuestKey.infer
     static area_id = 0
     static area_no = 0
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 4) {
@@ -3210,8 +3211,8 @@ register(
     static max = [10]
     static key = QuestKey.infer
     static need_win = false
-    static formatter(quest: Quest): string {
-      return detailFormat(['戦闘：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['battle'], quest, t)
     }
   }
 )
@@ -3224,8 +3225,8 @@ register(
     static max = [3]
     static type = [ApiShipType.kei_kuubo, ApiShipType.seiki_kuubo]
     static key = QuestKey.daily
-    static formatter(quest: Quest): string {
-      return detailFormat(['空母系撃沈：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['carrierSunk'], quest, t)
     }
   }
 )
@@ -3238,8 +3239,8 @@ register(
     static max = [5]
     static key = QuestKey.daily
     static type = [ApiShipType.hokyuukan_enemy]
-    static formatter(quest: Quest): string {
-      return detailFormat(['補給艦撃沈：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['supplyShipSunk'], quest, t)
     }
   }
 )
@@ -3252,8 +3253,8 @@ register(
     static max = [20]
     static key = QuestKey.infer
     static type = [ApiShipType.hokyuukan_enemy]
-    static formatter(quest: Quest): string {
-      return detailFormat(['補給艦撃沈：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['supplyShipSunk'], quest, t)
     }
   }
 )
@@ -3265,8 +3266,8 @@ register(
     static readonly questType = QuestType.battle214
     static max = [36, 6, 24, 12] // start, S, boss, win boss
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['出撃：', 'S勝利：', 'Boss到達：', 'Boss勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['sortie', 'victoryS', 'bossReached', 'bossVictory'], quest, t)
     }
   }
 )
@@ -3280,8 +3281,8 @@ register(
     static key = QuestKey.infer
     static area_id = 0
     static area_no = 0
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie'], quest, t)
     }
     static isDeckMatch(svdata: SvData, _ship_ids: number[]): boolean {
       return svdata.battleDeck?.api_id === ApiDeckPortId.deck2st
@@ -3297,8 +3298,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static need_win = false
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['戦闘：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['battle'], quest, t)
     }
   }
 )
@@ -3311,8 +3312,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static type = [ApiShipType.kei_kuubo, ApiShipType.seiki_kuubo]
-    static formatter(quest: Quest): string {
-      return detailFormat(['空母系撃沈：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['carrierSunk'], quest, t)
     }
   }
 )
@@ -3325,8 +3326,8 @@ register(
     static max = [3]
     static key = QuestKey.infer
     static type = [ApiShipType.hokyuukan_enemy]
-    static formatter(quest: Quest): string {
-      return detailFormat(['補給艦撃沈：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['supplyShipSunk'], quest, t)
     }
   }
 )
@@ -3340,8 +3341,8 @@ register(
     static key = QuestKey.infer
     static area_id = 0
     static area_no = 0
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) !== 6) {
@@ -3371,8 +3372,8 @@ register(
     static max = [20]
     static key = QuestKey.infer
     static type = [ApiShipType.kei_kuubo, ApiShipType.seiki_kuubo]
-    static formatter(quest: Quest): string {
-      return detailFormat(['空母系撃沈：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['carrierSunk'], quest, t)
     }
   }
 )
@@ -3385,8 +3386,8 @@ register(
     static max = [50]
     static key = QuestKey.infer
     static type = [ApiShipType.hokyuukan_enemy]
-    static formatter(quest: Quest): string {
-      return detailFormat(['補給艦撃沈：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['supplyShipSunk'], quest, t)
     }
   }
 )
@@ -3400,8 +3401,8 @@ register(
     static key = QuestKey.infer
     static area_id = 0
     static area_no = 0
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) !== 4) {
@@ -3428,8 +3429,8 @@ register(
     static key = QuestKey.infer
     static area_id = 0
     static area_no = 0
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['出撃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['sortie'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3454,8 +3455,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3480,8 +3481,8 @@ register(
     static maps: QuestMap[] = [
       [3, 1, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3508,8 +3509,8 @@ register(
       [2, 4, 'B'],
       [2, 5, 'B']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['2-X B勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['victoryB2X'], quest, t)
     }
   }
 )
@@ -3524,8 +3525,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) !== 6) {
@@ -3553,8 +3554,8 @@ register(
     static max = [15]
     static key = QuestKey.infer
     static type = [ApiShipType.sensuikan]
-    static formatter(quest: Quest): string {
-      return detailFormat(['潜水艦撃沈：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['submarineSunk'], quest, t)
     }
   }
 )
@@ -3573,8 +3574,8 @@ register(
       [4, 4, 'B'],
       [4, 5, 'B']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['4-X B勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['victoryB4X'], quest, t)
     }
   }
 )
@@ -3587,8 +3588,8 @@ register(
     static max = [6]
     static key = QuestKey.infer
     static type = [ApiShipType.sensuikan]
-    static formatter(quest: Quest): string {
-      return detailFormat(['潜水艦撃沈：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['submarineSunk'], quest, t)
     }
   }
 )
@@ -3603,8 +3604,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3623,8 +3624,8 @@ register(
     static maps: QuestMap[] = [
       [4, 2, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3646,8 +3647,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3674,8 +3675,8 @@ register(
       [1, 4, 'S'],
       [2, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -3713,8 +3714,8 @@ register(
       [2, 1, 'S'],
       [2, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3739,8 +3740,8 @@ register(
       [5, 1, 'S'],
       [5, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -3773,8 +3774,8 @@ register(
       [2, 2, 'S'],
       [2, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const cnt = deckShipCount(ship_ids);
@@ -3814,8 +3815,8 @@ register(
       [3, 1, 'A'],
       QuestMapCell_7_5_3('A'),
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -3846,8 +3847,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3872,8 +3873,8 @@ register(
     static maps: QuestMap[] = [
       [3, 1, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3900,8 +3901,8 @@ register(
       [3, 4, 'B'],
       [3, 5, 'B']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['3-3 3-4 3-5 B勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['victoryB3_3To5'], quest, t)
     }
   }
 )
@@ -3914,8 +3915,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[4, 4, 'B']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['4-4 B勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['victoryB4_4'], quest, t)
     }
   }
 )
@@ -3928,8 +3929,8 @@ register(
     static max = [2]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[5, 2, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -3944,8 +3945,8 @@ register(
     static maps: QuestMap[] = [
       [3, 2, 'C'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -3970,8 +3971,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, _ship_ids: number[]): boolean {
       const deck = svdata.battleDeck
@@ -3995,8 +3996,8 @@ register(
     static maps: QuestMap[] = [
       [4, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, _ship_ids: number[]): boolean {
       const deck = svdata.battleDeck
@@ -4020,8 +4021,8 @@ register(
     static maps: QuestMap[] = [
       [4, 4, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4040,8 +4041,8 @@ register(
     static maps: QuestMap[] = [
       [1, 5, 'C'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4064,8 +4065,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[2, 5, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const check_ids = [svdata.shipMstIds(62), svdata.shipMstIds(63), svdata.shipMstIds(65)].flat()
@@ -4084,8 +4085,8 @@ register(
     static maps: QuestMap[] = [
       [5, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4116,8 +4117,8 @@ register(
     static maps: QuestMap[] = [
       [4, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4148,8 +4149,8 @@ register(
     static maps: QuestMap[] = [
       [5, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, [ship_ids[0]])
@@ -4171,8 +4172,8 @@ register(
     static maps: QuestMap[] = [
       [5, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4194,8 +4195,8 @@ register(
     static maps: QuestMap[] = [
       [2, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const cnt = deckShipCount(ship_ids)
@@ -4233,8 +4234,8 @@ register(
     static maps: QuestMap[] = [
       [2, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const cnt = deckShipCount(ship_ids)
@@ -4266,8 +4267,8 @@ register(
     static max = [3]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[6, 1, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -4280,8 +4281,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[1, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -4308,8 +4309,8 @@ register(
     static maps: QuestMap[] = [
       [4, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4329,8 +4330,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[5, 1, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -4362,8 +4363,8 @@ register(
     static maps: QuestMap[] = [
       [3, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4383,8 +4384,8 @@ register(
     static max = [3]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[1, 5, 'A']]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -4399,8 +4400,8 @@ register(
     static maps: QuestMap[] = [
       [5, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4426,8 +4427,8 @@ register(
     static maps: QuestMap[] = [
       [2, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4450,8 +4451,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[4, 2, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -4471,8 +4472,8 @@ register(
     static max = [10]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[1, 5, 'A']]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -4485,8 +4486,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[2, 5, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -4514,8 +4515,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4541,8 +4542,8 @@ register(
     static maps: QuestMap[] = [
       [1, 5, 'C'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4568,8 +4569,8 @@ register(
     static maps: QuestMap[] = [
       [3, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4594,8 +4595,8 @@ register(
     static maps: QuestMap[] = [
       [1, 4, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4622,8 +4623,8 @@ register(
     static maps: QuestMap[] = [
       [2, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4654,8 +4655,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4684,8 +4685,8 @@ register(
     static maps: QuestMap[] = [
       [5, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4719,8 +4720,8 @@ register(
     static maps: QuestMap[] = [
       [1, 5, 'C'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4745,8 +4746,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4765,8 +4766,8 @@ register(
     static maps: QuestMap[] = [
       [5, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) !== 6) {
@@ -4797,8 +4798,8 @@ register(
     static maps: QuestMap[] = [
       [1, 5, 'A'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4823,8 +4824,8 @@ register(
     static maps: QuestMap[] = [
       [3, 2, 'B'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 6) {
@@ -4861,8 +4862,8 @@ register(
     static maps: QuestMap[] = [
       [3, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 6) {
@@ -4902,8 +4903,8 @@ register(
       [1, 4, 'S'],
       [2, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -4935,8 +4936,8 @@ register(
       [4, 5, 'S'],
       [5, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4967,8 +4968,8 @@ register(
       [5, 5, 'S'],
       [6, 4, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -4999,8 +5000,8 @@ register(
       [5, 2, 'S'],
       [6, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 2) {
@@ -5036,8 +5037,8 @@ register(
       [2, 2, 'S'],
       [2, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -5066,8 +5067,8 @@ register(
     static maps: QuestMap[] = [
       [3, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, [ship_ids[0]])
@@ -5086,8 +5087,8 @@ register(
     static maps: QuestMap[] = [
       [1, 5, 'A'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -5102,8 +5103,8 @@ register(
     static maps: QuestMap[] = [
       [5, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5128,8 +5129,8 @@ register(
     static maps: QuestMap[] = [
       [3, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5154,8 +5155,8 @@ register(
     static maps: QuestMap[] = [
       [2, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5187,8 +5188,8 @@ register(
       [5, 3, 'S'],
       [5, 4, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, [ship_ids[0]])
@@ -5212,8 +5213,8 @@ register(
       [3, 3, 'S'],
       [4, 1, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5247,8 +5248,8 @@ register(
       [5, 4, 'S'],
       [5, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5277,8 +5278,8 @@ register(
     static maps: QuestMap[] = [
       [1, 4, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5310,8 +5311,8 @@ register(
     static maps: QuestMap[] = [
       [2, 4, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 6) {
@@ -5349,8 +5350,8 @@ register(
     static maps: QuestMap[] = [
       [2, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5380,8 +5381,8 @@ register(
     static maps: QuestMap[] = [
       [3, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) !== 6) {
@@ -5410,8 +5411,8 @@ register(
     static maps: QuestMap[] = [
       [2, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5446,8 +5447,8 @@ register(
       [2, 3, 'S'],
       [2, 4, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -5476,8 +5477,8 @@ register(
       [2, 1, 'S'],
       [2, 2, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -5497,8 +5498,8 @@ register(
     static max = [1]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = ''
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['演習：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['practice'], quest, t)
     }
   }
 )
@@ -5511,8 +5512,8 @@ register(
     static max = [20]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5525,8 +5526,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = ''
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practice'], quest, t)
     }
   }
 )
@@ -5539,8 +5540,8 @@ register(
     static max = [5]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5553,8 +5554,8 @@ register(
     static max = [2]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5567,8 +5568,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5581,8 +5582,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5595,8 +5596,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5609,8 +5610,8 @@ register(
     static max = [7]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5623,8 +5624,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5637,8 +5638,8 @@ register(
     static max = [8]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5651,8 +5652,8 @@ register(
     static max = [8]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5665,8 +5666,8 @@ register(
     static max = [8]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5679,8 +5680,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5699,8 +5700,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -5720,8 +5721,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5743,8 +5744,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5763,8 +5764,8 @@ register(
     static max = [2]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5784,8 +5785,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5804,8 +5805,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5829,8 +5830,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5851,8 +5852,8 @@ register(
     static max = [8]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
   }
 )
@@ -5865,8 +5866,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5883,8 +5884,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5907,8 +5908,8 @@ register(
     static max = [3]
     static key = QuestKey.infer
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -5934,8 +5935,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -5958,8 +5959,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -5982,8 +5983,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -6003,8 +6004,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -6024,8 +6025,8 @@ register(
     static max = [6]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -6045,8 +6046,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -6067,8 +6068,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -6085,8 +6086,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6109,8 +6110,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6127,8 +6128,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6151,8 +6152,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -6172,8 +6173,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceAtLeastA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6199,8 +6200,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -6223,8 +6224,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -6246,8 +6247,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceAtLeastA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
 
@@ -6275,8 +6276,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceAtLeastA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6294,8 +6295,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (!isShipIds(svdata, ship_ids[0], svdata.shipMstIds(20))) {
@@ -6315,8 +6316,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceAtLeastA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6339,8 +6340,8 @@ register(
     static max = [5]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6371,8 +6372,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceAtLeastA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6395,8 +6396,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceAtLeastA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (!isShipIds(svdata, ship_ids[0], [501, 506])) {
@@ -6416,8 +6417,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (!isShipIds(svdata, ship_ids[0], [663, 668])) {
@@ -6437,8 +6438,8 @@ register(
     static max = [5]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習B勝利以上：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceAtLeastB'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6461,8 +6462,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (!isShipIds(svdata, ship_ids[0], [707])) {
@@ -6483,8 +6484,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const mstIds = [568, 670]
@@ -6508,8 +6509,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6532,8 +6533,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 5) {
@@ -6560,8 +6561,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6618,8 +6619,8 @@ register(
     static max = [5]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6639,8 +6640,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6676,8 +6677,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6700,8 +6701,8 @@ register(
     static max = [5]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 2) {
@@ -6736,8 +6737,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6758,8 +6759,8 @@ register(
     static max = [5]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6782,8 +6783,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6803,8 +6804,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6824,8 +6825,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6848,8 +6849,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6879,8 +6880,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6914,8 +6915,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6942,8 +6943,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6966,8 +6967,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -6996,8 +6997,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -7021,8 +7022,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -7046,8 +7047,8 @@ register(
     static max = [5]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -7071,8 +7072,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -7100,8 +7101,8 @@ register(
     static max = [5]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -7126,8 +7127,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -7150,8 +7151,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -7173,8 +7174,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -7196,8 +7197,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
 
@@ -7229,8 +7230,8 @@ register(
     static max = [3]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryA'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 3) {
@@ -7259,8 +7260,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictory'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
 
@@ -7301,8 +7302,8 @@ register(
     static max = [4]
     static key = QuestKey.daily
     static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['practiceVictoryS'], quest, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
 
@@ -7335,8 +7336,8 @@ register(
     public static readonly questType = QuestType.missionStart
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征出発：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expeditionStart'], quest, t)
     }
   }
 )
@@ -7348,8 +7349,8 @@ register(
     public static readonly questType = QuestType.mission
     static max = [3]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['遠征成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['expeditionSuccess'], quest, t)
     }
   }
 )
@@ -7361,8 +7362,8 @@ register(
     static readonly questType = QuestType.mission
     static max = [10]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['遠征成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['expeditionSuccess'], quest, t)
     }
   }
 )
@@ -7374,8 +7375,8 @@ register(
     static readonly questType = QuestType.mission
     static max = [30]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['遠征成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['expeditionSuccess'], quest, t)
     }
   }
 )
@@ -7388,8 +7389,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['潜水艦派遣作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['潜水艦派遣作戦(遠征30)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['submarineDispatch'], quest, t)
     }
   }
 )
@@ -7402,8 +7403,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['潜水艦派遣作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['潜水艦派遣作戦(遠征30)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['submarineDispatch'], quest, t)
     }
   }
 )
@@ -7416,8 +7417,8 @@ register(
     static max = [4]
     static key = QuestKey.infer
     static names = [['潜水艦派遣作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['潜水艦派遣作戦(遠征30)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['submarineDispatch'], quest, t)
     }
   }
 )
@@ -7430,8 +7431,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['海外艦との接触']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['海外艦との接触(遠征31)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['contactForeignFleet'], quest, t)
     }
   }
 )
@@ -7444,8 +7445,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['東京急行', '東京急行(弐)']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['東急系成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['tokyoExpressSuccess'], quest, t)
     }
   }
 )
@@ -7458,8 +7459,8 @@ register(
     static max = [6]
     static key = QuestKey.infer
     static names = [['東京急行', '東京急行(弐)']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['東急系成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['tokyoExpressSuccess'], quest, t)
     }
   }
 )
@@ -7472,8 +7473,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['航空戦艦運用演習']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['航空戦艦運用演習(遠征23)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['aviationBattleshipExercise'], quest, t)
     }
   }
 )
@@ -7486,8 +7487,8 @@ register(
     static max = [4]
     static key = QuestKey.infer
     static names = [['航空戦艦運用演習']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['航空戦艦運用演習(遠征23)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['aviationBattleshipExercise'], quest, t)
     }
   }
 )
@@ -7500,8 +7501,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['遠洋潜水艦作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠洋潜水艦作戦(遠征30)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['overseasSubmarine'], quest, t)
     }
   }
 )
@@ -7514,8 +7515,8 @@ register(
     static max = [3]
     static key = QuestKey.infer
     static names = [['遠洋潜水艦作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['遠洋潜水艦作戦(遠征30)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['overseasSubmarine'], quest, t)
     }
   }
 )
@@ -7528,8 +7529,8 @@ register(
     static max = [3]
     static key = QuestKey.infer
     static names = [['防空射撃演習']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['防空射撃演習(遠征06)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['airDefenseExercise'], quest, t)
     }
   }
 )
@@ -7542,8 +7543,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['囮機動部隊支援作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征15：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition15'], quest, t)
     }
   }
 )
@@ -7556,8 +7557,8 @@ register(
     static max = [2]
     static key = QuestKey.infer
     static names = [['観艦式予行']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['観艦式予行(遠征07)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['fleetReviewRehearsal'], quest, t)
     }
   }
 )
@@ -7570,8 +7571,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['観艦式']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['観艦式(遠征08)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['fleetReview'], quest, t)
     }
   }
 )
@@ -7584,8 +7585,8 @@ register(
     static max = [1, 1]
     static key = QuestKey.infer
     static names = [['敵母港空襲作戦'], ['MO作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征26：', '遠征35：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition26', 'expedition35'], quest, t)
     }
   }
 )
@@ -7598,8 +7599,8 @@ register(
     static max = [1, 1]
     static key = QuestKey.infer
     static names = [['潜水艦派遣作戦'], ['海外艦との接触']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征30：', '遠征31：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition30', 'expedition31'], quest, t)
     }
   }
 )
@@ -7612,8 +7613,8 @@ register(
     static max = [1, 1]
     static key = QuestKey.infer
     static names = [['潜水艦派遣作戦'], ['海外艦との接触']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征30：', '遠征31：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition30', 'expedition31'], quest, t)
     }
   }
 )
@@ -7626,8 +7627,8 @@ register(
     static max = [4]
     static key = QuestKey.infer
     static names = [['海上護衛任務']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['海上護衛任務(遠征05)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['maritimeEscort'], quest, t)
     }
   }
 )
@@ -7640,8 +7641,8 @@ register(
     static max = [1, 1, 1]
     static key = QuestKey.infer
     static names = [['対潜警戒任務'], ['海上護衛任務'], ['タンカー護衛任務']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征04：', '遠征05：', '遠征09：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition04', 'expedition05', 'expedition09'], quest, t)
     }
   }
 )
@@ -7654,8 +7655,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static names = [['警備任務'], ['対潜警戒任務'], ['海上護衛任務'], ['強行偵察任務']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征3：', '遠征4：', '遠征5：', '遠征10：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition3', 'expedition4', 'expedition5', 'expedition10'], quest, t)
     }
   }
 )
@@ -7668,8 +7669,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['兵站強化任務']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['兵站強化任務(遠征A1)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['logistics'], quest, t)
     }
   }
 )
@@ -7682,8 +7683,8 @@ register(
     static max = [2, 2, 2]
     static key = QuestKey.infer
     static names = [['対潜警戒任務'], ['海峡警備行動'], ['長時間対潜警戒']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['遠征4：', '遠征A2：', '遠征A3：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['expedition4', 'expeditionA2', 'expeditionA3'], quest, t)
     }
   }
 )
@@ -7696,8 +7697,8 @@ register(
     static max = [1, 1, 1]
     static key = QuestKey.infer
     static names = [['警備任務'], ['兵站強化任務'], ['南西方面航空偵察作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征3：', '遠征A1：', '遠征B1：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition3', 'expeditionA1', 'expeditionB1'], quest, t)
     }
   }
 )
@@ -7710,8 +7711,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static names = [['海上護衛任務'], ['兵站強化任務'], ['海峡警備行動'], ['タンカー護衛任務']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征5：', '遠征A1：', '遠征A2：', '遠征9：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition5', 'expeditionA1', 'expeditionA2', 'expedition9'], quest, t)
     }
   }
 )
@@ -7724,8 +7725,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static names = [['兵站強化任務'], ['海峡警備行動'], ['南西方面航空偵察作戦'], ['敵地偵察作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征A1：', '遠征A2：', '遠征B1：', '遠征17：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expeditionA1', 'expeditionA2', 'expeditionB1', 'expedition17'], quest, t)
     }
   }
 )
@@ -7738,8 +7739,8 @@ register(
     static max = [1, 1, 1]
     static key = QuestKey.infer
     static names = [['海峡警備行動'], ['強行偵察任務'], ['南西方面航空偵察作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征A2：', '遠征10：', '遠征B1：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expeditionA2', 'expedition10', 'expeditionB1'], quest, t)
     }
   }
 )
@@ -7752,8 +7753,8 @@ register(
     static max = [1, 1, 1, 1, 1]
     static key = QuestKey.infer
     static names = [['MO作戦'], ['水上機基地建設'], ['東京急行'], ['東京急行(弐)'], ['水上機前線輸送']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征35：', '遠征36：', '遠征37：', '遠征38：','遠征40：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition35', 'expedition36', 'expedition37', 'expedition38','expedition40'], quest, t)
     }
   }
 )
@@ -7772,8 +7773,8 @@ register(
       ['海峡警備行動'],
       ['タンカー護衛任務']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征3：', '遠征5：', '遠征A1：', '遠征A2：', '遠征9：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition3', 'expedition5', 'expeditionA1', 'expeditionA2', 'expedition9'], quest, t)
     }
   }
 )
@@ -7794,8 +7795,8 @@ register(
       ['対潜警戒任務'],
       ['強行偵察任務']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征1：', '遠征2：', '遠征3：', '遠征4：', '遠征10：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition1', 'expedition2', 'expedition3', 'expedition4', 'expedition10'], quest, t)
     }
   }
 )
@@ -7813,8 +7814,8 @@ register(
       ['小笠原沖戦闘哨戒'],
       ['南西方面航空偵察作戦']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征4：', '遠征A5：', '遠征A6：', '遠征B1：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition4', 'expeditionA5', 'expeditionA6', 'expeditionB1'], quest, t)
     }
   }
 )
@@ -7832,8 +7833,8 @@ register(
       ['タンカー護衛任務'],
       ['南西諸島捜索撃滅戦']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征A1：', '遠征4：', '遠征9：', '遠征B5：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expeditionA1', 'expedition4', 'expedition9', 'expeditionB5'], quest, t)
     }
   }
 )
@@ -7851,8 +7852,8 @@ register(
       ['ボーキサイト輸送任務'],
       ['南西方面航空偵察作戦']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征5：', '遠征A1：', '遠征11：', '遠征B1：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition5', 'expeditionA1', 'expedition11', 'expeditionB1'], quest, t)
     }
   }
 )
@@ -7871,8 +7872,8 @@ register(
       ['強行鼠輸送作戦'],
       ['南西海域戦闘哨戒']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠41：', '遠5：', '遠40：', '遠E2：', '遠46：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['shortExpedition41', 'shortExpedition5', 'shortExpedition40', 'shortExpeditionE2', 'shortExpedition46'], quest, t)
     }
   }
 )
@@ -7891,8 +7892,8 @@ register(
       ['兵站強化任務'],
       ['遠洋潜水艦作戦']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠05：', '遠A3：', '遠09：', '遠A1：', '遠39：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['shortExpedition05', 'shortExpeditionA3', 'shortExpedition09', 'shortExpeditionA1', 'shortExpedition39'], quest, t)
     }
   }
 )
@@ -7910,8 +7911,8 @@ register(
       ['潜水艦派遣作戦'],
       ['欧州方面友軍との接触']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征D1：', '遠征29：', '遠征30：', '遠征D3：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expeditionD1', 'expedition29', 'expedition30', 'expeditionD3'], quest, t)
     }
   }
 )
@@ -7924,8 +7925,8 @@ register(
     static max = [2]
     static key = QuestKey.infer
     static names = [['潜水艦派遣作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormat(['遠征30：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['expedition30'], quest, t)
     }
   }
 )
@@ -7944,8 +7945,8 @@ register(
       ['資源輸送任務'],
       ['南西方面航空偵察作戦']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征05：', '遠征09：', '遠征11：', '遠征12：', '遠征B1：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition05', 'expedition09', 'expedition11', 'expedition12', 'expeditionB1'], quest, t)
     }
   }
 )
@@ -7966,10 +7967,10 @@ register(
       ['水上機前線輸送'],
       ['ボーキサイト船団護衛']
     ]
-    static formatter(quest: Quest): string {
+    static formatter(quest: Quest, t?: QuestTranslate): string {
       return detailFormatOne(
-        ['遠05：', '遠A1：', '遠09：', '遠18：', '遠36：', '遠40：', '遠45：'],
-        quest
+        ['shortExpedition05', 'shortExpeditionA1', 'shortExpedition09', 'shortExpedition18', 'shortExpedition36', 'shortExpedition40', 'shortExpedition45'],
+        quest, t
       )
     }
   }
@@ -7989,8 +7990,8 @@ register(
       ['兵站強化任務'],
       ['海峡警備行動']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征03：', '遠征04：', '遠征05：', '遠征A1：', '遠征A2：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition03', 'expedition04', 'expedition05', 'expeditionA1', 'expeditionA2'], quest, t)
     }
   }
 )
@@ -8009,8 +8010,8 @@ register(
       ['タンカー護衛任務'],
       ['南西方面航空偵察作戦']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征04：', '遠征05：', '遠征A1：', '遠征09：', '遠征B1：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition04', 'expedition05', 'expeditionA1', 'expedition09', 'expeditionB1'], quest, t)
     }
   }
 )
@@ -8028,8 +8029,8 @@ register(
       ['長時間対潜警戒'],
       ['観艦式予行'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['遠征3：', '遠征A1：', '遠征A3：', '遠征7：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['expedition3', 'expeditionA1', 'expeditionA3', 'expedition7'], quest, t)
     }
   }
 )
@@ -8042,8 +8043,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static names = [['観艦式']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征8：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition8'], quest, t)
     }
   }
 )
@@ -8058,8 +8059,8 @@ register(
     static names = [
       ['海上護衛任務'], ['兵站強化任務'], ['タンカー護衛任務'], 
       ['資源輸送任務'], ['包囲陸戦隊撤収作戦']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['遠征5：', '遠征A1：', '遠征9：', '遠征12：', '遠征14：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['expedition5', 'expeditionA1', 'expedition9', 'expedition12', 'expedition14'], quest, t)
     }
   }
 )
@@ -8076,8 +8077,8 @@ register(
       ['タンカー護衛任務'], 
       ['ボーキサイト輸送任務']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['遠征5：', '遠征9：', '遠征11：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['expedition5', 'expedition9', 'expedition11'], quest, t)
     }
   }
 )
@@ -8089,8 +8090,8 @@ register(
     static readonly questType = QuestType.hokyu
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['補給：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['supply'], quest, t)
     }
   }
 )
@@ -8102,8 +8103,8 @@ register(
     static readonly questType = QuestType.nyukyo
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['入渠：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['repair'], quest, t)
     }
   }
 )
@@ -8115,8 +8116,8 @@ register(
     static readonly questType = QuestType.nyukyo
     static max = [5]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['入渠：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['repair'], quest, t)
     }
   }
 )
@@ -8128,8 +8129,8 @@ register(
     static readonly questType = QuestType.hokyu
     static max = [15]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['補給：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['supply'], quest, t)
     }
   }
 )
@@ -8151,8 +8152,8 @@ register(
     static readonly questType = QuestType.createShip
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['建造：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['build'], quest, t)
     }
   }
 )
@@ -8164,8 +8165,8 @@ register(
     static readonly questType = QuestType.createItem
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['開発：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['develop'], quest, t)
     }
   }
 )
@@ -8177,8 +8178,8 @@ register(
     public static readonly questType = QuestType.destroyShip
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['解体：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['dismantle'], quest, t)
     }
   }
 )
@@ -8190,8 +8191,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['discard'], quest, t)
     }
   }
 )
@@ -8203,8 +8204,8 @@ register(
     static readonly questType = QuestType.createItem
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['開発：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['develop'], quest, t)
     }
   }
 )
@@ -8216,8 +8217,8 @@ register(
     static readonly questType = QuestType.createShip
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['建造：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['build'], quest, t)
     }
   }
 )
@@ -8229,8 +8230,8 @@ register(
     static readonly questType = QuestType.createItem
     static max = [3]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['開発：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['develop'], quest, t)
     }
   }
 )
@@ -8242,8 +8243,8 @@ register(
     static readonly questType = QuestType.createShip
     static max = [3]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['建造：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['build'], quest, t)
     }
   }
 )
@@ -8255,8 +8256,8 @@ register(
     public static readonly questType = QuestType.destroyShip
     static max = [2]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['解体：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['dismantle'], quest, t)
     }
   }
 )
@@ -8268,8 +8269,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [4]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8281,8 +8282,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [2]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8294,8 +8295,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [3]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8307,8 +8308,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [24]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8330,8 +8331,8 @@ register(
         flagship_slotitem_lvl: [0],
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 天山：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardTenzan'], quest, t)
     }
   }
 )
@@ -8353,8 +8354,8 @@ register(
         flagship_slotitem_lvl: [0],
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 彗星：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSuisei'], quest, t)
     }
   }
 )
@@ -8376,8 +8377,8 @@ register(
         flagship_slotitem_lvl: [0],
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 試製烈風 後期型：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardReppu'], quest, t)
     }
   }
 )
@@ -8389,8 +8390,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [10]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8402,8 +8403,8 @@ register(
     static readonly questType = QuestType.remodel
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['改修：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['improve'], quest, t)
     }
   }
 )
@@ -8415,8 +8416,8 @@ register(
     static readonly questType = QuestType.remodel
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['改修：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['improve'], quest, t)
     }
   }
 )
@@ -8441,8 +8442,8 @@ register(
         flagship_slotitem_alv_max: true
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 流星改：', '彩雲：', '九七式艦攻：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardRyuseiKai', 'saiun', 'type97'], quest, t)
     }
   }
 )
@@ -8466,8 +8467,8 @@ register(
         flagship_slotitem_lvl: [],
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 25mm機銃：', 'ドラム缶：', '噴進砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard25mm', 'drum', 'rocketLauncher'], quest, t)
     }
   }
 )
@@ -8489,8 +8490,8 @@ register(
         flagship_slotitem_lvl: [],
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 天山：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardTenzan'], quest, t)
     }
   }
 )
@@ -8515,8 +8516,8 @@ register(
         flagship_slotitem_lvl: [],
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九七式艦攻：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardType97'], quest, t)
     }
   }
 )
@@ -8528,8 +8529,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [7]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8541,8 +8542,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [9]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8566,8 +8567,8 @@ register(
         flagship_slotitem_alv_max: true
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零戦21型：', '九六艦戦：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZero21', 'type96'], quest, t)
     }
   }
 )
@@ -8588,8 +8589,8 @@ register(
         flagship_slotitem_lvl: [],
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零戦52型：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZero52'], quest, t)
     }
   }
 )
@@ -8611,8 +8612,8 @@ register(
         flagship_slotitem_alv_max: true
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零戦52型：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZero52'], quest, t)
     }
   }
 )
@@ -8635,8 +8636,8 @@ register(
         flagship_slotitem_alv_max: true
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零戦52型丙(六〇一空)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZero52C601'], quest, t)
     }
   }
 )
@@ -8659,8 +8660,8 @@ register(
         flagship_slotitem_alv_max: true
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零戦21型：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZero21'], quest, t)
     }
   }
 )
@@ -8683,8 +8684,8 @@ register(
         flagship_slotitem_alv_max: true
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零戦62型(爆戦)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZero62'], quest, t)
     }
   }
 )
@@ -8707,8 +8708,8 @@ register(
         flagship_slotitem_alv_max: true
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零戦52型：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZero52'], quest, t)
     }
   }
 )
@@ -8731,8 +8732,8 @@ register(
         flagship_slotitem_alv_max: true
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 彩雲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSaiun'], quest, t)
     }
   }
 )
@@ -8744,8 +8745,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [9]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8757,8 +8758,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [5]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8774,8 +8775,8 @@ register(
       { id: 37 },
       { id: 38 },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 7.7mm機銃：', '12.7mm単装機銃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard7_7mm', 'single12_7mm'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -8813,8 +8814,8 @@ register(
     static max = [6]
     static key = QuestKey.infer
     static id_or_types: ItemIdOrType[] = [{ type: SlotitemType.AAGun }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 機銃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMachineGun'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -8850,8 +8851,8 @@ register(
     static readonly questType = QuestType.destroyItem
     static max = [5]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard'], quest, t)
     }
   }
 )
@@ -8866,8 +8867,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 75 }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 ドラム缶：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardDrum'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -8901,8 +8902,8 @@ register(
     static key = QuestKey.infer
     static notFixState = true
     static id_or_types: ItemIdOrType[] = [{ id: 20 }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零式艦戦21型：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardTypeZero21'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -8937,8 +8938,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 35 }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 三式弾：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardType3Shell'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -8956,8 +8957,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 49 }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 25mm単装機銃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSingle25mm'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -8975,8 +8976,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 75 }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 ドラム缶：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardDrum'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -8994,8 +8995,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 10 }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 12.7cm連装高角砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardHighAngle12_7cm'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9013,8 +9014,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 25 }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零式水上偵察機：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZeroRecon'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9032,8 +9033,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 55 }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 紫電改二：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardShidenKai2'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9051,8 +9052,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 21 }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零式艦戦52型：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardTypeZero52'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9070,8 +9071,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 2 }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 12.7cm連装砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardTwin12_7cm'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9088,8 +9089,8 @@ register(
     static notFixState = true
     static key = QuestKey.infer
     static id_or_types: ItemIdOrType[] = [{ id: 4 }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 14cm単装砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard14cm'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9112,8 +9113,8 @@ register(
         flagship_slotitem_lvl: [10]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 Swordfish：', 'Fulmar：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSwordfish', 'fulmar'], quest, t)
     }
   }
 )
@@ -9132,8 +9133,8 @@ register(
       { type: SlotitemType.RecSeaplane },
       { type: SlotitemType.TorpedoBomber }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口：', '中口：', '大口：', '偵察機：', '艦攻：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSmallShort', 'mediumShort', 'largeShort', 'recon', 'bomberAttack'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9178,8 +9179,8 @@ register(
       { type: SlotitemType.MediumMainGun },
       { type: SlotitemType.Torpedo },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口径:', '中口径:', '魚雷:'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSmallAscii', 'mediumAscii', 'torpedoAscii'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9197,8 +9198,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { id: 13 },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 61cm三連装魚雷:'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardTriple61cm'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9260,8 +9261,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { type: SlotitemType.SecondaryGun },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 副砲:'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSecondary'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9279,8 +9280,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { type: SlotitemType.MediumMainGun },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 中口径:'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMediumAscii'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9296,8 +9297,8 @@ register(
     static max = [10]
     static key = QuestKey.infer
     static id_or_types: ItemIdOrType[] = [{ type: SlotitemType.LargeMainGun }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 大口径：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardLarge'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9315,8 +9316,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { types: [SlotitemType.SmallRadar, SlotitemType.LargeRadar] },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 電探：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardRadar'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9334,8 +9335,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { type: SlotitemType.SmallMainGun },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口径：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSmall'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9360,8 +9361,8 @@ register(
         flagship_slotitem_lvl: [0, 0, 0, 10],
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 ドラム缶：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardDrum'], quest, t)
     }
   }
 )
@@ -9376,8 +9377,8 @@ register(
     static id_or_types: ItemIdOrType[] = [
       { type: SlotitemType.AAGun },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 機銃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMachineGun'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9393,8 +9394,8 @@ register(
     static max = [2]
     static key = QuestKey.infer
     static slotitem_ids = [145]
-    static formatter(quest: Quest): string {
-      return detailFormat(['戦闘糧食：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['ration'], quest, t)
     }
   }
 )
@@ -9407,8 +9408,8 @@ register(
     static max = [4]
     static key = QuestKey.infer
     static id_or_types: ItemIdOrType[] = [{ type: SlotitemType.SmallMainGun }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口径：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSmall'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9424,8 +9425,8 @@ register(
     static max = [3]
     static key = QuestKey.infer
     static id_or_types: ItemIdOrType[] = [{ type: SlotitemType.AAGun }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 機銃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMachineGun'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9444,8 +9445,8 @@ register(
       { type: SlotitemType.Fighter },
       { type: SlotitemType.AAGun }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 艦戦：', '機銃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardFighter', 'machineGun'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9465,8 +9466,8 @@ register(
       { type: SlotitemType.SecondaryGun },
       { type: SlotitemType.STContainer }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 中口径：', '副砲：', 'ドラム缶：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMedium', 'secondary', 'drum'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9486,8 +9487,8 @@ register(
       { type: SlotitemType.RecSeaplane },
       { type: SlotitemType.Torpedo }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 大口径：', '水偵：', '魚雷：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardLarge', 'seaplane', 'torpedo'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9503,8 +9504,8 @@ register(
     static max = [3, 5]
     static key = QuestKey.infer
     static id_or_types: ItemIdOrType[] = [{ id: 19 }, { id: 20 }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九六式艦戦：', '零式艦戦21型：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardType96', 'zero21'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9523,8 +9524,8 @@ register(
       { type: SlotitemType.MediumMainGun }, 
       { type: SlotitemType.SecondaryGun }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 中口径：', '副砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMedium', 'secondary'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9543,8 +9544,8 @@ register(
       { type: SlotitemType.AAGun },
       { types: [SlotitemType.SmallRadar, SlotitemType.LargeRadar] }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 機銃：', '電探：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMachineGun', 'radar'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9563,8 +9564,8 @@ register(
       { type: SlotitemType.DiveBomber },
       { type: SlotitemType.TorpedoBomber }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 艦爆：', '艦攻：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardBomber', 'bomberAttack'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9591,8 +9592,8 @@ register(
         flagship_slotitem_lvl: [10]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 10cm連装高角：', '94式高射：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardHighAngle10cm', 'type94'], quest, t)
     }
   }
 )
@@ -9616,8 +9617,8 @@ register(
         flagship_slotitem_lvl: [10]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 10cm連装高角：', '94式高射：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardHighAngle10cm', 'type94'], quest, t)
     }
   }
 )
@@ -9637,8 +9638,8 @@ register(
         flagship_slotitem_lvl: [10]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 10cm連装高角：', '94式高射：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardHighAngle10cm', 'type94'], quest, t)
     }
   }
 )
@@ -9656,8 +9657,8 @@ register(
       { type: SlotitemType.TorpedoBomber },
       { type: SlotitemType.RecSeaplane }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 艦戦：', '艦爆：', '艦攻：', '水偵'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardFighter', 'bomber', 'bomberAttack', 'seaplaneBare'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9677,8 +9678,8 @@ register(
       { type: SlotitemType.RecSeaplane },
       { type: SlotitemType.RecAircraft },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 艦戦：', '水偵：', '艦偵：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardFighter', 'seaplane', 'carrierRecon'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9698,8 +9699,8 @@ register(
       { type: SlotitemType.DiveBomber },
       { type: SlotitemType.TorpedoBomber },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 艦戦：', '艦爆：', '艦攻：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardFighter', 'bomber', 'bomberAttack'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9719,8 +9720,8 @@ register(
       { type: SlotitemType.SecondaryGun },
       { type: SlotitemType.AAGun },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 中口径：', '副砲：', '機銃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMedium', 'secondary', 'machineGun'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9740,8 +9741,8 @@ register(
       { type: SlotitemType.LargeMainGun },
       { type: SlotitemType.RecSeaplane },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口径：', '大口径：', '水偵：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSmall', 'large', 'seaplane'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9761,8 +9762,8 @@ register(
       { type: SlotitemType.Fighter },
       { type: SlotitemType.TorpedoBomber },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 水偵：', '艦戦：', '艦攻：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSeaplane', 'fighter', 'bomberAttack'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9782,8 +9783,8 @@ register(
       { id: 24 },
       { id: 18 },
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 瑞雲：', '彗星：', '流星：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZuiun', 'suisei', 'ryusei'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -9810,8 +9811,8 @@ register(
         flagship_slotitem_lvl: []
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 彗星：', '九九式艦爆：', '瑞雲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSuisei', 'type99', 'zuiun'], quest, t)
     }
   }
 )
@@ -9831,8 +9832,8 @@ register(
         flagship_slotitem_lvl: [10]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 瑞雲：', '彗星：', '試製烈風(後期型)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZuiun', 'suisei', 'reppu'], quest, t)
     }
   }
 )
@@ -9854,8 +9855,8 @@ register(
         flagship_slotitem_lvl: []
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['加賀改二護旗艦 破棄 TBF：', '流星：', '流星改：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['kagaTbf', 'ryusei', 'ryuseiKai'], quest, t)
     }
   }
 )
@@ -9868,8 +9869,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static need_succeeded = false
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['近代化改修実施：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['modernize'], quest, t)
     }
   }
 )
@@ -9882,8 +9883,8 @@ register(
     static max = [2]
     static key = QuestKey.infer
     static need_succeeded = true
-    static formatter(quest: Quest): string {
-      return detailFormat(['近代化改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['modernizationSuccess'], quest, t)
     }
   }
 )
@@ -9896,8 +9897,8 @@ register(
     static max = [15]
     static key = QuestKey.infer
     static need_succeeded = true
-    static formatter(quest: Quest): string {
-      return detailFormat(['近代化改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['modernizationSuccess'], quest, t)
     }
   }
 )
@@ -9911,8 +9912,8 @@ register(
     static key = QuestKey.yearly
     static powerup_ship_type = ApiShipType.kutikukan
     static use_ship_type: ShipTypeCount = [ApiShipType.keijyun, 3]
-    static formatter(quest: Quest): string {
-      return detailFormat(['駆逐艦への軽巡3隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['destroyerLightCruisers'], quest, t)
     }
   }
 )
@@ -9926,8 +9927,8 @@ register(
     static key = QuestKey.yearly
     static powerup_ship_type = ApiShipType.kaiboukan
     static use_ship_type: ShipTypeCount = [ApiShipType.kutikukan, 5]
-    static formatter(quest: Quest): string {
-      return detailFormat(['海防艦への駆逐艦5隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['coastalDestroyers'], quest, t)
     }
   }
 )
@@ -9942,8 +9943,8 @@ register(
     static powerup_ship_cats = [ApiShipCategory.fubuki]
     static use_ship_cats = [ApiShipCategory.sendai]
     static use_ship_count = 3
-    static formatter(quest: Quest): string {
-      return detailFormat(['吹雪型への川内型3隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['fubukiSendai'], quest, t)
     }
   }
 )
@@ -9962,8 +9963,8 @@ register(
       7, 260, 31, 261
     ]
     static use_ship_count = 4
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['駆逐艦へ睦月型4隻使用改修成功1回：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['destroyerMutsuki'], quest, t)
     }
   }
 )
@@ -9982,8 +9983,8 @@ register(
       9, 201, 426, 10, 202, 32, 203, 11, 204, 33, 205, 420, 631, 700, 12, 206, 486, 368
     ]
     static use_ship_count = 5
-    static formatter(quest: Quest): string {
-      return detailFormat(['綾波型への吹雪型駆逐艦5隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['ayanamiFubuki'], quest, t)
     }
   }
 )
@@ -9997,8 +9998,8 @@ register(
     static key = QuestKey.yearly
     static powerup_ship_type = ApiShipType.jyuujyun
     static use_ship_type: ShipTypeCount = [ApiShipType.keijyun, 4]
-    static formatter(quest: Quest): string {
-      return detailFormat(['重巡への軽巡4隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['heavyLightCruisers'], quest, t)
     }
   }
 )
@@ -10012,8 +10013,8 @@ register(
     static key = QuestKey.yearly
     static powerup_ship_type = ApiShipType.seiki_kuubo
     static use_ship_type: ShipTypeCount = [ApiShipType.kei_kuubo, 5]
-    static formatter(quest: Quest): string {
-      return detailFormat(['正規空母への軽空母5隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['carrierLightCarriers'], quest, t)
     }
   }
 )
@@ -10027,8 +10028,8 @@ register(
     static key = QuestKey.infer
     static powerup_ship_type = ApiShipType.kutikukan
     static use_ship_type: ShipTypeCount = [ApiShipType.kutikukan, 3]
-    static formatter(quest: Quest): string {
-      return detailFormat(['駆逐艦への駆逐艦3隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['destroyerDestroyers'], quest, t)
     }
   }
 )
@@ -10042,8 +10043,8 @@ register(
     static key = QuestKey.infer
     static powerup_ship_type = ApiShipType.kutikukan
     static use_ship_type: ShipTypeCount = [ApiShipType.keijyun, 3]
-    static formatter(quest: Quest): string {
-      return detailFormat(['駆逐艦への軽巡3隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['destroyerLightCruisers'], quest, t)
     }
   }
 )
@@ -10057,8 +10058,8 @@ register(
     static key = QuestKey.infer
     static powerup_ship_type = ApiShipType.keijyun
     static use_ship_type: ShipTypeCount = [ApiShipType.keijyun, 3]
-    static formatter(quest: Quest): string {
-      return detailFormat(['軽巡への軽巡3隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['lightLightCruisers'], quest, t)
     }
   }
 )
@@ -10072,8 +10073,8 @@ register(
     static key = QuestKey.infer
     static powerup_ship_type = ApiShipType.keijyun
     static use_ship_type: ShipTypeCount = [ApiShipType.jyuujyun, 3]
-    static formatter(quest: Quest): string {
-      return detailFormat(['軽巡への重巡3隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['lightHeavyCruisers'], quest, t)
     }
   }
 )
@@ -10103,8 +10104,8 @@ register(
     ] // kumano
     static use_ship_type = [ApiShipType.keijyun, ApiShipType.renjyun, ApiShipType.raijyun]
     static use_ship_count = 3
-    static formatter(quest: Quest): string {
-      return detailFormat(['最上型への軽巡級3隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['mogamiLightCruisers'], quest, t)
     }
   }
 )
@@ -10119,8 +10120,8 @@ register(
     static powerup_ship_ids = [70, 73, 501, 506, 120, 121, 124, 129, 503, 508, 125, 130, 504, 509]
     static use_ship_type = [ApiShipType.jyuujyun, ApiShipType.koujyun]
     static use_ship_count = 4
-    static formatter(quest: Quest): string {
-      return detailFormat(['最上型への重巡級4隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['mogamiHeavyCruisers'], quest, t)
     }
   }
 )
@@ -10135,8 +10136,8 @@ register(
     static powerup_ship_cats = [ApiShipCategory.yuugumo]
     static use_ship_types = [ApiShipType.jyuujyun, ApiShipType.koujyun]
     static use_ship_count = 3
-    static formatter(quest: Quest): string {
-      return detailFormat(['夕雲型への重巡級3隻使用改修成功：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['yugumoHeavyCruisers'], quest, t)
     }
   }
 )
@@ -10155,8 +10156,8 @@ register(
       [1, 3, 'S'],
       [1, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10190,8 +10191,8 @@ register(
       [2, 2, 'S'],
       [2, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10223,8 +10224,8 @@ register(
       [5, 2, 'S'],
       [4, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10250,8 +10251,8 @@ register(
       [4, 5, 'S'],
       [5, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10285,8 +10286,8 @@ register(
       }
       return shipTypeCount(ships, [ApiShipType.kutikukan]) >= 4
     }
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -10299,8 +10300,8 @@ register(
     static max = [2]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[2, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -10313,8 +10314,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[1, 3, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10338,8 +10339,8 @@ register(
       [1, 3, 'A'],
       [1, 4, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (ship_ids.length < 2) {
@@ -10375,8 +10376,8 @@ register(
       [2, 2, 'A'],
       [2, 3, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (ship_ids.length < 2) {
@@ -10412,8 +10413,8 @@ register(
       [4, 3, 'S'],
       QuestMapCell_7_5_3('S')
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (ship_ids.length < 3) {
@@ -10454,8 +10455,8 @@ register(
       [4, 4, 'S'],
       [4, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -10468,8 +10469,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[2, 2, 'S'], [3, 2, 'S'], QuestMapCell_7_3_2('S'), [1, 6, '']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return isShipIds(svdata, ship_ids[0], [652, 657])
@@ -10490,8 +10491,8 @@ register(
       [6, 3, 'A'],
       [6, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -10512,8 +10513,8 @@ register(
       }
       return false
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['1-6 ゴール：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['goal1_6'], quest, t)
     }
   }
 )
@@ -10526,8 +10527,8 @@ register(
     static max = [2]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[6, 3, 'A']]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10550,8 +10551,8 @@ register(
     static max = [10]
     static key = QuestKey.yearly
     static item_id = ApiItemId.saury
-    static formatter(quest: Quest): string {
-      return detailFormat(['秋刀魚所持数：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['saury'], quest, t)
     }
   }
 )
@@ -10564,8 +10565,8 @@ register(
     static max = [20]
     static key = QuestKey.yearly
     static item_id = ApiItemId.saury
-    static formatter(quest: Quest): string {
-      return detailFormat(['秋刀魚所持数：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['saury'], quest, t)
     }
   }
 )
@@ -10578,8 +10579,8 @@ register(
     static max = [50]
     static key = QuestKey.yearly
     static item_id = ApiItemId.saury
-    static formatter(quest: Quest): string {
-      return detailFormat(['秋刀魚所持数：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['saury'], quest, t)
     }
   }
 )
@@ -10596,8 +10597,8 @@ register(
       [1, 4, 'A'],
       [1, 5, 'A'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10617,8 +10618,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [QuestMapCell_7_2_2('S'), [5, 5, 'S'], [6, 2, 'S'], [6, 5, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -10635,8 +10636,8 @@ register(
       [3, 2, 'A'],
       [3, 3, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10653,8 +10654,8 @@ register(
     static max = [2]
     static key = QuestKey.infer
     static maps: QuestMap[] = [[5, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10684,8 +10685,8 @@ register(
       [5, 3, 'S'],
       [6, 2, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -10722,8 +10723,8 @@ register(
       [5, 3, 'S'],
       [5, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10754,8 +10755,8 @@ register(
       QuestMapCell_7_2_1('S'),
       QuestMapCell_7_2_2('S')
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -10774,8 +10775,8 @@ register(
       [2, 2, 'S'],
       [2, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10798,8 +10799,8 @@ register(
       [3, 4, 'A'],
       [3, 5, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -10817,8 +10818,8 @@ register(
       [6, 4, 'S'],
       [6, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const flag_check_ids = svdata.shipMstIds(622)
@@ -10858,8 +10859,8 @@ register(
       [4, 5, 'S'],
       [5, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10883,8 +10884,8 @@ register(
       [1, 5, 'A'],
       [1, 6, '']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) > 5) {
@@ -10909,8 +10910,8 @@ register(
       [1, 5, 'A'],
       [1, 6, '']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10931,8 +10932,8 @@ register(
       [2, 2, 'S'],
       [2, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10949,8 +10950,8 @@ register(
     static max = [2, 2, 2]
     static key = QuestKey.yearly
     static maps: QuestMapOrCell[] = [[2, 4, 'S'], [2, 5, 'S'], QuestMapCell_7_2_2('S')]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -10980,8 +10981,8 @@ register(
       [4, 5, 'S'],
       [6, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -10998,8 +10999,8 @@ register(
       [1, 2, 'S'],
       [1, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11025,8 +11026,8 @@ register(
       [2, 3, 'A'],
       [1, 6, '']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const flag_check_ids = svdata.shipMstIds(182)
@@ -11052,8 +11053,8 @@ register(
       [4, 3, 'A'],
       [4, 4, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11077,8 +11078,8 @@ register(
       [2, 3, 'S'],
       [2, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11098,8 +11099,8 @@ register(
     static max = [2, 2, 2]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [QuestMapCell_7_3_2('S'), QuestMapCell_7_2_2('S'), [4, 2, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11129,8 +11130,8 @@ register(
       [5, 5, 'S'],
       [6, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const check_ids = [svdata.shipMstIds(497), svdata.shipMstIds(145)].flat()
@@ -11147,8 +11148,8 @@ register(
     static max = [2, 2, 2]
     static key = QuestKey.yearly
     static maps: QuestMapOrCell[] = [[2, 2, 'A'], [2, 3, 'A'], QuestMapCell_7_3_2('S')]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const flag_check_ids = svdata.shipMstIds(181)
@@ -11178,8 +11179,8 @@ register(
       [2, 1, 'S'],
       [2, 2, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ooyodo = isShipIds(svdata, ship_ids[0], svdata.shipMstIds(183))
@@ -11215,8 +11216,8 @@ register(
       [3, 3, 'S'],
       QuestMapCell_7_3_2('S')
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return isShipIds(svdata, ship_ids[0], svdata.shipMstIds(651))
@@ -11238,8 +11239,8 @@ register(
       [6, 4, 'S'],
       [6, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const check_ids = [svdata.shipMstIds(145), svdata.shipMstIds(656)].flat()
@@ -11262,8 +11263,8 @@ register(
       [7, 1, 'S'],
       QuestMapCell_7_2_2('S')
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (!isShipIds(svdata, ship_ids[0], svdata.shipMstIds(662))) {
@@ -11288,8 +11289,8 @@ register(
       [4, 4, 'S'],
       [5, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const check_ids = [svdata.shipMstIds(665), svdata.shipMstIds(407)].flat()
@@ -11311,8 +11312,8 @@ register(
       [4, 5, 'S'],
       [5, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return isShipIds(svdata, ship_ids[0], svdata.shipMstIds(501))
@@ -11333,8 +11334,8 @@ register(
       QuestMapCell_7_2_2('S'),
       QuestMapCell_7_3_2('S')
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 6) {
@@ -11368,8 +11369,8 @@ register(
       [5, 3, 'S'],
       [5, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (!isShipIds(svdata, ship_ids[0], svdata.shipMstIds(663))) {
@@ -11394,8 +11395,8 @@ register(
       [2, 1, 'A'],
       [2, 2, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) > 5) {
@@ -11422,8 +11423,8 @@ register(
       [2, 5, 'A'],
       [3, 5, 'A'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 2) {
@@ -11459,8 +11460,8 @@ register(
       [2, 5, 'S'],
       QuestMapCell_7_2_2('S')
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (!isShipIds(svdata, ship_ids[0], svdata.shipMstIds(883))) {
@@ -11484,8 +11485,8 @@ register(
       [1, 3, 'A'],
       [1, 4, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11514,8 +11515,8 @@ register(
       [2, 1, 'A'],
       [1, 6, '']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11549,8 +11550,8 @@ register(
       [2, 3, 'S'],
       [2, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11575,8 +11576,8 @@ register(
       [3, 4, 'S'],
       [3, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11598,8 +11599,8 @@ register(
       [6, 5, 'S'],
       [6, 4, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, [ship_ids[0]])
@@ -11620,8 +11621,8 @@ register(
       [3, 5, 'S'],
       [6, 4, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (!isShipIds(svdata, ship_ids[0], svdata.shipMstIds(707))) {
@@ -11647,8 +11648,8 @@ register(
       [2, 1, 'S'],
       [2, 2, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 6) {
@@ -11673,8 +11674,8 @@ register(
       [2, 1, 'A'],
       [2, 2, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 4) {
@@ -11706,8 +11707,8 @@ register(
       [7, 4, 'A'],
       [1, 6, '']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatMaps(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11734,8 +11735,8 @@ register(
       [5, 5, 'A'],
       QuestMapCell_5_6_3('A'),
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatMaps(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -11763,8 +11764,8 @@ register(
       [1, 4, 'S'],
       [1, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (!isShipIds(svdata, ship_ids[0], svdata.shipMstIds(588))) {
@@ -11790,8 +11791,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[2, 2, 'S'], QuestMapCell_7_2_2('S'), [5, 1, 'S'], [6, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const shipIds = [
@@ -11817,8 +11818,8 @@ register(
       [1, 4, 'S'],
       [1, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, [ship_ids[0]])
@@ -11849,8 +11850,8 @@ register(
       [3, 4, 'A'],
       [3, 5, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, [ship_ids[0]])
@@ -11878,8 +11879,8 @@ register(
     static max = [2, 2, 2]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[2, 4, 'S'], [5, 4, 'S'], QuestMapCell_7_2_2('S')]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -11900,8 +11901,8 @@ register(
       [1, 1, 'S'],
       [1, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -11937,8 +11938,8 @@ register(
       [1, 2, 'S'],
       [2, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -11973,8 +11974,8 @@ register(
       [2, 4, 'S'],
       [5, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12002,8 +12003,8 @@ register(
       [5, 3, 'S'],
       [5, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12032,8 +12033,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[2, 1, 'S'], [2, 2, 'S'], [2, 3, 'S'], QuestMapCell_7_3_2('S')]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
   }
 )
@@ -12046,8 +12047,8 @@ register(
     static max = [1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[7, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOne(['7-4ゲージ破壊: '], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOne(['gauge7_4'], quest, t)
     }
     static isDeckMatch(_svdata: SvData, _ship_ids: number[]): boolean {
       return true
@@ -12063,8 +12064,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[2, 5, 'S'], [6, 4, 'S'], QuestMapCell_7_2_2('S'), [7, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12088,8 +12089,8 @@ register(
       [6, 4, 'S'],
       QuestMapCell_7_3_2('S')
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12117,8 +12118,8 @@ register(
       QuestMapCell_7_2_2('S'),
       [7, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12141,8 +12142,8 @@ register(
       [1, 4, 'S'],
       [1, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12171,8 +12172,8 @@ register(
       [5, 2, 'S'],
       [5, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 2) {
@@ -12208,8 +12209,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[3, 1, 'A'], [3, 3, 'A'], [4, 3, 'A'], QuestMapCell_7_3_2('A')]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -12266,8 +12267,8 @@ register(
       [1, 3, 'S'],
       [5, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return !!shipCount(toShipMsts(svdata, ship_ids), svdata.shipMstIds(666))
@@ -12288,8 +12289,8 @@ register(
       [3, 2, 'S'],
       [5, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12317,8 +12318,8 @@ register(
       [5, 1, 'S'],
       [4, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12341,8 +12342,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[4, 5, 'S'], [5, 3, 'S'], QuestMapCell_7_2_2('S'), [6, 5, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12363,8 +12364,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [QuestMapCell_7_3_2('A'), [7, 4, 'S'], [5, 5, 'S'], [6, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return shipCount(toShipMsts(svdata, [ship_ids[0]]), svdata.shipMstIds(916)) > 0
@@ -12384,8 +12385,8 @@ register(
       [1, 4, 'A'],
       [1, 6, ''],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 3) {
@@ -12411,8 +12412,8 @@ register(
       [5, 5, 'S'],
       [6, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12430,8 +12431,8 @@ register(
     static max = [2, 2, 2, 2]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[2, 3, 'S'], [6, 4, 'S'], QuestMapCell_7_3_2('A'), [7, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return (
@@ -12457,8 +12458,8 @@ register(
       [3, 5, 'S'],
       [1, 6, '']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return shipCount(toShipMsts(svdata, ship_ids), svdata.shipMstIds(920)) > 0
@@ -12479,8 +12480,8 @@ register(
       [4, 5, 'S'],
       [5, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ids = [svdata.shipMstIds(544), svdata.shipMstIds(561), svdata.shipMstIds(562)].flat()
@@ -12626,8 +12627,8 @@ register(
       [1, 5, 'S'],
       [2, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return !!shipTypeCount(toShipMsts(svdata, [ship_ids[0]]), [ApiShipType.keijyun])
@@ -12650,8 +12651,8 @@ register(
       [5, 2, 'S'],
       [6, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return shipCount(toShipMsts(svdata, [ship_ids[0]]), svdata.shipMstIds(894)) > 0
@@ -12673,8 +12674,8 @@ register(
       [3, 2, 'A'],
       [4, 1, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12704,8 +12705,8 @@ register(
       [7, 4, 'S'],
       [5, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12733,8 +12734,8 @@ register(
       [1, 4, 'A'],
       [1, 5, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ids = [
@@ -12762,8 +12763,8 @@ register(
       [5, 4, 'S'],
       [6, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return toShipMsts(svdata, [ship_ids[0]])[0].mst.api_id === 951
@@ -12785,8 +12786,8 @@ register(
       [2, 3, 'S'],
       [2, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -12811,8 +12812,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[3, 2, 'S'], QuestMapCell_7_3_2('S'), [5, 3, 'S'], [6, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12837,8 +12838,8 @@ register(
       [5, 3, 'S'],
       [5, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12862,8 +12863,8 @@ register(
       [1, 6, ''],
       [2, 2, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12889,8 +12890,8 @@ register(
       [5, 5, 'S'],
       [6, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12914,8 +12915,8 @@ register(
       [2, 4, 'S'],
       [7, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -12978,8 +12979,8 @@ register(
       [2, 3, 'S'],
       [3, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return (
@@ -13005,8 +13006,8 @@ register(
       [4, 5, 'S'],
       [6, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return shipCount(toShipMsts(svdata, [ship_ids[0]]), svdata.shipMstIds(502)) === 1
@@ -13027,8 +13028,8 @@ register(
       [1, 5, 'A'],
       [3, 2, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ids = [
@@ -13055,8 +13056,8 @@ register(
       [1, 4, 'A'],
       [1, 5, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ids = [
@@ -13082,8 +13083,8 @@ register(
       [2, 3, 'S'],
       [5, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13107,8 +13108,8 @@ register(
       [5, 4, 'S'],
       [5, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ids = [svdata.shipMstIds(144), svdata.shipMstIds(975)].flat()
@@ -13131,8 +13132,8 @@ register(
       [5, 4, 'A'],
       [5, 5, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 2) {
@@ -13173,8 +13174,8 @@ register(
       QuestMapCell_7_2_2('S'),
       [5, 4, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, [ship_ids[0]])
@@ -13199,8 +13200,8 @@ register(
       [2, 2, 'S'],
       [2, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 6) {
@@ -13247,8 +13248,8 @@ register(
       [1, 2, 'A'],
       [1, 5, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13276,8 +13277,8 @@ register(
       [2, 3, 'S'],
       [7, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       return shipCount(toShipMsts(svdata, [ship_ids[0]]), [979]) > 0
@@ -13298,8 +13299,8 @@ register(
       [1, 5, 'A'],
       [2, 1, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13325,8 +13326,8 @@ register(
       [2, 3, 'S'],
       [5, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13358,8 +13359,8 @@ register(
       [5, 5, 'S'],
       [7, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, [ship_ids[0]])
@@ -13384,8 +13385,8 @@ register(
       [1, 5, 'S'],
       [2, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ids = [
@@ -13414,8 +13415,8 @@ register(
       [5, 4, 'A'],
       [5, 5, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -13441,8 +13442,8 @@ register(
       [5, 5, 'S'],
       [6, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -13472,8 +13473,8 @@ register(
       [2, 2, 'A'],
       [4, 2, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -13496,8 +13497,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[2, 5, 'S'], [5, 4, 'S'], QuestMapCell_7_2_2('S'), [7, 4, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -13529,8 +13530,8 @@ register(
       [4, 1, 'A'],
       [5, 1, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ids = [
@@ -13553,8 +13554,8 @@ register(
     static max = [1, 1, 1, 1]
     static key = QuestKey.infer
     static maps: QuestMapOrCell[] = [[2, 4, 'S'], [2, 5, 'S'], QuestMapCell_7_2_2('S'), [5, 5, 'S']]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -13584,8 +13585,8 @@ register(
       [2, 1, 'S'],
       [3, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13616,8 +13617,8 @@ register(
       [4, 3, 'S'],
       [5, 3, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -13639,8 +13640,8 @@ register(
       [1, 3, 'S'],
       [1, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13673,8 +13674,8 @@ register(
       [3, 1, 'S'],
       [3, 2, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13711,8 +13712,8 @@ register(
       [2, 2, 'A'],
       [3, 1, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13737,8 +13738,8 @@ register(
       [2, 3, 'S'],
       [2, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13769,8 +13770,8 @@ register(
       [1, 4, 'S'],
       [2, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13794,8 +13795,8 @@ register(
       [3, 2, 'S'],
       [3, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13833,8 +13834,8 @@ register(
       [3, 5, 'S'],
       [4, 5, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatMaps(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13863,8 +13864,8 @@ register(
       [1, 3, 'S'],
       [1, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -13892,8 +13893,8 @@ register(
       [1, 4, 'S'],
       [2, 1, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -13920,8 +13921,8 @@ register(
       [5, 3, 'S'],
       [5, 4, 'S']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -13950,8 +13951,8 @@ register(
       [1, 4, 'A'],
       [1, 5, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const ships = toShipMsts(svdata, ship_ids)
@@ -13976,8 +13977,8 @@ register(
       [1, 5, 'A'],
       [2, 1, 'A']
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, [ship_ids[0]])
@@ -14075,8 +14076,8 @@ register(
       [7, 1, 'S'],
       QuestMapCell_7_2_2('S')
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14108,8 +14109,8 @@ register(
       [5, 5, 'S'],
       [6, 4, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14145,8 +14146,8 @@ register(
       [1, 5, 'A'],
       [2, 3, 'A'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14183,8 +14184,8 @@ register(
       [5, 5, 'S'],
       [6, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14216,8 +14217,8 @@ register(
       [5, 4, 'S'],
       [5, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatOneByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       if (deckShipCount(ship_ids) < 2) {
@@ -14249,8 +14250,8 @@ register(
       [1, 4, 'A'],
       [1, 5, 'A'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatByMap(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14282,8 +14283,8 @@ register(
       [5, 5, 'S'],
       QuestMapCell_5_6_3('S'),
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatMaps(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14319,8 +14320,8 @@ register(
       [1, 3, 'A'],
       [1, 4, 'A'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatMaps(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14347,8 +14348,8 @@ register(
       [2, 3, 'A'],
       QuestMapCell_7_5_2('A')
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatMaps(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14375,8 +14376,8 @@ register(
       [2, 2, 'S'],
       [2, 3, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatMaps(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14408,8 +14409,8 @@ register(
       [4, 3, 'S'],
       [1, 6, ''],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatMaps(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14452,8 +14453,8 @@ register(
       [2, 4, 'S'],
       [4, 5, 'S'],
     ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormatMaps(quest, this.maps, undefined, t)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
       const msts = toShipMsts(svdata, ship_ids)
@@ -14488,8 +14489,8 @@ register(
     static max = [8]
     static key = QuestKey.infer
     static id_or_types = [{ id: 2 }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 12.7cm連装砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardTwin12_7cm'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -14505,8 +14506,8 @@ register(
     static max = [8]
     static key = QuestKey.infer
     static id_or_types = [{ id: 1 }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 12cm単装砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard12cm'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -14525,8 +14526,8 @@ register(
     static getCondition(_svdata: SvData): undefined {
       return undefined
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 61cm三連装(酸素)魚雷：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardOxygen61cm'], quest, t)
     }
   }
 )
@@ -14542,8 +14543,8 @@ register(
     static getCondition(_svdata: SvData): undefined {
       return undefined
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 13号対空電探改：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardRadar13Kai'], quest, t)
     }
   }
 )
@@ -14559,8 +14560,8 @@ register(
     static getCondition(_svdata: SvData): undefined {
       return undefined
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 陸上攻撃機：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardLandBomber'], quest, t)
     }
   }
 )
@@ -14580,8 +14581,8 @@ register(
         flagship_slotitem_lvl: [10]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零式水上偵察機：', '瑞雲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZeroRecon', 'zuiun'], quest, t)
     }
   }
 )
@@ -14594,8 +14595,8 @@ register(
     static max = [2, 2]
     static key = QuestKey.infer
     static id_or_types = [{ type: SlotitemType.Fighter }, { type: SlotitemType.TorpedoBomber }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 艦戦：', '艦攻：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardFighter', 'bomberAttack'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -14618,8 +14619,8 @@ register(
         flagship_slotitem_lvl: [10]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九三式ソナー：', '三式ソナー：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSonar93', 'sonar3'], quest, t)
     }
   }
 )
@@ -14639,8 +14640,8 @@ register(
         flagship_slotitem_lvl: [10]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 7.7mm機銃：', '大発：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard7_7mm', 'daihatsu'], quest, t)
     }
   }
 )
@@ -14653,8 +14654,8 @@ register(
     static max = [4]
     static key = QuestKey.yearly
     static id_or_types: ItemIdOrType[] = [{ id: 66 }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 8cm高角砲：', ], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard8cm', ], quest, t)
     }
     static getCondition(svdata: SvData): DestroyItemCondition {
       return {
@@ -14681,8 +14682,8 @@ register(
       { type: SlotitemType.MediumMainGun },
       { type: SlotitemType.LargeMainGun }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口径：', '中口径：', '大口径：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSmall', 'medium', 'large'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -14699,8 +14700,8 @@ register(
     static notFixState = true
     static key = QuestKey.infer
     static slotitem_ids = [453, 446]
-    static formatter(quest: Quest): string {
-      return detailFormat(['キ102乙：', '二式複戦 屠龍 丙型：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['ki102', 'toryu'], quest, t)
     }
   }
 )
@@ -14717,8 +14718,8 @@ register(
       { type: SlotitemType.MediumMainGun },
       { type: SlotitemType.SecondaryGun }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口径：', '中口径：', '副砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSmall', 'medium', 'secondary'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -14738,8 +14739,8 @@ register(
       { type: SlotitemType.SecondaryGun },
       { type: SlotitemType.RecSeaplane }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 大口径：', '副砲：', '水上偵察機：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardLarge', 'secondary', 'floatRecon'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -14759,8 +14760,8 @@ register(
       { type: SlotitemType.SeaplaneBomber },
       { type: SlotitemType.AAGun }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 水偵：', '水爆：', '機銃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSeaplane', 'floatBomber', 'machineGun'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -14851,8 +14852,8 @@ register(
       { type: SlotitemType.DiveBomber },
       { type: SlotitemType.TorpedoBomber }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 艦戦：', '艦爆：', '艦攻：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardFighter', 'bomber', 'bomberAttack'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -14872,8 +14873,8 @@ register(
       { type: SlotitemType.MediumMainGun },
       { type: SlotitemType.RecSeaplane }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口径：', '中口径：', '水偵：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSmall', 'medium', 'seaplane'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -14895,8 +14896,8 @@ register(
         flagship_slotitem_lvl: [2]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九九式艦爆：', '彗星：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardType99', 'suisei'], quest, t)
     }
   }
 )
@@ -14909,8 +14910,8 @@ register(
     static max = [2]
     static key = QuestKey.yearly
     static id_or_types = [{ id: 82 }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九七式艦攻(九三一空)：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardType97_931'], quest, t)
     }
     static getCondition(svdata: SvData): DestroyItemCondition {
       return {
@@ -14930,8 +14931,8 @@ register(
     static max = [2]
     static key = QuestKey.yearly
     static id_or_types = [{ id: 16 }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九七式艦攻：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardType97'], quest, t)
     }
     static getCondition(svdata: SvData): DestroyItemCondition {
       return {
@@ -14958,8 +14959,8 @@ register(
         flagship_slotitem_lvl: [6]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 瑞雲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZuiun'], quest, t)
     }
   }
 )
@@ -14979,8 +14980,8 @@ register(
     static getCondition(_svdata: SvData): undefined {
       return undefined
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 中口径：', '水偵：', '35.6cm：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMedium', 'seaplane', 'gun35_6'], quest, t)
     }
   }
 )
@@ -15063,8 +15064,8 @@ register(
     static getCondition(_svdata: SvData): undefined {
       return undefined
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 機銃：', '機関部強化：', 'バルジ：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMachineGun', 'engine', 'bulge'], quest, t)
     }
   }
 )
@@ -15084,8 +15085,8 @@ register(
     static getCondition(_svdata: SvData): undefined {
       return undefined
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口径：', '中口径：', '爆雷：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSmall', 'medium', 'depthCharge'], quest, t)
     }
   }
 )
@@ -15192,8 +15193,8 @@ register(
         flagship_slotitem_only: true,
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 紫電一一型：', 'Swordfish：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardShiden11', 'swordfish'], quest, t)
     }
   }
 )
@@ -15213,8 +15214,8 @@ register(
         flagship_slotitem_lvl: []
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九三式ソナー：', '九四式爆雷：', '九五式爆雷：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSonar93', 'depthCharge94', 'depthCharge95'], quest, t)
     }
   }
 )
@@ -15234,8 +15235,8 @@ register(
         flagship_slotitem_lvl: []
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 91式高射装置：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardDirector91'], quest, t)
     }
   }
 )
@@ -15255,8 +15256,8 @@ register(
         flagship_slotitem_lvl: []
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 21号対電：', '13号対電：', '戦闘糧食：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardRadar21', 'radar13Air', 'ration'], quest, t)
     }
   }
 )
@@ -15276,8 +15277,8 @@ register(
         flagship_slotitem_lvl: []
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 41cm連装砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard41cm'], quest, t)
     }
   }
 )
@@ -15304,8 +15305,8 @@ register(
         flagship_slotitem_lvl: [10]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零式水上偵察機：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZeroRecon'], quest, t)
     }
   }
 )
@@ -15325,8 +15326,8 @@ register(
         flagship_slotitem_lvl: []
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 天山：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardTenzan'], quest, t)
     }
   }
 )
@@ -15346,8 +15347,8 @@ register(
         flagship_slotitem_lvl: [8]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 35.6cm連装砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discard35_6cm'], quest, t)
     }
   }
 )
@@ -15367,8 +15368,8 @@ register(
         flagship_slotitem_lvl: [7]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 91式高射装置：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardDirector91'], quest, t)
     }
   }
 )
@@ -15388,8 +15389,8 @@ register(
         flagship_slotitem_lvl: [4]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 零式水上偵察機：', '魚雷：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardZeroRecon', 'torpedo'], quest, t)
     }
   }
 )
@@ -15407,8 +15408,8 @@ register(
       { type: SlotitemType.Torpedo },
 
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 艦爆：', '艦攻：', '魚雷：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardBomber', 'bomberAttack', 'torpedo'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -15428,8 +15429,8 @@ register(
       { type: SlotitemType.MediumMainGun },
       { type: SlotitemType.RecSeaplane }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 大口径：', '中口径：', '水偵：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardLarge', 'medium', 'seaplane'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -15452,8 +15453,8 @@ register(
         flagship_slotitem_lvl: []
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 91式高射装置：', '13号電探：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardDirector91', 'radar13'], quest, t)
     }
   }
 )
@@ -15470,8 +15471,8 @@ register(
       { type: SlotitemType.Torpedo },
       { type: SlotitemType.LargeMainGun }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 中口径：', '魚雷：', '大口径：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMedium', 'torpedo', 'large'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -15497,8 +15498,8 @@ register(
         }
       }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 中：', '大：', '副砲：', '零式水偵[熟練max]：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardMediumShort', 'largeTiny', 'secondary', 'zeroReconMax'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -15518,8 +15519,8 @@ register(
       { type: SlotitemType.MediumMainGun },
       { type: SlotitemType.DiveBomber }
     ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 水偵：', '中口径：', '艦爆：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSeaplane', 'medium', 'bomber'], quest, t)
     }
     static getCondition(_svdata: SvData): undefined {
       return undefined
@@ -15542,8 +15543,8 @@ register(
         flagship_slotitem_lvl: [3]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九四式爆雷投射機：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardProjector94'], quest, t)
     }
   }
 )
@@ -15563,8 +15564,8 @@ register(
         flagship_slotitem_lvl: [4]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九四式爆雷投射機：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardProjector94'], quest, t)
     }
   }
 )
@@ -15585,8 +15586,8 @@ register(
         flagship_slotitem_lvl: [10, 6]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 三式水中探信儀：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardSonar3'], quest, t)
     }
   }
 )
@@ -15607,8 +15608,8 @@ register(
         flagship_slotitem_lvl: [0, 0, 0]
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 12.7cm連装高角砲：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardHighAngle12_7cm'], quest, t)
     }
   }
 )
@@ -15681,8 +15682,8 @@ register(1158, class {
       deck_checked
     }
   }
-  static formatter(quest: Quest): string {
-    return detailFormat(['破棄 九三式ソ：', '三式ソ：', '九五式爆雷：'], quest)
+  static formatter(quest: Quest, t?: QuestTranslate): string {
+    return detailFormat(['discardSonar93Short', 'sonar3Short', 'depthCharge95'], quest, t)
   }
 })
 
@@ -15704,8 +15705,8 @@ register(1159, class {
       flagship_slotitem_lvl: [],
     }
   }
-  static formatter(quest: Quest): string {
-    return detailFormat(['破棄 九六型：', '21型：', '32型：', '飛燕：'], quest)
+  static formatter(quest: Quest, t?: QuestTranslate): string {
+    return detailFormat(['discardType96Short', 'type21', 'type32', 'hien'], quest, t)
   }
 })
 
@@ -15738,8 +15739,8 @@ register(1160, class {
       deck_checked
     }
   }
-  static formatter(quest: Quest): string {
-    return detailFormat(['破棄 艦戦52型：', '紫電改二：'], quest)
+  static formatter(quest: Quest, t?: QuestTranslate): string {
+    return detailFormat(['discardFighter52', 'shidenKai2'], quest, t)
   }
 })
 
@@ -15764,8 +15765,8 @@ register(1161, class {
       flagship_slotitem_lvl: [],
     }
   }
-  static formatter(quest: Quest): string {
-    return detailFormat(['破棄 戦:', '攻:', '爆:', '爆雷:', '機銃:', '中:', '大:'], quest)
+  static formatter(quest: Quest, t?: QuestTranslate): string {
+    return detailFormat(['discardFighterShort', 'attackShort', 'bomberShort', 'depthChargeAscii', 'machineGunAscii', 'mediumTiny', 'largeAscii'], quest, t)
   }
 })
 
@@ -15780,8 +15781,8 @@ register(1162, class {
     { id: 10 },
     { id: 9 },
   ];
-  static formatter(quest: Quest): string {
-    return detailFormat(['破棄 52型：', '紫電一一型：', '12.7高角砲：', '46砲：'], quest)
+  static formatter(quest: Quest, t?: QuestTranslate): string {
+    return detailFormat(['discard52', 'shiden11', 'highAngle12_7', 'gun46'], quest, t)
   }
   static getCondition(_svdata: SvData): undefined {
     return undefined
@@ -15835,8 +15836,8 @@ register(1164, class {
       deck_checked
     }
   }
-  static formatter(quest: Quest): string {
-    return detailFormat(['破棄 三爆：', '三ソ：', '12.7連装高角砲:'], quest)
+  static formatter(quest: Quest, t?: QuestTranslate): string {
+    return detailFormat(['discardDepthCharge3', 'sonar3Tiny', 'twinHighAngle12_7'], quest, t)
   }
 })
 
@@ -15881,8 +15882,8 @@ register(1165, class {
       deck_checked
     }
   }
-  static formatter(quest: Quest): string {
-    return detailFormat(['破棄 15.2cm単装砲：'], quest)
+  static formatter(quest: Quest, t?: QuestTranslate): string {
+    return detailFormat(['discard15_2cm'], quest, t)
   }
 })
 
@@ -15893,8 +15894,8 @@ register(
     static readonly questType = QuestType.remodel
     static max = [1]
     static key = QuestKey.infer
-    static formatter(quest: Quest): string {
-      return detailFormat(['改修：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['improve'], quest, t)
     }
   }
 )
@@ -15906,8 +15907,8 @@ register(
     static readonly questType = QuestType.remodel
     static max = [3]
     static key = QuestKey.daily
-    static formatter(quest: Quest): string {
-      return detailFormat(['改修：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['improve'], quest, t)
     }
   }
 )
@@ -15949,8 +15950,8 @@ register(
         deck_checked
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九六式艦戦[熟練度max]：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardType96Max'], quest, t)
     }
   }
 )
@@ -15992,8 +15993,8 @@ register(
         deck_checked
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九七式艦攻[熟練度max]：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardType97Max'], quest, t)
     }
   }
 )
@@ -16021,8 +16022,8 @@ register(
         flagship_slotitem_lvl: [],
       }
     }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 12.7cm連装高角：', '8cm高角：', '三連機銃：'], quest)
+    static formatter(quest: Quest, t?: QuestTranslate): string {
+      return detailFormat(['discardTwinHighAngle12_7', 'highAngle8cm', 'tripleMachineGun'], quest, t)
     }
   }
 )
@@ -16032,11 +16033,11 @@ register(
  * @param quest
  * @returns
  */
-export const questProgressDetailFormat = (quest: Quest): string => {
+export const questProgressDetailFormat = (quest: Quest, t?: QuestTranslate): string => {
   // get fomatter
   const stuff = getQuestStuff(quest.no)
   if (stuff && stuff.formatter) {
-    return stuff.formatter(quest)
+    return stuff.formatter(quest, t)
   }
 
   return ''

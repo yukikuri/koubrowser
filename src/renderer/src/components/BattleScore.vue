@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { gameText, localizeProgressHtml, t } from '../i18n'
+import { gameText, t } from '../i18n'
 
 import { computed, ref, toRaw, type Ref } from 'vue'
 import { onMounted, onUnmounted } from 'vue'
@@ -151,7 +151,7 @@ interface QuestClearState extends bs.QuestInfo, ForecastableTask {
   rate: number;
   clearDate?: string;
   clearDateDisplay?: string;
-  progressDetail?: string;
+  progressQuest?: Quest;
 }
 
 // todo not all data, gen by fetched data
@@ -217,6 +217,18 @@ const questClearStateList = () : QuestClearState[] => {
 }
 const questClearStates = ref<QuestClearState[]>(questClearStateList());
 
+const questProgressDetails = computed(() => {
+  const details: Record<number, string> = {}
+  for (const { no, progressQuest } of questClearStates.value) {
+    if (progressQuest) {
+      details[no] = questProgressDetailFormat(progressQuest, t)
+        .replace(t('battleScore.firstGaugeProgress'), '7-2-1S')
+        .replace(t('battleScore.secondGaugeProgress'), '7-2-2S')
+    }
+  }
+  return details
+})
+
 function updateQuestClearState(clears: QuestClears, states: { quarterly: Quest[], yearly: Quest[] }): void {
   const quests = states.quarterly.concat(states.yearly);
   questClearStates.value.forEach((q) => {
@@ -229,7 +241,7 @@ function updateQuestClearState(clears: QuestClears, states: { quarterly: Quest[]
       q.isCleared = true;
       q.clearDate = rec.date;
       q.clearDateDisplay = rec.date.slice(0,10).replace(/-/g,'/')+t('battleScore.clearedSuffix')
-      q.progressDetail = undefined;
+      q.progressQuest = undefined;
       if (rec.questName) {
         q.name = rec.questName;
       }
@@ -237,13 +249,7 @@ function updateQuestClearState(clears: QuestClears, states: { quarterly: Quest[]
       q.isCleared = false;
       q.clearDate = undefined;
       q.clearDateDisplay = t('battleScore.notCompleted')
-      q.progressDetail = undefined;
-      const quest = quests.find((e) => e.no === q.no);
-      if (quest) {
-        q.progressDetail = localizeProgressHtml(questProgressDetailFormat(quest))
-        q.progressDetail = q.progressDetail.replace(t('battleScore.firstGaugeProgress'), '7-2-1S');
-        q.progressDetail = q.progressDetail.replace(t('battleScore.secondGaugeProgress'), '7-2-2S');
-      }
+      q.progressQuest = quests.find((e) => e.no === q.no);
     }
   });
 }
@@ -2356,7 +2362,7 @@ function unsetAllTempCleared(): void {
                 <span class="badge rate">+{{ e.rate }}</span>
                 <!-- XSS attack対象なし -->
                 <!-- eslint-disable-next-line vue/no-v-html -->
-                <span v-if="e.progressDetail" class="badge state" v-html="e.progressDetail"></span>
+                <span v-if="questProgressDetails[e.no]" class="badge state" v-html="questProgressDetails[e.no]"></span>
                 <span v-else class="badge date">{{ e.clearDateDisplay }}</span>
               </div>
               <transition name="fade-effect" appear>

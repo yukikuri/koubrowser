@@ -148,6 +148,21 @@ describe('quest schema conversion', () => {
       .toBe('<span>&lt;img&gt;&amp;2/6</span>')
   })
 
+  it('keeps external labels literal and escapes them once even with a translator', () => {
+    const result = convertToQuest(parse({ ...base, questType: 'nyukyo', formatter: ['任務：<img>&'] }))
+    if (!result.success) throw result.error
+    const quest = { state: { count: [2], countMax: [6] } } as Quest
+    expect(result.stuff.formatter(quest, () => 'unexpected')).toBe('<span>任務：&lt;img&gt;&amp;2/6</span>')
+  })
+
+  it('translates shared map progress labels for external quests', () => {
+    const result = convertToQuest(parse({ ...base, questType: 'battleMap', max: [1], maps }))
+    if (!result.success) throw result.error
+    const quest = { state: { count: [0], countMax: [1] } } as Quest
+    expect(result.stuff.formatter(quest, key => key === 'questProgress.separator' ? ':' : '미완'))
+      .toBe('<span>1-1S:미완</span>')
+  })
+
   it('retains the quest 230 converter and rejects the wrong quest type', () => {
     const enemy = parse({ ...base, questType: 'battleEnemy',
       definitions: [[{ type: 'enemyShipType', enemyType: [13] }]] })

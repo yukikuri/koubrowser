@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { gameText, localizeProgressHtml, t } from '../i18n'
+import { gameText, t } from '../i18n'
 
 import { KcsUtil, ApiQuestState } from '@common/kcs'
 import { svdata } from '@renderer/store/svdata'
@@ -25,7 +25,7 @@ const debug = (...args: unknown[]): void => {
 /////////////////////////////////////////////////////////////////////////////////////
 // 
 const questProgressDetail = (quest: Quest): string => {
-  return localizeProgressHtml(questProgressDetailFormat(quest))
+  return questProgressDetailFormat(quest, t)
 }
 
 interface QuestContent {

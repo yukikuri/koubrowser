@@ -71,32 +71,6 @@ export function shipText(source: string | null | undefined): string {
   return translateShipName(currentLanguage.value, source ?? '')
 }
 
-/** Localize the app's generated quest-counter markup, never the game webview. */
-export function localizeProgressHtml(source: string): string {
-  if (currentLanguage.value !== 'ko' || !source) return source
-  const fragment = document.createElement('template')
-  fragment.innerHTML = source
-  const walker = document.createTreeWalker(fragment.content, NodeFilter.SHOW_TEXT)
-  let node = walker.nextNode()
-  while (node) {
-    const text = node.nodeValue ?? ''
-    const count = /^(.*?)(\d+\/\d+)(.*)$/.exec(text)
-    const state = /^(.*?)(済|未)$/.exec(text) // e.g. "2-5S：済"
-    // Korean labels use a half-width colon; untranslated Japanese stays as it is.
-    const label = (value: string): string => {
-      const text = t(value)
-      return /[\u3040-\u30ff\u3400-\u9fff]/.test(text) ? text : text.replace(/：/g, ':')
-    }
-    node.nodeValue = count
-      ? label(count[1]) + count[2] + t(count[3])
-      : state
-        ? label(state[1]) + t(state[2], [], 'progress')
-        : t(text)
-    node = walker.nextNode()
-  }
-  return fragment.innerHTML
-}
-
 function messageResolver(obj: unknown, path: string): string | null {
 
   console.log(`messageResolver called with path: ${path}, obj:`, obj)

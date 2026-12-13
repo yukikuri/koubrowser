@@ -4,7 +4,7 @@ import type { QuestType } from '@common/kcquest_types'
 import type { SvData, ApiShipType } from '@common/kcs'
 import { ApiDeckPortId } from '@common/kcs'
 import type { Quest } from '@common/record'
-import { detailFormat, detailFormatMaps } from '@common/kcquest_formatter'
+import { type QuestTranslate, detailFormatExternal, detailFormatMaps } from '@common/kcquest_formatter'
 import { isQuestSchemaMatch } from '@common/kcquest_match'
 import { isQuestSchema } from '@common/kcquest_parser'
 
@@ -40,17 +40,14 @@ type QuestConverters = {
 function createCommonStuff(
   data: QuestSchema
 ): Pick<QuestStuffByType['hensei'], 'max' | 'key' | 'notFixState' | 'formatter'> {
-  const prefixes = 'maps' in data ? [] : data.formatter.map((text) =>
-    text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  )
   return {
     max: data.max,
     key: data.key,
     notFixState: data.notFixState,
-    formatter: (quest: Quest): string =>
+    formatter: (quest: Quest, t?: QuestTranslate): string =>
       'maps' in data
-        ? detailFormatMaps(quest, data.maps)
-        : (prefixes.length ? detailFormat(prefixes, quest) : '')
+        ? detailFormatMaps(quest, data.maps, undefined, t)
+        : (data.formatter.length ? detailFormatExternal(data.formatter, quest) : '')
   }
 }
 

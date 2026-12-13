@@ -1,163 +1,89 @@
-import { Quest, QuestCounter } from "@common/record"
-import { QuestMap, QuestMapCell, QuestMapOrCell } from "@common/kcquest_definition"
+import type { Quest, QuestCounter } from '@common/record'
+import type { QuestMapOrCell } from '@common/kcquest_definition'
+import type { MessageValues } from '@common/i18n'
+import ja from '@common/i18n/locales/ja/messages.json'
 
-/**
- *
- * @param prefixs
- * @param quest
- * @returns
- */
-export function detailFormat(prefixs: string[], quest: Quest): string {
-  const state = quest.state as QuestCounter
-  if (!state) {
-    return ''
-  }
-  return state.count
-    .reduce<string[]>((acc, el, index) => {
-      const cleared = el === state.countMax[index]
-      let classTxt = ''
-      if (cleared) {
-        classTxt = ' class="cleared"'
-      }
-      acc.push(`<span${classTxt}>${prefixs[index]}${el}/${state.countMax[index]}</span>`)
-      return acc
-    }, [])
-    .join(' ')
+type ProgressKey = keyof typeof ja.questProgress
+export type QuestTranslate = (key: `questProgress.${ProgressKey}`, values?: MessageValues) => string
+
+function text(t: QuestTranslate | undefined, key: ProgressKey, values?: MessageValues): string {
+  if (t) return t(`questProgress.${key}`, values)
+  return ja.questProgress[key].replace(/\{(\d+)\}/g, (match, index) => String(values?.[Number(index)] ?? match))
 }
 
-function getMapSufix(map: QuestMap | QuestMapCell): string {
-  let sufix_txt = ''
-  if (map[0] === 5 && map[1] === 6) {
-    const map3 = map[3]
-    if (Array.isArray(map3) && map3[0] === 43) {
-      sufix_txt = '(第3)'
-    }
-  }
-  if (map[0] === 7 && map[1] === 2) {
-    const map3 = map[3]
-    sufix_txt = '(第1)'
-    if (Array.isArray(map3) && map3[0] === 15) {
-      sufix_txt = '(第2)'
-    }
-  }
-  if (map[0] === 7 && map[1] === 3) {
-    const map3 = map[3]
-    sufix_txt = '(第1)'
-    if (Array.isArray(map3) && map3.length === 4) {
-      sufix_txt = '(第2)'
-    }
-  }
-  if (map[0] === 7 && map[1] === 5) {
-    const map3 = map[3];
-    sufix_txt = '(第3)'
-    if (Array.isArray(map3) && map3[0] === 19) {
-      sufix_txt = '(第2)'
-    }
-  }
-  return sufix_txt
+function escapeText(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
-export function detailFormatByMap(quest: Quest, maps: QuestMapOrCell[], colon: string = '：'): string {
+function formatCounters(
+  quest: Quest,
+  prefix: (index: number) => string,
+  mode: 'count' | 'status' | 'auto',
+  t?: QuestTranslate
+): string {
   const state = quest.state as QuestCounter
-  if (!state) {
-    return ''
-  }
+  if (!state) return ''
 
-  if (!maps.length) {
-    return ''
-  }
-
-  return state.count
-    .reduce<string[]>((acc, el, index) => {
-      const cleared = el === state.countMax[index]
-      let classTxt = ''
-      if (cleared) {
-        classTxt = ' class="cleared"'
-      }
-      const map = maps[index]
-      const sufix_txt = getMapSufix(map)
-      const mapTxt = `${map[0]}-${map[1]}${map[2]}${sufix_txt}${colon}`
-      acc.push(`<span${classTxt}>${mapTxt}${el}/${state.countMax[index]}</span>`)
-      return acc
-    }, [])
-    .join(' ')
+  return state.count.map((count, index) => {
+    const max = state.countMax[index]
+    const cleared = count === max
+    const status = mode === 'status' || (mode === 'auto' && max === 1)
+      ? text(t, cleared ? 'completed' : 'incomplete')
+      : `${count}/${max}`
+    const content = escapeText(prefix(index) + status)
+    return `<span${cleared ? ' class="cleared"' : ''}>${content}</span>`
+  }).join(' ')
 }
 
-export function detailFormatOneByMap(quest: Quest, maps: QuestMapOrCell[], colon: string = '：'): string {
-  const state = quest.state as QuestCounter
-  if (!state) {
-    return ''
-  }
-
-  if (!maps.length) {
-    return ''
-  }
-
-  console.log('quest stuff maps', quest.no, quest.quest?.api_title, maps)
-  return state.count
-    .reduce<string[]>((acc, el, index) => {
-      const cleared = el === state.countMax[index]
-      let classTxt = ''
-      if (cleared) {
-        classTxt = ' class="cleared"'
-      }
-      const txt = el === state.countMax[index] ? '済' : '未'
-      const map = maps[index]
-      const sufix_txt = getMapSufix(map)
-      const mapTxt = `${map[0]}-${map[1]}${map[2]}${sufix_txt}${colon}`
-      acc.push(`<span${classTxt}>${mapTxt}${txt}</span>`)
-      return acc
-    }, [])
-    .join(' ')
+// External labels are literal text, even when they look like translation keys.
+export function detailFormatExternal(prefixes: string[], quest: Quest): string {
+  return formatCounters(quest, index => prefixes[index] ?? '', 'count')
 }
 
-export function detailFormatMaps(quest: Quest, maps: QuestMapOrCell[], colon: string = '：'): string {
-  const state = quest.state as QuestCounter
-  if (!state) {
-    return ''
-  }
-
-  if (!maps.length) {
-    return ''
-  }
-
-  console.log('quest stuff maps', quest.no, quest.quest?.api_title, maps)
-  return state.count
-    .reduce<string[]>((acc, el, index) => {
-      const cleared = el === state.countMax[index]
-      let classTxt = ''
-      if (cleared) {
-        classTxt = ' class="cleared"'
-      }
-      const map = maps[index]
-      const sufix_txt = getMapSufix(map)
-      const mapTxt = `${map[0]}-${map[1]}${map[2]}${sufix_txt}${colon}`
-      if (1 === state.countMax[index]) {
-        const txt = el === state.countMax[index] ? '済' : '未'
-        acc.push(`<span${classTxt}>${mapTxt}${txt}</span>`)
-      } else {
-        acc.push(`<span${classTxt}>${mapTxt}${el}/${state.countMax[index]}</span>`)
-      }
-      return acc
-    }, [])
-    .join(' ')
+export function detailFormat(keys: ProgressKey[], quest: Quest, t?: QuestTranslate): string {
+  return formatCounters(quest, index => keys[index] ? text(t, keys[index]) : '', 'count', t)
 }
 
-export function detailFormatOne(prefixs: string[], quest: Quest): string {
-  const state = quest.state as QuestCounter
-  if (!state) {
-    return ''
+export function detailFormatOne(keys: ProgressKey[], quest: Quest, t?: QuestTranslate): string {
+  return formatCounters(quest, index => keys[index] ? text(t, keys[index]) : '', 'status', t)
+}
+
+function mapSuffix(map: QuestMapOrCell, t?: QuestTranslate): string {
+  const [area, number, , cells] = map
+  const firstCell = Array.isArray(cells) ? cells[0] : undefined
+  if (area === 5 && number === 6 && firstCell === 43) return text(t, 'gauge', [3])
+  if (area !== 7) return ''
+  switch (number) {
+    case 2: return text(t, 'gauge', [firstCell === 15 ? 2 : 1])
+    case 3: return text(t, 'gauge', [Array.isArray(cells) && cells.length === 4 ? 2 : 1])
+    case 5: return text(t, 'gauge', [firstCell === 19 ? 2 : 3])
+    default: return ''
   }
-  return state.count
-    .reduce<string[]>((acc, el, index) => {
-      const cleared = el === state.countMax[index]
-      let classTxt = ''
-      if (cleared) {
-        classTxt = ' class="cleared"'
-      }
-      const txt = el === state.countMax[index] ? '済' : '未'
-      acc.push(`<span${classTxt}>${prefixs[index]}${txt}</span>`)
-      return acc
-    }, [])
-    .join(' ')
+}
+
+function formatMaps(
+  quest: Quest,
+  maps: QuestMapOrCell[],
+  mode: 'count' | 'status' | 'auto',
+  colon?: string,
+  t?: QuestTranslate
+): string {
+  if (!maps.length || !quest.state) return ''
+  const separator = colon ?? text(t, 'separator')
+  return formatCounters(quest, index => {
+    const map = maps[index]
+    return `${map[0]}-${map[1]}${map[2]}${mapSuffix(map, t)}${separator}`
+  }, mode, t)
+}
+
+export function detailFormatByMap(quest: Quest, maps: QuestMapOrCell[], colon?: string, t?: QuestTranslate): string {
+  return formatMaps(quest, maps, 'count', colon, t)
+}
+
+export function detailFormatOneByMap(quest: Quest, maps: QuestMapOrCell[], colon?: string, t?: QuestTranslate): string {
+  return formatMaps(quest, maps, 'status', colon, t)
+}
+
+export function detailFormatMaps(quest: Quest, maps: QuestMapOrCell[], colon?: string, t?: QuestTranslate): string {
+  return formatMaps(quest, maps, 'auto', colon, t)
 }
