@@ -87,13 +87,27 @@ const taihaSingekiBlockStates = computed<TaihaSingekiBlockState[]>(() => {
 // mute状態はDOM-READY後ではないと設定できないことに注意
 let mutedStateApplied = false
 
+// game page load state
 const StageType = {
   None: 0,
   GameStartLoading: 1,
 } as const
 type StageTypeValue = (typeof StageType)[keyof typeof StageType]
+let stage: StageTypeValue = StageType.None
 
-const stage = ref<StageTypeValue>(StageType.None)
+// css insert state
+const CssInsertState = {
+  None: 0,
+  Inserting: 1,
+  Inserted: 2,
+} as const
+type CssInsertStateValue = (typeof CssInsertState)[keyof typeof CssInsertState]
+let cssInsertState: CssInsertStateValue = CssInsertState.None
+let cssInsertedKey: string | null = null
+const gameFrameObserverKey = `__kouGameFrameObserver${crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8, '0')}`
+
+// Web関連イベントが発生しない場合でゲーム開始タイミングでCSSとスクロール対応を行う
+let cb_start2_get_data = 0;
 
 watch(
   () => gameSetting.zoom_factor,
@@ -141,8 +155,6 @@ onMounted(() => {
   if (webview) {
     webview.addEventListener('dom-ready', domReady)
     webview.addEventListener('load-commit', loadCommit)
-    webview.addEventListener('did-start-loading', didStartLoading)
-    webview.addEventListener('did-finish-loading', didFinishLoading)
     webview.addEventListener('did-frame-finish-load', didFrameFinishLoad)
     webview.addEventListener('media-started-playing', mediaStartedPlaying)
     webview.addEventListener('media-paused', mediaPaused)
@@ -169,6 +181,9 @@ onMounted(() => {
     [Api.REQ_MAP_NEXT, () => onMapNext()]
   )
 
+  // ゲーム開始でのCSSとスクロール対応用のコールバック
+  cb_start2_get_data = ApiCallback.set([Api.START2_GET_DATA, () => onStart2GetData()])
+
   debug('game mounted <<')
 })
 
@@ -179,8 +194,6 @@ onUnmounted(() => {
   if (webview) {
     webview.removeEventListener('dom-ready', domReady)
     webview.removeEventListener('load-commit', loadCommit)
-    webview.removeEventListener('did-start-loading', didStartLoading)
-    webview.removeEventListener('did-finish-loading', didFinishLoading)
     webview.removeEventListener('did-frame-finish-load', didFrameFinishLoad)
     webview.removeEventListener('media-started-playing', mediaStartedPlaying)
     webview.removeEventListener('media-paused', mediaPaused)
@@ -216,6 +229,10 @@ onUnmounted(() => {
     ApiCallback.unset(cb_map_next)
     cb_map_next = 0
   }
+  if (cb_start2_get_data) {
+    ApiCallback.unset(cb_start2_get_data)
+    cb_start2_get_data = 0
+  }
   clearBlockShieldVisibleTimer()
 
   debug('game unmounted <<')
@@ -226,8 +243,8 @@ function setZoomFactor(_event: IpcRendererEvent, factor: number): void {
   getWebviewUnsafe().setZoomFactor(factor)
 }
 
-function domReady(): void {
-  debug('domReady')
+function domReady(event: Event): void {
+  debug('domReady', 'url:', getWebviewUnsafe().getURL(), event)
 
   // apply muted state if needed
   if (!mutedStateApplied) {
@@ -247,6 +264,15 @@ function domReady(): void {
   }
 
   getWebviewUnsafe().setZoomFactor(gameSetting.zoom_factor)
+
+  if (isStage(StageType.GameStartLoading)) {
+    const url = getWebviewUnsafe().getURL()
+    if (url === Const.GameLoadedUrl) {
+      debug('dom ready. insert css. url:', url)
+      insertModCss()
+      observeGameFrameScrolling()
+    }
+  }
 }
 
 const isOrigin = (url: string, checkOrigin: string): boolean => {
@@ -273,14 +299,6 @@ function loadCommit(event: LoadCommitEvent): void {
   }
 }
 
-function didStartLoading(): void {
-  debug('did-start-loading')
-}
-
-function didFinishLoading(): void {
-  debug('did-finish-loading')
-}
-
 function didFrameFinishLoad(event: DidFrameFinishLoadEvent): void {
 
   if (event.isMainFrame) {
@@ -296,7 +314,7 @@ function didFrameFinishLoad(event: DidFrameFinishLoadEvent): void {
     }
 
     debug('didFrameFinishLoad game top loaded, try click sortie button')
-    stage.value = StageType.GameStartLoading
+    stage = StageType.GameStartLoading
 
     const code = `(function(){
       let a = document.querySelector('.fn-rollover.btn a');
@@ -313,6 +331,20 @@ function didFrameFinishLoad(event: DidFrameFinishLoadEvent): void {
 }
 
 function insertModCss(): void {
+
+  if (cssInsertState === CssInsertState.Inserting) {
+    debug('CSS is currently being inserted')
+    return
+  }
+  
+  if (cssInsertState === CssInsertState.Inserted) {
+    debug('CSS already inserted, key:', cssInsertedKey)
+    return
+  }
+
+  debug('inserting CSS')
+  cssInsertState = CssInsertState.Inserting
+
   const css = `
 body {
 overflow: hidden;
@@ -330,6 +362,11 @@ width: 1200px !important;
 `
   getWebviewUnsafe().insertCSS(css).then((key) => {
     debug('css inserted', key)
+    cssInsertedKey = key
+    cssInsertState = CssInsertState.Inserted
+  }).catch((error) => {
+    cssInsertState = CssInsertState.None
+    debug('css insert failed:', error)
   })
 }
 
@@ -337,24 +374,43 @@ function observeGameFrameScrolling(): void {
   const webview = getWebview()
   if (!webview || webview.getURL() !== Const.GameLoadedUrl) return
 
-   // comment1: 実行までの間に別ページへ遷移していた場合は何もしない
-   // comment2: 監視開始時点ですでに存在する場合にも対応する
-
   const code = `(() => {
-    // comment1
+    // 実行までの間に別ページへ遷移していた場合は何もしない
     if (location.href !== ${JSON.stringify(Const.GameLoadedUrl)}) return
 
+    const observerKey = ${JSON.stringify(gameFrameObserverKey)}
+    // 監視中の場合は何もしない
+    if (window[observerKey]) return
+
     const apply = () => {
+  
+      //console.log('applying game frame scrolling fix')
       const frame = document.querySelector('iframe#game_frame')
-      if (!frame) return
+      if (!frame) {
+        //console.log('applying game frame scrolling fix but no frame found')
+        return false
+      }
 
       if (frame.getAttribute('scrolling') !== 'no') {
+        //console.log('applying game frame scrolling fix to frame')
         frame.setAttribute('scrolling', 'no')
       }
-      observer.disconnect()
+      //console.log('applying game frame scrolling fix completed')
+      return true
     }
 
-    const observer = new MutationObserver(apply)
+    // 既にiframeが存在する場合は監視不要
+    if (apply()) {
+      //console.log('applying game frame scrolling fix succeeded immediately')
+      return 
+    }
+
+    const observer = new MutationObserver(() => {
+      if (apply()) {
+        observer.disconnect()
+        delete window[observerKey]
+      }
+    })
     observer.observe(document, {
       childList: true,
       subtree: true,
@@ -362,8 +418,8 @@ function observeGameFrameScrolling(): void {
       attributeFilter: ['id']
     })
 
-    // comment2
-    apply()
+    // 多重登録防止
+    window[observerKey] = observer
   })()`
 
   void webview.executeJavaScript(code).then(() => {
@@ -398,7 +454,7 @@ function setMute(mute: boolean, notifyCheck: boolean): void {
 }
 
 function isStage(check: StageTypeValue): boolean {
-  return stage.value === check
+  return stage === check
 }
 
 // exports
@@ -652,6 +708,21 @@ const repairBlockRectRate = Const.TaihaSingeki.repairBlockRect
 const isRepairBlockVisible = computed<boolean>(() => isShieldVisible(TaihaSingekiBlockState.repairBlock))
 const megamiBlockRectRate = Const.TaihaSingeki.megamiBlockRect
 const isMegamiBlockVisible = computed<boolean>(() => isShieldVisible(TaihaSingekiBlockState.megamiBlock))
+
+/////////////////////////////////////////////////////////////////////////////////////
+// ゲーム開始でのCSSとスクロール対応用のコールバック
+function onStart2GetData(): void {
+  debug('onStart2GetData')
+
+  // 次回は呼び出し不要
+  if (cb_start2_get_data) {
+    ApiCallback.unset(cb_start2_get_data)
+    cb_start2_get_data = 0
+  }
+
+  insertModCss()
+  observeGameFrameScrolling()
+}
 
 </script>
 <template>
