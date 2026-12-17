@@ -4567,7 +4567,7 @@ export class KcsUtil {
       ret.push(YCutin.SENSUI_SGYO2)
     }
 
-    if ((cnt.s + cnt.f) === 2) {
+    if ((cnt.s === 2) || (cnt.f === 2)) {
       ret.push(YCutin.COMMON_RENGEKI)
     }
 
