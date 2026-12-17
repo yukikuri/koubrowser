@@ -1604,10 +1604,6 @@ body {
       text-shadow: 1px 1px 0px #000;
       transform: translateY(-0px);
     }
-
-    .ship-bunner {
-      height: 24px;
-    }
   }
 
   .media-content {
@@ -1620,6 +1616,24 @@ body {
 
   .info-text {
     margin-left: 0.5rem;
+  }
+
+  .battle-drops {
+    $drop-height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    .ship-bunner,
+    .saury-drop-img {
+      display: block;
+      height: $drop-height;
+    }
+
+    .saury-drop-img {
+      width: $drop-height;
+      object-fit: contain;
+    }
   }
 
   .get-items {
