@@ -66,10 +66,15 @@ interface TimelineBattleRecord extends BattleRecord {
   dropShipImgSrc: string | undefined
   isItemGet: boolean
   showAirSearchResult: boolean
+  isSauryGet: boolean
 }
 
 const isItemGet = (record: BattleRecord): boolean => {
   return record.items != null && record.items.length > 0
+}
+
+const isSauryGet = (record: BattleRecord): boolean => {
+  return record.drop?.itemId === ApiItemId.saury
 }
 
 const itemSrc = (record: BattleRecord): string => {
@@ -83,8 +88,8 @@ const quests = computed<ApiQuest[]>(() => props.data[0].quests ?? [])
 const battleRecords = computed<TimelineBattleRecord[]>(() => {
   return props.data[1].map((record) => {
     const dropShipImgSrc = record.drop && record.drop.shipId > 0 ? ShipImg.getSrc(record.drop.shipId, false) : undefined
-    const showAirSearchResult = record.eventId === ApiEventId.airBattleOrAirSsearch   
-    return { ...record, dropShipImgSrc, isItemGet: isItemGet(record), showAirSearchResult }
+    const showAirSearchResult = record.eventId === ApiEventId.airBattleOrAirSsearch
+    return { ...record, dropShipImgSrc, isItemGet: isItemGet(record), showAirSearchResult, isSauryGet: isSauryGet(record) }
   })
 })
 
@@ -770,8 +775,15 @@ const isNoAssist = computed(() => !gameSetting.assistInGame)
                   <span class="info-text">{{ getInfoText(record) }}</span>
                 </p>
               </div>
-              <div v-if="record.dropShipImgSrc" class="media-right">
-                <figure>
+              <div v-if="record.isSauryGet || record.dropShipImgSrc" class="media-right battle-drops">
+                <img
+                  v-if="record.isSauryGet"
+                  class="saury-drop-img"
+                  :src="RUtil.itemImg(ApiItemId.saury)"
+                  alt="秋刀魚"
+                  title="秋刀魚"
+                />
+                <figure v-if="record.dropShipImgSrc">
                   <img
                     class="ship-bunner"
                     :src="record.dropShipImgSrc"

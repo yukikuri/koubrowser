@@ -4567,7 +4567,7 @@ export class KcsUtil {
       ret.push(YCutin.SENSUI_SGYO2)
     }
 
-    if ((cnt.s + cnt.f) === 2) {
+    if ((cnt.s === 2) || (cnt.f === 2) || ((cnt.s === 1) && (cnt.f === 1))) {
       ret.push(YCutin.COMMON_RENGEKI)
     }
 
@@ -8613,6 +8613,7 @@ export interface ApiSortieBattleResult extends ApiBattleResult {}
 /*
   api callback
 */
+type CallbackApiStartGetData = () => void
 type CallbackApiPort = (arg: any) => void
 type callbackApiHenseiChange = () => void
 type CallbackApiPracticeBattle = (arg: PrvPracticeBattleInfo) => void
@@ -8668,6 +8669,7 @@ type CallbackArg =
   | number
 
 type CallbackFunc =
+  | CallbackApiStartGetData
   | CallbackApiPort
   | callbackApiHenseiChange
   | CallbackApiPracticeBattle
@@ -8699,6 +8701,7 @@ type CallbackFunc =
   | CallbackBattleStart
 
 type Calltype =
+  | typeof KcsApi.Api.START2_GET_DATA
   | typeof KcsApi.Api.PORT_PORT
   | typeof KcsApi.Api.REQ_HENSEI_CHANGE
   | typeof KcsApi.Api.REQ_PRACTICE_BATTLE_RESULT
@@ -8733,6 +8736,7 @@ type Calltype =
   | 'battle-start'
 
 type Callback =
+  | [typeof KcsApi.Api.START2_GET_DATA, CallbackApiStartGetData]
   | [typeof KcsApi.Api.PORT_PORT, CallbackApiPort]
   | [typeof KcsApi.Api.REQ_HENSEI_CHANGE, callbackApiHenseiChange]
   | [typeof KcsApi.Api.REQ_PRACTICE_BATTLE_RESULT, CallbackApiPracticeBattle]
@@ -9356,6 +9360,8 @@ export class SvData {
     assignSafeE(this.apiData, api_data)
     console.timeEnd('start2 data')
     this.svdata.mstDataOk = true
+
+    ApiCallback.call(KcsApi.Api.START2_GET_DATA, undefined)
   }
 
   private portPort(api_data: any): void {

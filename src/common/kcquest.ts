@@ -4218,11 +4218,11 @@ register(
       return detailFormatOneByMap(quest, this.maps)
     }
     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, [ship_ids[0]])
+      const msts = toShipMsts(svdata, ship_ids)
       const shipIds = [
-        svdata.shipMstIds(954), // karuna kaini
+        svdata.shipMstIds(151), // karuna kaini
       ].flat()
-      return !!shipCount([msts[0]], shipIds)
+      return !!shipCount(msts, shipIds)
     }
   }
 )
@@ -13768,8 +13768,8 @@ register(
 
       const msts = toShipMsts(svdata, ship_ids)
 
-      // Fletcher Mk.II
-      if (! shipCount([msts[0]], svdata.shipMstIds(629))) {
+      // Fletcher Mk.II only
+      if (! shipCount([msts[0]], [629])) {
         return false
       }
       return shipCategoryCount(msts.slice(1), 
