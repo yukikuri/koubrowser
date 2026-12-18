@@ -6445,9 +6445,31 @@ $mission-succeeded2-color: yellow;
       .mission-name-content {
         @include centerContent();
 
+        &.is-unavailable {
+          // Keep the badge from widening the auto-layout column.
+          contain: inline-size;
+
+          .mission-name {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #c2c2c2;
+          }
+        }
+
         .mission-name {
           line-height: 26px;
           font-size: 12px;
+        }
+        .mission-unavailable {
+          flex: 0 0 auto;
+          padding: 1px 3px;
+          border: 1px solid #818181;
+          border-radius: 3px;
+          background-color: #383838;
+          color: #eee;
+          font-size: 10px;
+          line-height: 1.2;
         }
         .mission-fight {
           @include tag(#e03c3c, 12px, #550000);

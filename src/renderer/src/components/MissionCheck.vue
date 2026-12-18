@@ -107,7 +107,15 @@ type MissionData = {
   missionResult: [MissionResult, MissionResult, MissionResult]
   inMission: [boolean, boolean, boolean]
   isCleared: boolean
+  isUnavailable: boolean
   durationText: string
+}
+
+function getMissionTitle(data: MissionData): string | undefined {
+  if (!data.isUnavailable) return undefined
+
+  const { id, name, isCombat } = data.detail
+  return `${id}: ${name}（未開放${isCombat ? '・交戦型遠征' : ''}）`
 }
 
 const detailContentHeight = ref<number>(0)
@@ -216,19 +224,11 @@ function getKitSucceeded2Count(data: MissionData): string {
   return toGetKitCountText(data.detail.kitSucceeded2)
 }
 
-const isMissionCleared = (detail: MissionDetail): boolean => {
-  const missions = svdata.missions
-  if (missions.length === 0) {
-    return !!missionList.api_list_items.find(
-      (el) => el.api_mission_id === detail.api_id && el.api_state === ApiMissionState.cleared)
-  }
-  return !!missions.find(
-    (el) => el.api_mission_id === detail.api_id && el.api_state === ApiMissionState.cleared
-  )
-}
-
 const missionDatas = computed<MissionData[]>(() => {
   const dInfos = deckInfos.value
+  const liveMissions = svdata.missions
+  const missions = liveMissions.length > 0 ? liveMissions : missionList.api_list_items
+  const availableMissionIds = new Set(missions.map((mission) => mission.api_mission_id))
   const getMissionResult = (deckIndex: number, detail: MissionDetail): MissionResult => {
     const deckInfo = dInfos[deckIndex]
     if (!deckInfo) {
@@ -259,9 +259,12 @@ const missionDatas = computed<MissionData[]>(() => {
       getInMission(1, detail),
       getInMission(2, detail)
     ]
-    const isCleared = isMissionCleared(detail)
+    const isCleared = missions.some(
+      (mission) => mission.api_mission_id === detail.api_id && mission.api_state === ApiMissionState.cleared
+    )
+    const isUnavailable = availableMissionIds.size > 0 && !availableMissionIds.has(detail.api_id)
     const durationText = toDurationText(detail.durationMinute)
-    return { detail, missionResult, inMission, isCleared, durationText }
+    return { detail, missionResult, inMission, isCleared, isUnavailable, durationText }
   })
 })
 
@@ -454,11 +457,16 @@ const emptyText = '該当する遠征が見つかりません。'
             <span>遠征名</span>
           </template>
           <template #default="props">
-            <span class="mission-name-content">
+            <span
+              class="mission-name-content"
+              :class="{ 'is-unavailable': props.row.isUnavailable }"
+              :title="getMissionTitle(props.row)"
+            >
               <span class="mission-name">
                 {{ props.row.detail.id + ': ' + props.row.detail.name }}
               </span>
-              <span v-if="props.row.detail.isCombat" class="tag mission-fight">交</span>
+              <span v-if="props.row.isUnavailable" class="mission-unavailable">未開放</span>
+              <span v-else-if="props.row.detail.isCombat" class="tag mission-fight">交</span>
             </span>
           </template>
         </b-table-column>
