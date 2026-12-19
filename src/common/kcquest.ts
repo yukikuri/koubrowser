@@ -61,6 +61,7 @@ const QuestMapCell_7_3_2 = (rank: QuestWinRank): QuestMapCell => {
   return [7, 3, rank, [18, 23, 24, 25]]
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const QuestMapCell_7_5_2 = (rank: QuestWinRank): QuestMapCell => {
   return [7, 5, rank, [19]]
 }
@@ -3074,36 +3075,36 @@ register(
 )
 
 // 199:【期間限定任務】第三十一戦隊 特務編成！
-register(
-  199,
-  class {
-    static readonly questType = QuestType.hensei
-    static max = [1]
-    static key = QuestKey.infer
-    static formatter(_quest: Quest): string {
-      return ''
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      if (deckShipCount(ship_ids) < 5) {
-        return false
-      }
+// register(
+//   199,
+//   class {
+//     static readonly questType = QuestType.hensei
+//     static max = [1]
+//     static key = QuestKey.infer
+//     static formatter(_quest: Quest): string {
+//       return ''
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       if (deckShipCount(ship_ids) < 5) {
+//         return false
+//       }
 
-      const msts = toShipMsts(svdata, ship_ids)
-      const shipIds = [
-        svdata.shipMstIds(1041), // hanaduki
-        svdata.shipMstIds(1044), // kiri
-        svdata.shipMstIds(994), // kaya
-        svdata.shipMstIds(992), // sugi
-        svdata.shipMstIds(993), // kasi
-        svdata.shipMstIds(642), // take
-        svdata.shipMstIds(16), // usio
-        svdata.shipMstIds(35), // hibiki
-      ].flat()
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const shipIds = [
+//         svdata.shipMstIds(1041), // hanaduki
+//         svdata.shipMstIds(1044), // kiri
+//         svdata.shipMstIds(994), // kaya
+//         svdata.shipMstIds(992), // sugi
+//         svdata.shipMstIds(993), // kasi
+//         svdata.shipMstIds(642), // take
+//         svdata.shipMstIds(16), // usio
+//         svdata.shipMstIds(35), // hibiki
+//       ].flat()
 
-      return shipCount(msts, shipIds) >= 5
-    }
-  }
-)
+//       return shipCount(msts, shipIds) >= 5
+//     }
+//   }
+// )
 
 // 201: 敵艦隊を撃破せよ！
 register(
@@ -6238,25 +6239,25 @@ register(
 )
 
 // 340:	【桃の節句任務】桃の節句艦隊演習2026
-register(
-  340,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [3]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      if (shipTypeCount(msts, [ApiShipType.kaiboukan]) >= 3) {
-        return true
-      }
-      return shipTypeCount(msts, [ApiShipType.kutikukan]) >= 4
-    }
-  }
-)
+// register(
+//   340,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [3]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'S'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習S勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       if (shipTypeCount(msts, [ApiShipType.kaiboukan]) >= 3) {
+//         return true
+//       }
+//       return shipTypeCount(msts, [ApiShipType.kutikukan]) >= 4
+//     }
+//   }
+// )
 
 // 341: 七周年任務【七駆演習】
 
@@ -6428,36 +6429,36 @@ register(
 )
 
 // 349:	バレンタイン2026限定任務【スイーツ演習】
-register(
-  349,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [5]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      const check_ids = [
-        svdata.shipMstIds(973), // Thonburi
-        svdata.shipMstIds(615), // Helena
-        svdata.shipMstIds(962), // Mogador
-        svdata.shipMstIds(574), // Gotland
-        svdata.shipMstIds(613), // Perth
-        svdata.shipMstIds(372), // Commandant Teste
-        svdata.shipMstIds(15), // 曙
-        svdata.shipMstIds(93), // 朧
-        svdata.shipMstIds(996), // 野埼
-      ].flat()
-      if (! shipCount([ships[0]], check_ids)) {
-        return false
-      }
-      return shipCount(ships.slice(1), check_ids) >= 2
-    }
-  }
-)
+// register(
+//   349,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [5]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'S'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習S勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       const check_ids = [
+//         svdata.shipMstIds(973), // Thonburi
+//         svdata.shipMstIds(615), // Helena
+//         svdata.shipMstIds(962), // Mogador
+//         svdata.shipMstIds(574), // Gotland
+//         svdata.shipMstIds(613), // Perth
+//         svdata.shipMstIds(372), // Commandant Teste
+//         svdata.shipMstIds(15), // 曙
+//         svdata.shipMstIds(93), // 朧
+//         svdata.shipMstIds(996), // 野埼
+//       ].flat()
+//       if (! shipCount([ships[0]], check_ids)) {
+//         return false
+//       }
+//       return shipCount(ships.slice(1), check_ids) >= 2
+//     }
+//   }
+// )
 
 // 350: 精鋭「第七駆逐隊」演習開始！
 register(
@@ -6728,41 +6729,41 @@ register(
 )
 
 // 361: 【年末年始】海上護衛部隊 特別演習！
-register(
-  361,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [4]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      const info = svdata.shipInfo(ship_ids[0])
-      if (!info) {
-        return false
-      }
-      const count = info.slots.reduce((acc, slot, index) => {
-        if (index < 2 && slot?.mst.api_id === 42) {
-          ++acc
-        }
-        return acc
-      }, 0)
-      if (count < 2) {
-        return false
-      }
-      if (shipTypeCount(ships, [ApiShipType.kaiboukan]) >= 2) {
-        return true
-      }
-      return (
-        shipTypeCount(ships, [ApiShipType.kutikukan]) >= 4 &&
-        shipTypeCount(ships, [ApiShipType.kei_kuubo]) >= 1
-      )
-    }
-  }
-)
+// register(
+//   361,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [4]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'S'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習S勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       const info = svdata.shipInfo(ship_ids[0])
+//       if (!info) {
+//         return false
+//       }
+//       const count = info.slots.reduce((acc, slot, index) => {
+//         if (index < 2 && slot?.mst.api_id === 42) {
+//           ++acc
+//         }
+//         return acc
+//       }, 0)
+//       if (count < 2) {
+//         return false
+//       }
+//       if (shipTypeCount(ships, [ApiShipType.kaiboukan]) >= 2) {
+//         return true
+//       }
+//       return (
+//         shipTypeCount(ships, [ApiShipType.kutikukan]) >= 4 &&
+//         shipTypeCount(ships, [ApiShipType.kei_kuubo]) >= 1
+//       )
+//     }
+//   }
+// )
 
 // 362: 特型初代「第十一駆逐隊」演習スペシャル！
 register(
@@ -6789,40 +6790,40 @@ register(
 )
 
 // 363: 【13周年記念任務】記念祝賀艦隊演習！
-register(
-  363,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [5]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      if (deckShipCount(ship_ids) < 2) {
-        return false
-      }
-      const ships = toShipMsts(svdata, ship_ids)
-      const check_ids = [
-        svdata.shipMstIds(992), // sugi
-        svdata.shipMstIds(93), // oboro
-        svdata.shipMstIds(15), // akebono
-        svdata.shipMstIds(94), // sazanami
-        svdata.shipMstIds(16), // usio
-        svdata.shipMstIds(9), // fubuki
-        svdata.shipMstIds(973), // Thonburi
-        svdata.shipMstIds(988), // nosaki
-        svdata.shipMstIds(995), // ootomari
-        svdata.shipMstIds(451), // mizuho
-      ].flat()
-      if (!shipCount([ships[0]], check_ids)) {
-        return false
-      }
-      return shipCount([ships[1]], check_ids) >= 1
-    }
-  }
-)
+// register(
+//   363,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [5]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'A'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習A勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       if (deckShipCount(ship_ids) < 2) {
+//         return false
+//       }
+//       const ships = toShipMsts(svdata, ship_ids)
+//       const check_ids = [
+//         svdata.shipMstIds(992), // sugi
+//         svdata.shipMstIds(93), // oboro
+//         svdata.shipMstIds(15), // akebono
+//         svdata.shipMstIds(94), // sazanami
+//         svdata.shipMstIds(16), // usio
+//         svdata.shipMstIds(9), // fubuki
+//         svdata.shipMstIds(973), // Thonburi
+//         svdata.shipMstIds(988), // nosaki
+//         svdata.shipMstIds(995), // ootomari
+//         svdata.shipMstIds(451), // mizuho
+//       ].flat()
+//       if (!shipCount([ships[0]], check_ids)) {
+//         return false
+//       }
+//       return shipCount([ships[1]], check_ids) >= 1
+//     }
+//   }
+// )
 
 // 364: 精鋭第三戦隊、演習開始！
 register(
@@ -6892,25 +6893,25 @@ register(
 )
 
 // 367: 【梅雨限定任務】海上護衛戦、雨中演習2026
-register(
-  367,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [4]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      if (shipTypeCount(ships, [ApiShipType.kaiboukan]) >= 3) {
-        return true
-      }
-      return shipTypeCount(ships, [ApiShipType.kutikukan]) >= 5
-    }
-  }
-)
+// register(
+//   367,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [4]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'A'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習A勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       if (shipTypeCount(ships, [ApiShipType.kaiboukan]) >= 3) {
+//         return true
+//       }
+//       return shipTypeCount(ships, [ApiShipType.kutikukan]) >= 5
+//     }
+//   }
+// )
 
 // 368: 「十六駆」演習！
 register(
@@ -6969,39 +6970,39 @@ register(
 // )
 
 // 370:【鎮守府秋刀魚祭り】秋刀魚塩焼き演習！
-register(
-  370,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [4]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      const check_ids = [
-        svdata.shipMstIds(465),
-        svdata.shipMstIds(524),
-        svdata.shipMstIds(525),
-        svdata.shipMstIds(531),
-        svdata.shipMstIds(565),
-        svdata.shipMstIds(921),
-        svdata.shipMstIds(527),
-        svdata.shipMstIds(528),
-        svdata.shipMstIds(169),
-        svdata.shipMstIds(459),
-        svdata.shipMstIds(414),
-        svdata.shipMstIds(413),
-        svdata.shipMstIds(900)
-      ].flat()
-      const kaibou = shipCategoryCount(ships, [ApiShipCategory.tyougataKaiboukan])
-      const other = shipCount(ships, check_ids)
-      return kaibou + other >= 4
-    }
-  }
-)
+// register(
+//   370,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [4]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'A'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習A勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       const check_ids = [
+//         svdata.shipMstIds(465),
+//         svdata.shipMstIds(524),
+//         svdata.shipMstIds(525),
+//         svdata.shipMstIds(531),
+//         svdata.shipMstIds(565),
+//         svdata.shipMstIds(921),
+//         svdata.shipMstIds(527),
+//         svdata.shipMstIds(528),
+//         svdata.shipMstIds(169),
+//         svdata.shipMstIds(459),
+//         svdata.shipMstIds(414),
+//         svdata.shipMstIds(413),
+//         svdata.shipMstIds(900)
+//       ].flat()
+//       const kaibou = shipCategoryCount(ships, [ApiShipCategory.tyougataKaiboukan])
+//       const other = shipCount(ships, check_ids)
+//       return kaibou + other >= 4
+//     }
+//   }
+// )
 
 // 371: 春です！「春雨」、演習しますっ！
 register(
@@ -7218,28 +7219,28 @@ register(
 // )
 
 // 379: 【期間限定任務】「精鋭十一駆」特別演習！
-register(
-  379,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [4]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      const shipIds = [
-        svdata.shipMstIds(426),
-        svdata.shipMstIds(986),
-        svdata.shipMstIds(959),
-        svdata.shipMstIds(203)
-      ].flat()
-      return shipCount(ships, shipIds) >= 2
-    }
-  }
-)
+// register(
+//   379,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [4]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'S'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習S勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       const shipIds = [
+//         svdata.shipMstIds(426),
+//         svdata.shipMstIds(986),
+//         svdata.shipMstIds(959),
+//         svdata.shipMstIds(203)
+//       ].flat()
+//       return shipCount(ships, shipIds) >= 2
+//     }
+//   }
+// )
 
 // 期間限定任務定義。参考用にコメントで残す
 // 380:【期間限定任務】揚陸船団護衛演習
@@ -7266,167 +7267,167 @@ register(
 // )
 
 // 381: 【期間限定任務】秋月型演習任務
-register(
-  381,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [3]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      const ids = [svdata.shipMstIds(132), svdata.shipMstIds(625), svdata.shipMstIds(445)].flat()
-      const akizuki = shipCategoryCount(ships, [ApiShipCategory.akizuki])
-      if (akizuki >= 3) {
-        return true
-      }
-      return akizuki + shipCount(ships, ids) >= 3
-    }
-  }
-)
+// register(
+//   381,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [3]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'A'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習A勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       const ids = [svdata.shipMstIds(132), svdata.shipMstIds(625), svdata.shipMstIds(445)].flat()
+//       const akizuki = shipCategoryCount(ships, [ApiShipCategory.akizuki])
+//       if (akizuki >= 3) {
+//         return true
+//       }
+//       return akizuki + shipCount(ships, ids) >= 3
+//     }
+//   }
+// )
 
 // 382: 【期間限定任務】第三十一戦隊 緊急演習！
-register(
-  382,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [3]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+// register(
+//   382,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [3]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'A'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習A勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
 
-      if (deckShipCount(ship_ids) < 5) {
-        return false
-      }
+//       if (deckShipCount(ship_ids) < 5) {
+//         return false
+//       }
 
-      const msts = toShipMsts(svdata, ship_ids)
-      const shipIds = [
-        svdata.shipMstIds(1041), // hanaduki
-        svdata.shipMstIds(1044), // kiri
-        svdata.shipMstIds(994), // kaya
-        svdata.shipMstIds(992), // sugi
-        svdata.shipMstIds(993), // kasi
-        svdata.shipMstIds(642), // take
-        svdata.shipMstIds(16), // usio
-        svdata.shipMstIds(35), // hibiki
-      ].flat()
-      return shipCount(msts, shipIds) >= 5
-    }
-  }
-)
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const shipIds = [
+//         svdata.shipMstIds(1041), // hanaduki
+//         svdata.shipMstIds(1044), // kiri
+//         svdata.shipMstIds(994), // kaya
+//         svdata.shipMstIds(992), // sugi
+//         svdata.shipMstIds(993), // kasi
+//         svdata.shipMstIds(642), // take
+//         svdata.shipMstIds(16), // usio
+//         svdata.shipMstIds(35), // hibiki
+//       ].flat()
+//       return shipCount(msts, shipIds) >= 5
+//     }
+//   }
+// )
 
 // 383:【期間限定任務】フランス艦隊、特別演習！
-register(
-  383,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [3]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'A'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習A勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      if (deckShipCount(ship_ids) < 3) {
-        return false
-      }
-      const ships = toShipMsts(svdata, ship_ids)
-      const cats: ApiShipCategory[] = [
-        ApiShipCategory.richelieu,
-        ApiShipCategory.commandantTeste,
-        ApiShipCategory.la_galissonniere,
-        ApiShipCategory.mogador,
-        ApiShipCategory.algérie,
-        ApiShipCategory.vautour,
-        ApiShipCategory.béarn,
-      ]
-      return shipCategoryCount(ships, cats) >= 3
-    }
-  }
-)
+// register(
+//   383,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [3]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'A'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習A勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       if (deckShipCount(ship_ids) < 3) {
+//         return false
+//       }
+//       const ships = toShipMsts(svdata, ship_ids)
+//       const cats: ApiShipCategory[] = [
+//         ApiShipCategory.richelieu,
+//         ApiShipCategory.commandantTeste,
+//         ApiShipCategory.la_galissonniere,
+//         ApiShipCategory.mogador,
+//         ApiShipCategory.algérie,
+//         ApiShipCategory.vautour,
+//         ApiShipCategory.béarn,
+//       ]
+//       return shipCategoryCount(ships, cats) >= 3
+//     }
+//   }
+// )
 
 // 384:【期間限定任務】提督との秋祭り演習！
-register(
-  384,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [4]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'B'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+// register(
+//   384,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [4]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'B'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
 
-      if (deckShipCount(ship_ids) < 4) {
-        return false
-      }
+//       if (deckShipCount(ship_ids) < 4) {
+//         return false
+//       }
 
-      const msts = toShipMsts(svdata, ship_ids)
-      const shipIds = [
-        svdata.shipMstIds(183), // ooyodo
-        svdata.shipMstIds(55), // jintu
-        svdata.shipMstIds(132), // akigumo
-        svdata.shipMstIds(421), // akiduki
-        svdata.shipMstIds(13), // ayanami
-        svdata.shipMstIds(42), // siratuyu
-        svdata.shipMstIds(14), // sikinami
-        svdata.shipMstIds(168), // urakaze
-        svdata.shipMstIds(170), // hamakaze
-        svdata.shipMstIds(135), // naganami
-        svdata.shipMstIds(485), // fujinami
-        svdata.shipMstIds(425), // asasimo
-        svdata.shipMstIds(964), // sirakumo
-        svdata.shipMstIds(93), // oboro
-        svdata.shipMstIds(94), // sazanami
-        svdata.shipMstIds(634), // jingei
-        svdata.shipMstIds(635), // tyougei
-      ].flat()
-      return shipCount(msts, shipIds) >= 4
-    }
-  }
-)
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const shipIds = [
+//         svdata.shipMstIds(183), // ooyodo
+//         svdata.shipMstIds(55), // jintu
+//         svdata.shipMstIds(132), // akigumo
+//         svdata.shipMstIds(421), // akiduki
+//         svdata.shipMstIds(13), // ayanami
+//         svdata.shipMstIds(42), // siratuyu
+//         svdata.shipMstIds(14), // sikinami
+//         svdata.shipMstIds(168), // urakaze
+//         svdata.shipMstIds(170), // hamakaze
+//         svdata.shipMstIds(135), // naganami
+//         svdata.shipMstIds(485), // fujinami
+//         svdata.shipMstIds(425), // asasimo
+//         svdata.shipMstIds(964), // sirakumo
+//         svdata.shipMstIds(93), // oboro
+//         svdata.shipMstIds(94), // sazanami
+//         svdata.shipMstIds(634), // jingei
+//         svdata.shipMstIds(635), // tyougei
+//       ].flat()
+//       return shipCount(msts, shipIds) >= 4
+//     }
+//   }
+// )
 
 // 385:【期間限定拡張任務】秋祭り拡張演習！
-register(
-  385,
-  class {
-    static readonly questType = QuestType.practiceDeck
-    static max = [4]
-    static key = QuestKey.daily
-    static need_win_rank: PracticeWinRank = 'S'
-    static formatter(quest: Quest): string {
-      return detailFormat(['演習S勝利：'], quest)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+// register(
+//   385,
+//   class {
+//     static readonly questType = QuestType.practiceDeck
+//     static max = [4]
+//     static key = QuestKey.daily
+//     static need_win_rank: PracticeWinRank = 'S'
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['演習S勝利：'], quest)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
 
-      if (deckShipCount(ship_ids) < 3) {
-        return false
-      }
+//       if (deckShipCount(ship_ids) < 3) {
+//         return false
+//       }
 
-      const msts = toShipMsts(svdata, ship_ids)
-      const shipIds = [
-        svdata.shipMstIds(81), // mutu
-        svdata.shipMstIds(602), // South Dakota
-        svdata.shipMstIds(885), // Victorious
-        svdata.shipMstIds(1055), // Bearn
-        svdata.shipMstIds(1051), // Algerie
-        svdata.shipMstIds(1053), // Vautour
-        svdata.shipMstIds(962), // Mogador
-        svdata.shipMstIds(1065), // hieimaru
-        svdata.shipMstIds(944), // heianmaru
-        svdata.shipMstIds(995), // ootomari
-      ].flat()
-      return shipCount(msts, shipIds) >= 3
-    }
-  }
-)
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const shipIds = [
+//         svdata.shipMstIds(81), // mutu
+//         svdata.shipMstIds(602), // South Dakota
+//         svdata.shipMstIds(885), // Victorious
+//         svdata.shipMstIds(1055), // Bearn
+//         svdata.shipMstIds(1051), // Algerie
+//         svdata.shipMstIds(1053), // Vautour
+//         svdata.shipMstIds(962), // Mogador
+//         svdata.shipMstIds(1065), // hieimaru
+//         svdata.shipMstIds(944), // heianmaru
+//         svdata.shipMstIds(995), // ootomari
+//       ].flat()
+//       return shipCount(msts, shipIds) >= 3
+//     }
+//   }
+// )
 
 // 401: はじめての「遠征」！
 register(
@@ -13550,29 +13551,29 @@ register(
 )
 
 // 915:	【期間限定任務】飛べ！世界の下駄履き機！
-register(
-  915,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMap[] = [
-      [1, 4, 'S'],
-      [2, 3, 'S'],
-      [2, 4, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      if (shipTypeCount([ships[0]], [ApiShipType.suibo]) < 1) {
-        return false
-      }
-      return shipTypeCount(ships, [ApiShipType.kutikukan, ApiShipType.kaiboukan]) >= 2
-    }
-  }
-)
+// register(
+//   915,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMap[] = [
+//       [1, 4, 'S'],
+//       [2, 3, 'S'],
+//       [2, 4, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       if (shipTypeCount([ships[0]], [ApiShipType.suibo]) < 1) {
+//         return false
+//       }
+//       return shipTypeCount(ships, [ApiShipType.kutikukan, ApiShipType.kaiboukan]) >= 2
+//     }
+//   }
+// )
 
 // 916:	「比叡改二丙」見参！第三戦隊、南方突入！
 register(
@@ -14083,30 +14084,30 @@ register(
 )
 
 // 932:【春限定】春の天津風！
-register(
-  932,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2]
-    static key = QuestKey.yearly
-    static maps: QuestMapOrCell[] = [[2, 2, 'A'], [2, 3, 'A'], QuestMapCell_7_3_2('S')]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const flag_check_ids = svdata.shipMstIds(181)
-      if (!isShipIds(svdata, ship_ids[0], flag_check_ids)) {
-        return false
-      }
-      const check_ids = [
-        svdata.shipMstIds(20),
-        svdata.shipMstIds(186),
-        svdata.shipMstIds(190)
-      ].flat()
-      return isShipIds(svdata, ship_ids[1] ?? 0, check_ids)
-    }
-  }
-)
+// register(
+//   932,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2]
+//     static key = QuestKey.yearly
+//     static maps: QuestMapOrCell[] = [[2, 2, 'A'], [2, 3, 'A'], QuestMapCell_7_3_2('S')]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const flag_check_ids = svdata.shipMstIds(181)
+//       if (!isShipIds(svdata, ship_ids[0], flag_check_ids)) {
+//         return false
+//       }
+//       const check_ids = [
+//         svdata.shipMstIds(20),
+//         svdata.shipMstIds(186),
+//         svdata.shipMstIds(190)
+//       ].flat()
+//       return isShipIds(svdata, ship_ids[1] ?? 0, check_ids)
+//     }
+//   }
+// )
 
 // 933:【艦隊司令部強化】艦隊旗艦、出撃せよ！
 register(
@@ -14609,94 +14610,94 @@ register(
 )
 
 // 953: 【梅雨限定任務】雨の南西諸島防衛戦2026
-register(
-  953,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMap[] = [
-      [1, 2, 'A'],
-      [1, 4, 'A'],
-      [2, 1, 'A'],
-      [2, 2, 'A']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      if (deckShipCount(ship_ids) < 4) {
-        return false;
-      }
+// register(
+//   953,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMap[] = [
+//       [1, 2, 'A'],
+//       [1, 4, 'A'],
+//       [2, 1, 'A'],
+//       [2, 2, 'A']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       if (deckShipCount(ship_ids) < 4) {
+//         return false;
+//       }
 
-      const ships = toShipMsts(svdata, ship_ids)
-      const flagshipCheck1 = shipTypeCount([ships[0], ships[1]], [ApiShipType.kaiboukan])
-      const flagshipCheck2 = shipTypeCount([ships[0], ships[1]], [ApiShipType.suibo])
-      if (flagshipCheck1 !== 2 && flagshipCheck2 !== 2) {
-        return false
-      }
-      return shipTypeCount(ships.slice(2), [ApiShipType.kutikukan]) >= 2
-    }
-  }
-)
+//       const ships = toShipMsts(svdata, ship_ids)
+//       const flagshipCheck1 = shipTypeCount([ships[0], ships[1]], [ApiShipType.kaiboukan])
+//       const flagshipCheck2 = shipTypeCount([ships[0], ships[1]], [ApiShipType.suibo])
+//       if (flagshipCheck1 !== 2 && flagshipCheck2 !== 2) {
+//         return false
+//       }
+//       return shipTypeCount(ships.slice(2), [ApiShipType.kutikukan]) >= 2
+//     }
+//   }
+// )
 
 // 954: 【梅雨限定任務】梅雨の海上護衛強化2026
-register(
-  954,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1, 3]
-    static key = QuestKey.infer
-    static maps: QuestMap[] = [
-      [1, 3, 'A'],
-      [1, 5, 'A'],
-      [2, 3, 'A'],
-      [7, 4, 'A'],
-      [1, 6, '']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      if (!shipTypeCount([ships[0]], [ApiShipType.kei_kuubo])) {
-        return false
-      }
-      return shipTypeCount(ships.slice(1), [ApiShipType.kutikukan]) >= 2
-    }
-  }
-)
+// register(
+//   954,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1, 3]
+//     static key = QuestKey.infer
+//     static maps: QuestMap[] = [
+//       [1, 3, 'A'],
+//       [1, 5, 'A'],
+//       [2, 3, 'A'],
+//       [7, 4, 'A'],
+//       [1, 6, '']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatMaps(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       if (!shipTypeCount([ships[0]], [ApiShipType.kei_kuubo])) {
+//         return false
+//       }
+//       return shipTypeCount(ships.slice(1), [ApiShipType.kutikukan]) >= 2
+//     }
+//   }
+// )
 
 // 955:【梅雨任務拡張作戦】南方反攻望楼作戦を叩け！
-register(
-  955,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1, 1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMapOrCell[] = [
-      [5, 1, 'A'],
-      [5, 2, 'A'],
-      [5, 3, 'A'],
-      [5, 4, 'A'],
-      [5, 5, 'A'],
-      QuestMapCell_5_6_3('A'),
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      if (!shipTypeCount(ships, ApiShipTypeSenkanClasses)) {
-        return false
-      }
+// register(
+//   955,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1, 1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMapOrCell[] = [
+//       [5, 1, 'A'],
+//       [5, 2, 'A'],
+//       [5, 3, 'A'],
+//       [5, 4, 'A'],
+//       [5, 5, 'A'],
+//       QuestMapCell_5_6_3('A'),
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatMaps(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       if (!shipTypeCount(ships, ApiShipTypeSenkanClasses)) {
+//         return false
+//       }
 
-      const count1 = shipCategoryCount(ships, [ApiShipCategory.yuugumo])
-      const count2 = shipTypeCount(ships, [ApiShipType.jyuujyun])
-      return count1 >= 2 || count2 >= 2
-    }
-  }
-)
+//       const count1 = shipCategoryCount(ships, [ApiShipCategory.yuugumo])
+//       const count2 = shipTypeCount(ships, [ApiShipType.jyuujyun])
+//       return count1 >= 2 || count2 >= 2
+//     }
+//   }
+// )
 
 // 956: 【地中海拡張作戦】北アフリカ作戦
 
@@ -14755,70 +14756,70 @@ register(
 )
 
 // 959: 「鎮守府秋刀魚祭り」発動準備！
-register(
-  959,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2, 2]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [1, 2, 'S'],
-      [1, 3, 'S'],
-      [1, 4, 'S'],
-      [1, 5, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, [ship_ids[0]])
-      return !!shipTypeCount(
-        [ships[0]],
-        [
-          ApiShipType.keijyun,
-          ApiShipType.renjyun,
-          ApiShipType.kousakusen,
-          ApiShipType.internal_tokumukan,
-          ApiShipType.sensui_kuubo
-        ]
-      )
-    }
-  }
-)
+// register(
+//   959,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2, 2]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [1, 2, 'S'],
+//       [1, 3, 'S'],
+//       [1, 4, 'S'],
+//       [1, 5, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, [ship_ids[0]])
+//       return !!shipTypeCount(
+//         [ships[0]],
+//         [
+//           ApiShipType.keijyun,
+//           ApiShipType.renjyun,
+//           ApiShipType.kousakusen,
+//           ApiShipType.internal_tokumukan,
+//           ApiShipType.sensui_kuubo
+//         ]
+//       )
+//     }
+//   }
+// )
 
 // 960: 続：「鎮守府秋刀魚祭り」発動準備！
-register(
-  960,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2, 2]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [3, 1, 'A'],
-      [3, 3, 'A'],
-      [3, 4, 'A'],
-      [3, 5, 'A']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, [ship_ids[0]])
-      if (
-        shipTypeCount(
-          [ships[0]],
-          [ApiShipType.renjyun, ApiShipType.kousakusen, ApiShipType.internal_tokumukan]
-        ) > 0
-      ) {
-        return true
-      }
-      if (shipCategoryCount([ships[0]], [ApiShipCategory.yamasiomaru]) > 0) {
-        return true
-      }
-      return false
-    }
-  }
-)
+// register(
+//   960,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2, 2]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [3, 1, 'A'],
+//       [3, 3, 'A'],
+//       [3, 4, 'A'],
+//       [3, 5, 'A']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, [ship_ids[0]])
+//       if (
+//         shipTypeCount(
+//           [ships[0]],
+//           [ApiShipType.renjyun, ApiShipType.kousakusen, ApiShipType.internal_tokumukan]
+//         ) > 0
+//       ) {
+//         return true
+//       }
+//       if (shipCategoryCount([ships[0]], [ApiShipCategory.yamasiomaru]) > 0) {
+//         return true
+//       }
+//       return false
+//     }
+//   }
+// )
 
 // 961: 奮戦！精鋭「第十五駆逐隊」第一小隊
 register(
@@ -14839,140 +14840,177 @@ register(
   }
 )
 
-// 962: 【Xmas限定】Xmas 健康駆逐隊、抜錨です！
-register(
-  962,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [3, 3]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [1, 1, 'S'],
-      [1, 3, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const shipIds = [
-        svdata.shipMstIds(455), // hagikaze
-        svdata.shipMstIds(456), // oyasio
-        svdata.shipMstIds(48), // arare
-        svdata.shipMstIds(93), // oboro
-        svdata.shipMstIds(94), // sazanami
-        svdata.shipMstIds(16), // usio
-        svdata.shipMstIds(15), // akebono
-        svdata.shipMstIds(133), // yuugumo
-        svdata.shipMstIds(528), // hayanami
-        svdata.shipMstIds(484), // hamanami
-        svdata.shipMstIds(671), // makinami
-        svdata.shipMstIds(527), // kisinami
-        svdata.shipMstIds(480), // sagiri
-        svdata.shipMstIds(562), // Johnston
-      ].flat()
-      return shipCount(msts, shipIds) >= 4
-    }
-  }
-)
+// 962: 【Xmas限定】Xmas健康偵察隊、抜錨です！
+// register(
+//   962,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [4, 4]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [1, 2, 'S'],
+//       [1, 3, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
 
-// 963: 【Xmas限定】聖夜の特務艦隊、南西諸島へ！
-register(
-  963,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [1, 2, 'S'],
-      [2, 1, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const shipIds = [
-        svdata.shipMstIds(953), // asahi
-        svdata.shipMstIds(182), // akasi
-        svdata.shipMstIds(645), // souya
-        svdata.shipMstIds(162), // kamoi
-        [184], // taigei
-        svdata.shipMstIds(460), // hayasui
-        svdata.shipMstIds(634), // jingei
-        svdata.shipMstIds(635), // tyougei
-        svdata.shipMstIds(944), // heianmaru
-        svdata.shipMstIds(451), // mizuho
-        svdata.shipMstIds(943), // kumanomaru
-        svdata.shipMstIds(900), // yamasiomaru
-      ].flat()
-      return shipCount([msts[0]], shipIds) > 0 && shipCount(msts, shipIds) > 1
-    }
-  }
-)
+//       if (deckShipCount(ship_ids) < 4) {
+//         return false
+//       }
 
-// 964: Xmas戦艦戦隊、堂々進撃せよ！
-register(
-  964,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [2, 3, 'S'],
-      [2, 4, 'S'],
-      [5, 1, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const shipIds = [
-        svdata.shipMstIds(439), // Warspite
-        svdata.shipMstIds(927), // Valiant
-        svdata.shipMstIds(924), // Nevada
-        svdata.shipMstIds(441), // Littorio
-        svdata.shipMstIds(935), // Jean Bart
-      ].flat()
-      return shipCount([msts[0]], shipIds) > 0 && shipCount(msts, shipIds) > 1
-    }
-  }
-)
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const shipIds = [
+//         svdata.shipMstIds(455), // hagikaze
+//         svdata.shipMstIds(15), // akebono
+//         svdata.shipMstIds(16), // usio
+//         svdata.shipMstIds(48), // arare
+//         svdata.shipMstIds(456), // oyasio
+//         svdata.shipMstIds(17), // kagerou
+//         svdata.shipMstIds(190), // hatukaze
+//         svdata.shipMstIds(455), // hagikaze
+//         svdata.shipMstIds(133), // yuugumo
+//         svdata.shipMstIds(528), // hayanami
+//         svdata.shipMstIds(484), // hamanami
+//         svdata.shipMstIds(451), // mizuho
+//         svdata.shipMstIds(634), // jingei
+//         svdata.shipMstIds(635), // tyougei
+//         svdata.shipMstIds(944), // heianmaru
+//         svdata.shipMstIds(1065), // hiemaru
+//       ].flat()
+//       return shipCount(msts, shipIds) >= 4
+//     }
+//   }
+// )
 
-// 965: Xmas巡洋艦級、今冬も大暴れッ！
-register(
-  965,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [2, 2, 'S'],
-      [5, 3, 'S'],
-      [5, 5, 'S'],
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const shipIds = [
-        svdata.shipMstIds(123), // kinugasa
-        svdata.shipMstIds(124), // suzuya
-        svdata.shipMstIds(125), // kumano
-        svdata.shipMstIds(663), // yahagi kaini
-        svdata.shipMstIds(140), // sakawa
-        svdata.shipMstIds(514), // Sheffield
-        svdata.shipMstIds(597), // Atlanta
-        svdata.shipMstIds(183), // ooyodo
-        svdata.shipMstIds(99), // kuma
-        svdata.shipMstIds(465), // kasima
-      ].flat()
-      return shipCount(msts, shipIds) >= 3
-    }
-  }
-)
+// 963: 【Xmas限定】聖夜の巡洋戦隊、南西諸島へ！
+// register(
+//   963,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [2, 2, 'S'],
+//       [2, 3, 'S'],
+//       [2, 4, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+
+//       if (deckShipCount(ship_ids) < 2) {
+//         return false
+//       }
+
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const shipIds = [
+//         svdata.shipMstIds(124), // suduya
+//         svdata.shipMstIds(125), // kumano
+//         svdata.shipMstIds(123), // kinugasa
+//         svdata.shipMstIds(56), // naka
+//         svdata.shipMstIds(99), // kuma
+//         svdata.shipMstIds(140), // sakawa
+//         svdata.shipMstIds(663), // yahagi kaini
+//         svdata.shipMstIds(71), // tone
+//         svdata.shipMstIds(189), // tikuma kaini
+//         svdata.shipMstIds(514), // Sheffield
+//         svdata.shipMstIds(597), // Atlanta
+//         svdata.shipMstIds(574), // Gotland
+//       ].flat()
+//       return shipCount([msts[0]], shipIds) > 0 && shipCount(msts.slice(1), shipIds) >= 1
+//     }
+//   }
+// )
+
+// 964: 【拡張作戦】Xmas哨戒隊、警戒を厳に！
+// register(
+//   964,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [3, 3]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [1, 5, 'S'],
+//       [2, 1, 'S'],
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const shipIds = [
+//         svdata.shipMstIds(998), // Norge
+//         svdata.shipMstIds(999), // Eidsvold
+//         svdata.shipMstIds(1053), // Vautour
+//         svdata.shipMstIds(570), // hirato
+//         svdata.shipMstIds(565), // fukae
+//         svdata.shipMstIds(531), // sato
+//         svdata.shipMstIds(524), // etorofu
+//         svdata.shipMstIds(413), // asagumo
+//         svdata.shipMstIds(414), // yamagumo
+//         svdata.shipMstIds(996), // nosaki
+//         svdata.shipMstIds(637), // daiyonngou
+//         svdata.shipMstIds(638), // daisanjyugou
+//         svdata.shipMstIds(898), // dainijyunigou
+//       ].flat()
+//       if (! shipCount([msts[0]], shipIds)) {
+//         return false
+//       }
+
+//       if (shipCount(msts.slice(1), shipIds) > 0) {
+//         return true
+//       }
+//       return false
+//     }
+//   }
+// )
+
+// 965: 【拡張作戦】Xmas機動部隊、縦横無尽！
+// register(
+//   965,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [2, 5, 'S'],
+//       [3, 5, 'S'],
+//       [4, 5, 'S'],
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+
+//       if (deckShipCount(ship_ids) < 3) {
+//         return false
+//       }
+
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const shipIds = [
+//         svdata.shipMstIds(1055), // Béarn
+//         svdata.shipMstIds(931), // Ranger
+//         svdata.shipMstIds(925), // Langley
+//         svdata.shipMstIds(110), // syokaku
+//         svdata.shipMstIds(111), // zuikaku
+//         svdata.shipMstIds(491), // Commandant Teste
+//         svdata.shipMstIds(562), // Johnston
+//       ].flat()
+
+//       if (! shipCount([msts[0]], shipIds)) {
+//         return false
+//       }
+
+//       if (shipCount(msts.slice(1), shipIds) > 1) {
+//         return true
+//       }
+//       return false
+//     }
+//   }
+// )
 
 // 966: 南西海域「基地航空隊」開設！
 register(
@@ -15079,76 +15117,76 @@ register(
 )
 
 // 971: 【13周年記念任務】艦隊13周年、抜錨せよ！
-register(
-  971,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [1, 2, 'S'],
-      [1, 3, 'S'],
-      [1, 4, 'S'],
-      [1, 5, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const flagOk = shipTypeCount([msts[0]], [ApiShipType.sensuibokan, ApiShipType.keijyun]) > 0
-      if (!flagOk) return false
+// register(
+//   971,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [1, 2, 'S'],
+//       [1, 3, 'S'],
+//       [1, 4, 'S'],
+//       [1, 5, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const flagOk = shipTypeCount([msts[0]], [ApiShipType.sensuibokan, ApiShipType.keijyun]) > 0
+//       if (!flagOk) return false
 
-      const flag2Ok = shipTypeCount(msts.slice(1), [
-        ApiShipType.kutikukan, ApiShipType.sensui_kuubo, ApiShipType.sensuikan]) >= 2
-      if (!flag2Ok) return false
+//       const flag2Ok = shipTypeCount(msts.slice(1), [
+//         ApiShipType.kutikukan, ApiShipType.sensui_kuubo, ApiShipType.sensuikan]) >= 2
+//       if (!flag2Ok) return false
 
-      return shipTypeCount(msts.slice(1), [ApiShipType.sensuibokan, ApiShipType.keijyun]) > 0;
-    }
-  }
-)
+//       return shipTypeCount(msts.slice(1), [ApiShipType.sensuibokan, ApiShipType.keijyun]) > 0;
+//     }
+//   }
+// )
 
 // 972: 【13周年記念任務】一航戦、揺るぎません！
-register(
-  972,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [2, 3, 'S'],
-      [2, 4, 'S'],
-      [5, 2, 'S'],
-      [5, 4, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      if (deckShipCount(ship_ids) < 2) {
-        return false
-      }
+// register(
+//   972,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [2, 3, 'S'],
+//       [2, 4, 'S'],
+//       [5, 2, 'S'],
+//       [5, 4, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       if (deckShipCount(ship_ids) < 2) {
+//         return false
+//       }
 
-      const msts = toShipMsts(svdata, ship_ids)
-      const shipIds1 = [
-        svdata.shipMstIds(83), // akagi
-        svdata.shipMstIds(84), // kaga
-      ].flat()
-      const shipIds2 = [
-        svdata.shipMstIds(110), // syoukaku
-        svdata.shipMstIds(111), // zuikaku
-      ].flat()
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const shipIds1 = [
+//         svdata.shipMstIds(83), // akagi
+//         svdata.shipMstIds(84), // kaga
+//       ].flat()
+//       const shipIds2 = [
+//         svdata.shipMstIds(110), // syoukaku
+//         svdata.shipMstIds(111), // zuikaku
+//       ].flat()
 
-      if (shipCount([msts[0], msts[1]], shipIds1) === 2) {
-        return true
-      }
-      if (shipCount([msts[0], msts[1]], shipIds2) === 2) {
-        return true
-      }
-      return false
-    }
-  }
-)
+//       if (shipCount([msts[0], msts[1]], shipIds1) === 2) {
+//         return true
+//       }
+//       if (shipCount([msts[0], msts[1]], shipIds2) === 2) {
+//         return true
+//       }
+//       return false
+//     }
+//   }
+// )
 
 // 973: 日英米合同水上艦隊、抜錨せよ！
 register(
@@ -15297,30 +15335,30 @@ register(
 )
 
 // 979:【13周年記念任務:拡張作戦】強行輸送作戦
-register(
-  979,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2]
-    static key = QuestKey.yearly
-    static maps: QuestMapOrCell[] = [
-      [1, 3, 'A'],
-      [1, 4, 'A'],
-      [1, 6, ''],
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      if (deckShipCount(ship_ids) < 3) {
-        return false
-      }
+// register(
+//   979,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2]
+//     static key = QuestKey.yearly
+//     static maps: QuestMapOrCell[] = [
+//       [1, 3, 'A'],
+//       [1, 4, 'A'],
+//       [1, 6, ''],
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       if (deckShipCount(ship_ids) < 3) {
+//         return false
+//       }
 
-      const msts = toShipMsts(svdata, ship_ids.slice(0, 3))
-      return shipTypeCount(msts, [ApiShipType.kaiboukan]) === 3
-    }
-  }
-)
+//       const msts = toShipMsts(svdata, ship_ids.slice(0, 3))
+//       return shipTypeCount(msts, [ApiShipType.kaiboukan]) === 3
+//     }
+//   }
+// )
 
 // 980: 抜錨！精強「第十五駆逐隊」
 register(
@@ -15538,26 +15576,26 @@ register(
 // )
 
 // 988:【Xmas限定任務】聖夜の哨戒線
-register(
-  988,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMap[] = [
-      [1, 2, 'S'],
-      [1, 3, 'S'],
-      [1, 5, 'S'],
-      [2, 1, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      return !!shipTypeCount(toShipMsts(svdata, [ship_ids[0]]), [ApiShipType.keijyun])
-    }
-  }
-)
+// register(
+//   988,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMap[] = [
+//       [1, 2, 'S'],
+//       [1, 3, 'S'],
+//       [1, 5, 'S'],
+//       [2, 1, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       return !!shipTypeCount(toShipMsts(svdata, [ship_ids[0]]), [ApiShipType.keijyun])
+//     }
+//   }
+// )
 
 // 989: 機動部隊旗艦「鳳翔改二」、前線に出撃せよ！
 register(
@@ -15584,66 +15622,66 @@ register(
 )
 
 // 990: 【年末年始】大掃除後の見廻り！警戒を厳に！
-register(
-  990,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1, 1]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [1, 4, 'A'],
-      [2, 2, 'A'],
-      [2, 3, 'A'],
-      [3, 2, 'A'],
-      [4, 1, 'A']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const ids = [
-        svdata.shipMstIds(15),
-        svdata.shipMstIds(540),
-        svdata.shipMstIds(132),
-        svdata.shipMstIds(453),
-        svdata.shipMstIds(891)
-      ].flat()
-      if (!shipCount([msts[0]], ids)) return false
-      return shipCount(msts, ids) >= 2
-    }
-  }
-)
+// register(
+//   990,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1, 1]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [1, 4, 'A'],
+//       [2, 2, 'A'],
+//       [2, 3, 'A'],
+//       [3, 2, 'A'],
+//       [4, 1, 'A']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const ids = [
+//         svdata.shipMstIds(15),
+//         svdata.shipMstIds(540),
+//         svdata.shipMstIds(132),
+//         svdata.shipMstIds(453),
+//         svdata.shipMstIds(891)
+//       ].flat()
+//       if (!shipCount([msts[0]], ids)) return false
+//       return shipCount(msts, ids) >= 2
+//     }
+//   }
+// )
 
 // 991: 【早春限定任務】海上遊撃戦、展開せよ
-register(
-  991,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMapOrCell[] = [
-      QuestMapCell_7_2_2('S'),
-      QuestMapCell_7_3_2('S'),
-      [7, 4, 'S'],
-      [5, 5, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      if (shipTypeCount(msts, [ApiShipType.kutikukan]) < 1) return false
-      if (!shipTypeCount([msts[0]], [ApiShipType.keijyun])) return false
-      if (
-        !shipTypeCount(msts, [ApiShipType.koujyun]) &&
-        !shipCategoryCount(msts, [ApiShipCategory.gotland])
-      )
-        return false
-      return true
-    }
-  }
-)
+// register(
+//   991,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMapOrCell[] = [
+//       QuestMapCell_7_2_2('S'),
+//       QuestMapCell_7_3_2('S'),
+//       [7, 4, 'S'],
+//       [5, 5, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       if (shipTypeCount(msts, [ApiShipType.kutikukan]) < 1) return false
+//       if (!shipTypeCount([msts[0]], [ApiShipType.keijyun])) return false
+//       if (
+//         !shipTypeCount(msts, [ApiShipType.koujyun]) &&
+//         !shipCategoryCount(msts, [ApiShipCategory.gotland])
+//       )
+//         return false
+//       return true
+//     }
+//   }
+// )
 
 // 992: 「十六駆」出撃！鎮守府海域の安全を確保せよ！
 register(
@@ -16042,46 +16080,46 @@ register(
 )
 
 // 1009: 【13周年記念任務:拡張作戦】艦隊、南方へ！
-register(
-  1009,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1, 1]
-    static key = QuestKey.yearly
-    static maps: QuestMap[] = [
-      [5, 1, 'A'],
-      [5, 2, 'A'],
-      [5, 3, 'A'],
-      [5, 4, 'A'],
-      [5, 5, 'A']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      if (deckShipCount(ship_ids) < 2) {
-        return false
-      }
+// register(
+//   1009,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1, 1]
+//     static key = QuestKey.yearly
+//     static maps: QuestMap[] = [
+//       [5, 1, 'A'],
+//       [5, 2, 'A'],
+//       [5, 3, 'A'],
+//       [5, 4, 'A'],
+//       [5, 5, 'A']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       if (deckShipCount(ship_ids) < 2) {
+//         return false
+//       }
 
-      const msts = toShipMsts(svdata, ship_ids)
-      const ids = [
-        svdata.shipMstIds(131), // yamato
-        svdata.shipMstIds(110), // syoukaku
-        svdata.shipMstIds(142), // kinugasa kaini
-        svdata.shipMstIds(574), // Gotland
-        svdata.shipMstIds(9),   // fubuki
-        svdata.shipMstIds(991), // sugi
-        svdata.shipMstIds(962), // Mogador
-        svdata.shipMstIds(562), // Johnston
-        svdata.shipMstIds(628), // Fletcher改
-        svdata.shipMstIds(973), // Thonburi
-        svdata.shipMstIds(634), // jingei
-      ].flat()
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const ids = [
+//         svdata.shipMstIds(131), // yamato
+//         svdata.shipMstIds(110), // syoukaku
+//         svdata.shipMstIds(142), // kinugasa kaini
+//         svdata.shipMstIds(574), // Gotland
+//         svdata.shipMstIds(9),   // fubuki
+//         svdata.shipMstIds(991), // sugi
+//         svdata.shipMstIds(962), // Mogador
+//         svdata.shipMstIds(562), // Johnston
+//         svdata.shipMstIds(628), // Fletcher改
+//         svdata.shipMstIds(973), // Thonburi
+//         svdata.shipMstIds(634), // jingei
+//       ].flat()
 
-      return shipCount([msts[0], msts[1]], ids) === 2
-    }
-  }
-)
+//       return shipCount([msts[0], msts[1]], ids) === 2
+//     }
+//   }
+// )
 
 // 1010: 防空駆逐艦「秋月改二」、推参します！
 register(
@@ -16498,36 +16536,36 @@ register(
 )
 
 // 1024:【年末年始】出撃！海防戦艦、海上戦闘哨戒！
-register(
-  1024,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMapOrCell[] = [
-      [1, 3, 'S'],
-      [1, 4, 'S'],
-      [2, 1, 'S'],
-      [3, 1, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const ids = [
-        svdata.shipMstIds(973), // Thonburi
-      ].flat()
-      if(shipCount([msts[0]], ids)) {
-        return true
-      }
-      if (!shipCategoryCount([msts[0]], [ApiShipCategory.norge])) {
-        return false
-      }
-      return shipCategoryCount(msts, [ApiShipCategory.norge]) >= 2
-    }
-  }
-)
+// register(
+//   1024,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMapOrCell[] = [
+//       [1, 3, 'S'],
+//       [1, 4, 'S'],
+//       [2, 1, 'S'],
+//       [3, 1, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const ids = [
+//         svdata.shipMstIds(973), // Thonburi
+//       ].flat()
+//       if(shipCount([msts[0]], ids)) {
+//         return true
+//       }
+//       if (!shipCategoryCount([msts[0]], [ApiShipCategory.norge])) {
+//         return false
+//       }
+//       return shipCategoryCount(msts, [ApiShipCategory.norge]) >= 2
+//     }
+//   }
+// )
 
 // 1025: 精鋭十一駆「白雪改二」、抜錨します！
 register(
@@ -16625,30 +16663,30 @@ register(
 )
 
 // 1028: 【WD限定任務】軽空母、出撃！2026
-register(
-  1028,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1]
-    static key = QuestKey.yearly
-    static maps: QuestMapOrCell[] = [
-      [1, 3, 'A'],
-      [2, 1, 'A'],
-      [2, 2, 'A'],
-      [3, 1, 'A']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      if (shipCount([msts[0]], svdata.shipMstIds(925))) {
-        return true
-      }
-      return shipTypeCount(msts, [ApiShipType.kei_kuubo]) >= 2
-    }
-  }
-)
+// register(
+//   1028,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1]
+//     static key = QuestKey.yearly
+//     static maps: QuestMapOrCell[] = [
+//       [1, 3, 'A'],
+//       [2, 1, 'A'],
+//       [2, 2, 'A'],
+//       [3, 1, 'A']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       if (shipCount([msts[0]], svdata.shipMstIds(925))) {
+//         return true
+//       }
+//       return shipTypeCount(msts, [ApiShipType.kei_kuubo]) >= 2
+//     }
+//   }
+// )
 
 // 1029: 三十二駆「浜波改二」抜錨！敵中を突破せよ！
 register(
@@ -16710,72 +16748,72 @@ register(
 // )
 
 // 1031: 【初夏限定任務】北方海域 戦闘哨戒作戦2026
-register(
-  1031,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2]
-    static key = QuestKey.infer
-    static maps: QuestMapOrCell[] = [
-      [3, 1, 'S'],
-      [3, 2, 'S'],
-      [3, 5, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const ids = [
-        svdata.shipMstIds(79), // haruna
-        svdata.shipMstIds(544), // Gambier Bay
-        svdata.shipMstIds(923), // Tuscaloosa
-        svdata.shipMstIds(115), // yubari
-        svdata.shipMstIds(24), // ooi
-        svdata.shipMstIds(528), // hayanami
-        svdata.shipMstIds(484), // hamanami
-        svdata.shipMstIds(631), // usugumo
-        svdata.shipMstIds(93), // oboro
-        svdata.shipMstIds(973), // Thonburi
-        svdata.shipMstIds(645), // souya
-      ].flat()
-      if (!shipCount([msts[0]], ids)) {
-        return false
-      }
-      return shipCount(msts.slice(1), ids) >= 2
-    }
-  }
-)
+// register(
+//   1031,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2]
+//     static key = QuestKey.infer
+//     static maps: QuestMapOrCell[] = [
+//       [3, 1, 'S'],
+//       [3, 2, 'S'],
+//       [3, 5, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const ids = [
+//         svdata.shipMstIds(79), // haruna
+//         svdata.shipMstIds(544), // Gambier Bay
+//         svdata.shipMstIds(923), // Tuscaloosa
+//         svdata.shipMstIds(115), // yubari
+//         svdata.shipMstIds(24), // ooi
+//         svdata.shipMstIds(528), // hayanami
+//         svdata.shipMstIds(484), // hamanami
+//         svdata.shipMstIds(631), // usugumo
+//         svdata.shipMstIds(93), // oboro
+//         svdata.shipMstIds(973), // Thonburi
+//         svdata.shipMstIds(645), // souya
+//       ].flat()
+//       if (!shipCount([msts[0]], ids)) {
+//         return false
+//       }
+//       return shipCount(msts.slice(1), ids) >= 2
+//     }
+//   }
+// )
 
 // 1032:【初夏限定任務】水上打撃部隊 作戦運用2026
-register(
-  1032,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2, 2]
-    static key = QuestKey.yearly
-    static maps: QuestMapOrCell[] = [
-      [1, 4, 'S'],
-      [2, 5, 'S'],
-      [3, 5, 'S'],
-      [4, 5, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const max_lv = 88
-      if (shipTypeCount(msts, ApiShipTypeSenkanClasses, max_lv) < 2) {
-        return false
-      }
-      if (shipTypeCount(msts, [ApiShipType.keijyun], max_lv) < 1) {
-        return false
-      }
-      return shipTypeCount(msts, [ApiShipType.kutikukan], max_lv) >= 2
-    }
-  }
-)
+// register(
+//   1032,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2, 2]
+//     static key = QuestKey.yearly
+//     static maps: QuestMapOrCell[] = [
+//       [1, 4, 'S'],
+//       [2, 5, 'S'],
+//       [3, 5, 'S'],
+//       [4, 5, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatMaps(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const max_lv = 88
+//       if (shipTypeCount(msts, ApiShipTypeSenkanClasses, max_lv) < 2) {
+//         return false
+//       }
+//       if (shipTypeCount(msts, [ApiShipType.keijyun], max_lv) < 1) {
+//         return false
+//       }
+//       return shipTypeCount(msts, [ApiShipType.kutikukan], max_lv) >= 2
+//     }
+//   }
+// )
 
 // 1033: 二等輸送艦の積極運用
 register(
@@ -16807,62 +16845,62 @@ register(
 )
 
 // 1034:【夏季限定任務】夏の日の「朝日」護衛
-register(
-  1034,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMapOrCell[] = [
-      [1, 2, 'S'],
-      [1, 3, 'S'],
-      [1, 4, 'S'],
-      [2, 1, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      if (!shipCount([ships[0]], svdata.shipMstIds(953))) return false
-      if (
-        shipTypeCount(ships, [ApiShipType.kutikukan]) < 3 &&
-        shipTypeCount(ships, [ApiShipType.kaiboukan]) < 1
-      )
-        return false
-      return true
-    }
-  }
-)
+// register(
+//   1034,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMapOrCell[] = [
+//       [1, 2, 'S'],
+//       [1, 3, 'S'],
+//       [1, 4, 'S'],
+//       [2, 1, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       if (!shipCount([ships[0]], svdata.shipMstIds(953))) return false
+//       if (
+//         shipTypeCount(ships, [ApiShipType.kutikukan]) < 3 &&
+//         shipTypeCount(ships, [ApiShipType.kaiboukan]) < 1
+//       )
+//         return false
+//       return true
+//     }
+//   }
+// )
 
-// 1035:【夏季限定任務】夏の日の「朝日」護衛
-register(
-  1035,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMapOrCell[] = [
-      [5, 1, 'S'],
-      [5, 3, 'S'],
-      [5, 4, 'S']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatOneByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const ships = toShipMsts(svdata, ship_ids)
-      const flagship_ids = [
-        svdata.shipMstIds(138), // nosiro
-        svdata.shipMstIds(597), // Atlanta
-        svdata.shipMstIds(942) // Richard P.Leary
-      ].flat()
+// 1035:【夏季限定任務】ソロモンの夏夜
+// register(
+//   1035,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMapOrCell[] = [
+//       [5, 1, 'S'],
+//       [5, 3, 'S'],
+//       [5, 4, 'S']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatOneByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const ships = toShipMsts(svdata, ship_ids)
+//       const flagship_ids = [
+//         svdata.shipMstIds(138), // nosiro
+//         svdata.shipMstIds(597), // Atlanta
+//         svdata.shipMstIds(942) // Richard P.Leary
+//       ].flat()
 
-      if (!shipCount([ships[0]], flagship_ids)) return false
-      return shipTypeCount(ships, [ApiShipType.kutikukan]) >= 3
-    }
-  }
-)
+//       if (!shipCount([ships[0]], flagship_ids)) return false
+//       return shipTypeCount(ships, [ApiShipType.kutikukan]) >= 3
+//     }
+//   }
+// )
 
 // 1036:輸送船団護衛部隊、出撃せよ！
 register(
@@ -16891,35 +16929,35 @@ register(
 )
 
 // 1037:【期間限定任務】秋の旗艦は……私ッ！
-register(
-  1037,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2, 2]
-    static key = QuestKey.infer
-    static maps: QuestMapOrCell[] = [
-      [1, 3, 'A'],
-      [1, 4, 'A'],
-      [1, 5, 'A'],
-      [2, 1, 'A']
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, [ship_ids[0]])
+// register(
+//   1037,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2, 2]
+//     static key = QuestKey.infer
+//     static maps: QuestMapOrCell[] = [
+//       [1, 3, 'A'],
+//       [1, 4, 'A'],
+//       [1, 5, 'A'],
+//       [2, 1, 'A']
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, [ship_ids[0]])
 
-      const flagship_ids = [
-        svdata.shipMstIds(132), // akigumo
-        svdata.shipMstIds(625), // akisimo
-        svdata.shipMstIds(421), // akizuki
-        svdata.shipMstIds(445) // akitusima
-      ].flat()
+//       const flagship_ids = [
+//         svdata.shipMstIds(132), // akigumo
+//         svdata.shipMstIds(625), // akisimo
+//         svdata.shipMstIds(421), // akizuki
+//         svdata.shipMstIds(445) // akitusima
+//       ].flat()
 
-      return !!shipCount([msts[0]], flagship_ids)
-    }
-  }
-)
+//       return !!shipCount([msts[0]], flagship_ids)
+//     }
+//   }
+// )
 
 // 期間限定任務定義。参考用にコメントで残す
 // 1039:【期間限定任務】Halloween海上護衛隊出撃！
@@ -17060,41 +17098,41 @@ register(
 )
 
 // 1043:【期間限定任務】春の旗艦は……私だからっ！
-register(
-  1043,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2, 2]
-    static key = QuestKey.infer
-    static maps: QuestMap[] = [
-      [1, 3, 'A'],
-      [1, 4, 'A'],
-      [1, 5, 'A'],
-      [2, 3, 'A'],
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const ids = [
-        svdata.shipMstIds(79), // haruna
-        svdata.shipMstIds(521), // taiyou
-        svdata.shipMstIds(405), // harusame
-        svdata.shipMstIds(473), // harukaze
-        svdata.shipMstIds(17), // kazerou
-        svdata.shipMstIds(181), // amarukaze
-        svdata.shipMstIds(93), // oboro
-        svdata.shipMstIds(15), // akebono
-        svdata.shipMstIds(653) // Scirocco
-      ].flat()
-      if (! shipCount([msts[0]], ids)) {
-        return false
-      }
-      return shipCount(msts.slice(1), ids) > 0
-    }
-  }
-)
+// register(
+//   1043,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2, 2]
+//     static key = QuestKey.infer
+//     static maps: QuestMap[] = [
+//       [1, 3, 'A'],
+//       [1, 4, 'A'],
+//       [1, 5, 'A'],
+//       [2, 3, 'A'],
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const ids = [
+//         svdata.shipMstIds(79), // haruna
+//         svdata.shipMstIds(521), // taiyou
+//         svdata.shipMstIds(405), // harusame
+//         svdata.shipMstIds(473), // harukaze
+//         svdata.shipMstIds(17), // kazerou
+//         svdata.shipMstIds(181), // amarukaze
+//         svdata.shipMstIds(93), // oboro
+//         svdata.shipMstIds(15), // akebono
+//         svdata.shipMstIds(653) // Scirocco
+//       ].flat()
+//       if (! shipCount([msts[0]], ids)) {
+//         return false
+//       }
+//       return shipCount(msts.slice(1), ids) > 0
+//     }
+//   }
+// )
 
 // 1044: 三十二駆「玉波改二」、出撃いたします。
 register(
@@ -17164,38 +17202,38 @@ register(
 )
 
 // 1046:【期間限定任務】提督、菖蒲の湯は如何ですか?
-register(
-  1046,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [2, 2, 2, 2]
-    static key = QuestKey.infer
-    static maps: QuestMapOrCell[] = [
-      [1, 2, 'A'],
-      [1, 3, 'A'],
-      [1, 4, 'A'],
-      [1, 5, 'A'],
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatByMap(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      const ids1 = [
-        svdata.shipMstIds(900), // yamasiomaru
-        svdata.shipMstIds(637), // dai4goukaiboukan
-        svdata.shipMstIds(638), // dai30goukaiboukan
-      ].flat()
-      if (! shipCount([msts[0]], ids1)) {
-        return false
-      }
-      if (!shipTypeCount(msts.slice(1), [ApiShipType.kutikukan])) {
-        return false
-      }
-      return shipTypeCount(msts.slice(1), [ApiShipType.kaiboukan]) >= 2
-    }
-  }
-)
+// register(
+//   1046,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [2, 2, 2, 2]
+//     static key = QuestKey.infer
+//     static maps: QuestMapOrCell[] = [
+//       [1, 2, 'A'],
+//       [1, 3, 'A'],
+//       [1, 4, 'A'],
+//       [1, 5, 'A'],
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatByMap(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       const ids1 = [
+//         svdata.shipMstIds(900), // yamasiomaru
+//         svdata.shipMstIds(637), // dai4goukaiboukan
+//         svdata.shipMstIds(638), // dai30goukaiboukan
+//       ].flat()
+//       if (! shipCount([msts[0]], ids1)) {
+//         return false
+//       }
+//       if (!shipTypeCount(msts.slice(1), [ApiShipType.kutikukan])) {
+//         return false
+//       }
+//       return shipTypeCount(msts.slice(1), [ApiShipType.kaiboukan]) >= 2
+//     }
+//   }
+// )
 
 // 1047:「涼波改二」ラバウルより抜錨せよ！
 register(
@@ -17236,58 +17274,58 @@ register(
 )
 
 // 1048:【期間限定任務】戦略兵站物資、緊急輸送！
-register(
-  1048,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMap[] = [
-      [1, 3, 'A'],
-      [1, 4, 'A'],
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      if (! shipTypeCount([msts[0]], [
-        ApiShipType.hokyuukan, 
-        ApiShipType.yourikukan,
-        ApiShipType.suibo,
-        ApiShipType.koukuu_senkan])) {
-        return false
-      }
-      return shipTypeCount(msts.slice(1), [ApiShipType.kaiboukan, ApiShipType.kutikukan]) >= 4
-    }
-  }
-)
+// register(
+//   1048,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMap[] = [
+//       [1, 3, 'A'],
+//       [1, 4, 'A'],
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatMaps(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       if (! shipTypeCount([msts[0]], [
+//         ApiShipType.hokyuukan, 
+//         ApiShipType.yourikukan,
+//         ApiShipType.suibo,
+//         ApiShipType.koukuu_senkan])) {
+//         return false
+//       }
+//       return shipTypeCount(msts.slice(1), [ApiShipType.kaiboukan, ApiShipType.kutikukan]) >= 4
+//     }
+//   }
+// )
 
 // 1049:【期間限定拡張作戦】戦略兵站物資、拡張輸送！
-register(
-  1049,
-  class {
-    static readonly questType = QuestType.battleMapDeck
-    static max = [1, 1]
-    static key = QuestKey.infer
-    static maps: QuestMapOrCell[] = [
-      [2, 3, 'A'],
-      QuestMapCell_7_5_2('A')
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormatMaps(quest, this.maps)
-    }
-    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
-      const msts = toShipMsts(svdata, ship_ids)
-      if (! shipTypeCount([msts[0]], [
-        ApiShipType.hokyuukan, 
-        ApiShipType.yourikukan])) {
-        return false
-      }
-      return shipTypeCount(msts.slice(1), [ApiShipType.kaiboukan, ApiShipType.kutikukan]) >= 3
-    }
-  }
-)
+// register(
+//   1049,
+//   class {
+//     static readonly questType = QuestType.battleMapDeck
+//     static max = [1, 1]
+//     static key = QuestKey.infer
+//     static maps: QuestMapOrCell[] = [
+//       [2, 3, 'A'],
+//       QuestMapCell_7_5_2('A')
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormatMaps(quest, this.maps)
+//     }
+//     static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+//       const msts = toShipMsts(svdata, ship_ids)
+//       if (! shipTypeCount([msts[0]], [
+//         ApiShipType.hokyuukan, 
+//         ApiShipType.yourikukan])) {
+//         return false
+//       }
+//       return shipTypeCount(msts.slice(1), [ApiShipType.kaiboukan, ApiShipType.kutikukan]) >= 3
+//     }
+//   }
+// )
 
 // 1050:「第九戦隊」抜錨！前線展開せよッ！
 register(
@@ -17433,6 +17471,50 @@ register(
       ].flat()
 
       return shipCount(msts, ids) >= 2
+    }
+  }
+)
+
+// 1054: 改装駆逐艦「時津風改二」、前線展開せよ！
+register(
+  1054,
+  class {
+    static readonly questType = QuestType.battleMapDeck
+    static max = [1, 1, 1, 1, 1]
+    static key = QuestKey.infer
+    static maps: QuestMapOrCell[] = [
+      [1, 4, 'S'],
+      [2, 5, 'S'],
+      [5, 3, 'S'],
+      [5, 4, 'S'],
+      [7, 4, 'S'],
+    ]
+
+    static formatter(quest: Quest): string {
+      return detailFormatMaps(quest, this.maps)
+    }
+
+    static isDeckMatch(svdata: SvData, ship_ids: number[]): boolean {
+
+      if (deckShipCount(ship_ids) < 2) {
+        return false
+      }
+
+      const msts = toShipMsts(svdata, ship_ids)
+
+      const flagshipIds = [
+        svdata.shipMstIds(980), // tokitukaze kaini
+      ].flat()
+      if(! shipCount([msts[0]], flagshipIds)) {
+        return false
+      }
+
+      const ids = [
+        svdata.shipMstIds(951), // 天津風改二
+        svdata.shipMstIds(656), // 雪風改二
+      ].flat()
+
+      return shipCount([msts[1]], ids) >= 1
     }
   }
 )
@@ -17818,45 +17900,45 @@ register(
 )
 
 // 1121:【年末年始】鎮守府大掃除！良いお年を！
-register(
-  1121,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [11, 11, 11]
-    static key = QuestKey.infer
-    static id_or_types = [
-      { type: SlotitemType.SmallMainGun },
-      { type: SlotitemType.MediumMainGun },
-      { type: SlotitemType.RecSeaplane }
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 小口径：', '中口径：', '水偵：'], quest)
-    }
-    static getCondition(_svdata: SvData): undefined {
-      return undefined
-    }
-  }
-)
+// register(
+//   1121,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [11, 11, 11]
+//     static key = QuestKey.infer
+//     static id_or_types = [
+//       { type: SlotitemType.SmallMainGun },
+//       { type: SlotitemType.MediumMainGun },
+//       { type: SlotitemType.RecSeaplane }
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 小口径：', '中口径：', '水偵：'], quest)
+//     }
+//     static getCondition(_svdata: SvData): undefined {
+//       return undefined
+//     }
+//   }
+// )
 
 // 1122: 【年末年始】試製 鎮守府年末改修ジャンボ
-register(
-  1122,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [9, 4]
-    static key = QuestKey.yearly
-    static id_or_types = [{ id: 23 }, { id: 24 }]
-    static getCondition(): DestroyItemCondition {
-      return {
-        flagship_slotitem_ids: [23],
-        flagship_slotitem_lvl: [2]
-      }
-    }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九九式艦爆：', '彗星：'], quest)
-    }
-  }
-)
+// register(
+//   1122,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [9, 4]
+//     static key = QuestKey.yearly
+//     static id_or_types = [{ id: 23 }, { id: 24 }]
+//     static getCondition(): DestroyItemCondition {
+//       return {
+//         flagship_slotitem_ids: [23],
+//         flagship_slotitem_lvl: [2]
+//       }
+//     }
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 九九式艦爆：', '彗星：'], quest)
+//     }
+//   }
+// )
 
 // 1123: 改良三座水上偵察機の増備
 register(
@@ -17880,67 +17962,67 @@ register(
 )
 
 // 1124: 【早春限定任務】夜間航空作戦能力の増強
-register(
-  1124,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [2]
-    static key = QuestKey.yearly
-    static id_or_types = [{ id: 16 }]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九七式艦攻：'], quest)
-    }
-    static getCondition(svdata: SvData): DestroyItemCondition {
-      return {
-        flagship_ids: svdata.shipMstIds(285),
-        flagship_slotitem_ids: [98],
-        flagship_slotitem_lvl: []
-      }
-    }
-  }
-)
+// register(
+//   1124,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [2]
+//     static key = QuestKey.yearly
+//     static id_or_types = [{ id: 16 }]
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 九七式艦攻：'], quest)
+//     }
+//     static getCondition(svdata: SvData): DestroyItemCondition {
+//       return {
+//         flagship_ids: svdata.shipMstIds(285),
+//         flagship_slotitem_ids: [98],
+//         flagship_slotitem_lvl: []
+//       }
+//     }
+//   }
+// )
 
 // 1125: 【早春限定任務】試製「夜間瑞雲」の開発
-register(
-  1125,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [3]
-    static key = QuestKey.yearly
-    static id_or_types = [{ id: 26 }]
-    static getCondition(svdata: SvData): DestroyItemCondition {
-      return {
-        flagship_ids: svdata.shipMstIds(501),
-        flagship_slotitem_ids: [322],
-        flagship_slotitem_lvl: [6]
-      }
-    }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 瑞雲：'], quest)
-    }
-  }
-)
+// register(
+//   1125,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [3]
+//     static key = QuestKey.yearly
+//     static id_or_types = [{ id: 26 }]
+//     static getCondition(svdata: SvData): DestroyItemCondition {
+//       return {
+//         flagship_ids: svdata.shipMstIds(501),
+//         flagship_slotitem_ids: [322],
+//         flagship_slotitem_lvl: [6]
+//       }
+//     }
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 瑞雲：'], quest)
+//     }
+//   }
+// )
 
 // 1126: 【13周年記念任務:拡張作戦】大規模工廠任務
-register(
-  1126,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [13, 13, 8]
-    static key = QuestKey.monthly
-    static id_or_types = [
-      { type: SlotitemType.MediumMainGun },
-      { type: SlotitemType.RecSeaplane },
-      { id: 7 },
-    ]
-    static getCondition(_svdata: SvData): undefined {
-      return undefined
-    }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 中口径：', '水偵：', '35.6cm：'], quest)
-    }
-  }
-)
+// register(
+//   1126,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [13, 13, 8]
+//     static key = QuestKey.monthly
+//     static id_or_types = [
+//       { type: SlotitemType.MediumMainGun },
+//       { type: SlotitemType.RecSeaplane },
+//       { id: 7 },
+//     ]
+//     static getCondition(_svdata: SvData): undefined {
+//       return undefined
+//     }
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 中口径：', '水偵：', '35.6cm：'], quest)
+//     }
+//   }
+// )
 
 // 1127: 艦載用「煙幕発生装置」の改良
 register(
@@ -18354,47 +18436,47 @@ register(
 )
 
 // 1146:【年末年始】拡張大掃除&特別資源輸出-I
-register(
-  1146,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [8, 8, 16]
-    static key = QuestKey.infer
-    static id_or_types = [
-      { type: SlotitemType.DiveBomber },
-      { type: SlotitemType.TorpedoBomber },
-      { type: SlotitemType.Torpedo },
+// register(
+//   1146,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [8, 8, 16]
+//     static key = QuestKey.infer
+//     static id_or_types = [
+//       { type: SlotitemType.DiveBomber },
+//       { type: SlotitemType.TorpedoBomber },
+//       { type: SlotitemType.Torpedo },
 
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 艦爆：', '艦攻：', '魚雷：'], quest)
-    }
-    static getCondition(_svdata: SvData): undefined {
-      return undefined
-    }
-  }
-)
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 艦爆：', '艦攻：', '魚雷：'], quest)
+//     }
+//     static getCondition(_svdata: SvData): undefined {
+//       return undefined
+//     }
+//   }
+// )
 
 // 1147:【年末年始】拡張大掃除&特別資源輸出-II
-register(
-  1147,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [8, 16, 20]
-    static key = QuestKey.infer
-    static id_or_types = [
-      { type: SlotitemType.LargeMainGun },
-      { type: SlotitemType.MediumMainGun },
-      { type: SlotitemType.RecSeaplane }
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 大口径：', '中口径：', '水偵：'], quest)
-    }
-    static getCondition(_svdata: SvData): undefined {
-      return undefined
-    }
-  }
-)
+// register(
+//   1147,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [8, 16, 20]
+//     static key = QuestKey.infer
+//     static id_or_types = [
+//       { type: SlotitemType.LargeMainGun },
+//       { type: SlotitemType.MediumMainGun },
+//       { type: SlotitemType.RecSeaplane }
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 大口径：', '中口径：', '水偵：'], quest)
+//     }
+//     static getCondition(_svdata: SvData): undefined {
+//       return undefined
+//     }
+//   }
+// )
 
 // 1148:【対空兵装の拡充】94式高射装置の増加配備
 register(
@@ -18440,31 +18522,31 @@ register(
 // )
 
 // 1150: 【初夏限定任務】海軍工廠の整理再編2026
-register(
-  1150,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [20, 20, 10, 10]
-    static key = QuestKey.infer
-    static id_or_types = [
-      { type: SlotitemType.MediumMainGun },
-      { type: SlotitemType.LargeMainGun },
-      { type: SlotitemType.SecondaryGun },
-      {
-        id_with_alv: {
-          id: 25,
-          alv: 7
-        }
-      }
-    ]
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 中：', '大：', '副砲：', '零式水偵[熟練max]：'], quest)
-    }
-    static getCondition(_svdata: SvData): undefined {
-      return undefined
-    }
-  }
-)
+// register(
+//   1150,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [20, 20, 10, 10]
+//     static key = QuestKey.infer
+//     static id_or_types = [
+//       { type: SlotitemType.MediumMainGun },
+//       { type: SlotitemType.LargeMainGun },
+//       { type: SlotitemType.SecondaryGun },
+//       {
+//         id_with_alv: {
+//           id: 25,
+//           alv: 7
+//         }
+//       }
+//     ]
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 中：', '大：', '副砲：', '零式水偵[熟練max]：'], quest)
+//     }
+//     static getCondition(_svdata: SvData): undefined {
+//       return undefined
+//     }
+//   }
+// )
 
 // 1151: 陸軍戦闘機及び海外戦闘機の増備
 register(
@@ -18873,90 +18955,90 @@ register(
 )
 
 // 1168:【期間限定任務・拡張任務】端午の節句工廠【I】
-register(
-  1168,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [3]
-    static key = QuestKey.infer
-    static id_or_types = [
-      {
-        id_with_alv: {
-          id: 19,
-          alv: 7
-        }
-      }
-    ];
-    static getCondition(svdata: SvData): DestroyItemCondition {
-      let deck_checked = false;
-      const deck = svdata.deckPort(ApiDeckPortId.deck1st);
-      const ids = [
-        svdata.shipMstIds(717), // yamasiomaru kai
-        svdata.shipMstIds(637), // dai4goukaiboukan
-        svdata.shipMstIds(638), // dai30goukaiboukan
-      ].flat()
-      if (deck) {
-        if (deckShipCount(deck.api_ship) >= 2) {
-          const msts = toShipMsts(svdata, deck.api_ship)
-          deck_checked = !!shipCount([msts[1]], ids)
-        }
-      }
+// register(
+//   1168,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [3]
+//     static key = QuestKey.infer
+//     static id_or_types = [
+//       {
+//         id_with_alv: {
+//           id: 19,
+//           alv: 7
+//         }
+//       }
+//     ];
+//     static getCondition(svdata: SvData): DestroyItemCondition {
+//       let deck_checked = false;
+//       const deck = svdata.deckPort(ApiDeckPortId.deck1st);
+//       const ids = [
+//         svdata.shipMstIds(717), // yamasiomaru kai
+//         svdata.shipMstIds(637), // dai4goukaiboukan
+//         svdata.shipMstIds(638), // dai30goukaiboukan
+//       ].flat()
+//       if (deck) {
+//         if (deckShipCount(deck.api_ship) >= 2) {
+//           const msts = toShipMsts(svdata, deck.api_ship)
+//           deck_checked = !!shipCount([msts[1]], ids)
+//         }
+//       }
 
-      return {
-        flagship_ids: ids,
-        flagship_slotitem_ids: [],
-        flagship_slotitem_lvl: [],
-        deck_checked
-      }
-    }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九六式艦戦[熟練度max]：'], quest)
-    }
-  }
-)
+//       return {
+//         flagship_ids: ids,
+//         flagship_slotitem_ids: [],
+//         flagship_slotitem_lvl: [],
+//         deck_checked
+//       }
+//     }
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 九六式艦戦[熟練度max]：'], quest)
+//     }
+//   }
+// )
 
 // 1169:【期間限定任務・拡張任務】端午の節句工廠【II】
-register(
-  1169,
-  class {
-    static readonly questType = QuestType.destroyItemIdOrType
-    static max = [5]
-    static key = QuestKey.infer
-    static id_or_types = [
-      {
-        id_with_alv: {
-          id: 16,
-          alv: 7
-        }
-      }
-    ];
-    static getCondition(svdata: SvData): DestroyItemCondition {
-      let deck_checked = false;
-      const deck = svdata.deckPort(ApiDeckPortId.deck1st);
-      const ids = [
-        svdata.shipMstIds(717), // yamasiomaru kai
-        svdata.shipMstIds(637), // dai4goukaiboukan
-        svdata.shipMstIds(638), // dai30goukaiboukan
-      ].flat()
-      if (deck) {
-        if (deckShipCount(deck.api_ship) >= 2) {
-          const msts = toShipMsts(svdata, deck.api_ship)
-          deck_checked = !!shipCount([msts[1]], ids)
-        }
-      }
+// register(
+//   1169,
+//   class {
+//     static readonly questType = QuestType.destroyItemIdOrType
+//     static max = [5]
+//     static key = QuestKey.infer
+//     static id_or_types = [
+//       {
+//         id_with_alv: {
+//           id: 16,
+//           alv: 7
+//         }
+//       }
+//     ];
+//     static getCondition(svdata: SvData): DestroyItemCondition {
+//       let deck_checked = false;
+//       const deck = svdata.deckPort(ApiDeckPortId.deck1st);
+//       const ids = [
+//         svdata.shipMstIds(717), // yamasiomaru kai
+//         svdata.shipMstIds(637), // dai4goukaiboukan
+//         svdata.shipMstIds(638), // dai30goukaiboukan
+//       ].flat()
+//       if (deck) {
+//         if (deckShipCount(deck.api_ship) >= 2) {
+//           const msts = toShipMsts(svdata, deck.api_ship)
+//           deck_checked = !!shipCount([msts[1]], ids)
+//         }
+//       }
 
-      return {
-        flagship_ids: ids,
-        flagship_slotitem_ids: [],
-        flagship_slotitem_lvl: [],
-        deck_checked
-      }
-    }
-    static formatter(quest: Quest): string {
-      return detailFormat(['破棄 九七式艦攻[熟練度max]：'], quest)
-    }
-  }
-)
+//       return {
+//         flagship_ids: ids,
+//         flagship_slotitem_ids: [],
+//         flagship_slotitem_lvl: [],
+//         deck_checked
+//       }
+//     }
+//     static formatter(quest: Quest): string {
+//       return detailFormat(['破棄 九七式艦攻[熟練度max]：'], quest)
+//     }
+//   }
+// )
 
 // 1170: 既存装備活用による対空兵装の開発
 register(
