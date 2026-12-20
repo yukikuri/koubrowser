@@ -450,12 +450,15 @@ function onPort(): void {
     clearNosakiTimer()
     startNosakiTimer()
   }
+
+  //
+  mapPushCell(MapPushCellPhase.port)
 }
 
 function onMapStart(): void {
   replaceArray(mapcell_labels, [])
   taiha_singeki.value = checkTaihaSingeki(kcs_stuff.TaihaCheckPhase.afterMapNext)
-  mapPushCell()
+  mapPushCell(MapPushCellPhase.normal)
 }
 
 function onMapNext(): void {
@@ -465,7 +468,7 @@ function onMapNext(): void {
   deck_formation.value = null
   enemy_formation.value = null
   tactics.value = null
-  mapPushCell()
+  mapPushCell(MapPushCellPhase.normal)
 }
 
 function onApiBattleStart(arg: ApiBattleStartType): void {
@@ -480,7 +483,13 @@ function onApiBattleStart(arg: ApiBattleStartType): void {
   }
 }
 
-function mapPushCell(): void {
+const MapPushCellPhase = {
+  normal: 0,
+  port: 1,
+} as const
+type MapPushCellPhaseType = typeof MapPushCellPhase[keyof typeof MapPushCellPhase]
+
+function mapPushCell(phase: MapPushCellPhaseType): void {
   const mapinfo = svdata.mstBattleMapInfo
   if (mapinfo) {
     const api_map = svdata.lastMap
@@ -496,14 +505,23 @@ function mapPushCell(): void {
       //   mapcell_labels: [...toRaw(mapcell_labels)], 
       //   'mapCount': battleMap.length})
 
-      if (battle_result && mapcell_labels.length > 0 && battleMap.length > 0) {
-        const last_index = mapcell_labels.length - 1
-        const lastMap = battleMap[last_index]
-        if (! KcsUtil.isNobattleCellValue(lastMap.api_event_kind, lastMap.api_event_id)) {
-          const txt = mapcell_labels[last_index]
-          mapcell_labels[last_index] = txt + '(' + (battle_result.result?.api_win_rank ?? '?') + ')'
+      const appendRankText = (): void => {
+        if (battle_result && mapcell_labels.length > 0 && battleMap.length > 0) {
+          const last_index = mapcell_labels.length - 1
+          const lastMap = battleMap[last_index]
+          if (! KcsUtil.isNobattleCellValue(lastMap.api_event_kind, lastMap.api_event_id)) {
+            const txt = mapcell_labels[last_index]
+            mapcell_labels[last_index] = txt + '(' + (battle_result.result?.api_win_rank ?? '?') + ')'
+          }
         }
       }
+
+      if (phase === MapPushCellPhase.port) {
+        appendRankText()
+        return
+      }
+
+      appendRankText()
 
       // set map label
       if (ApiEventId.eoMaterialGet === api_map.api_event_id) {
