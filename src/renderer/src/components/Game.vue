@@ -292,7 +292,7 @@ function loadCommit(event: LoadCommitEvent): void {
   if (
     isStage(StageType.GameStartLoading) &&
     !event.isMainFrame &&
-    isOrigin(event.url, 'https://osapi.dmm.com')
+    isOrigin(event.url, 'https://osapi.games.dmm.com')
   ) {
     debug('loadCommit: game start loading detected', event.url)
     insertModCss()
