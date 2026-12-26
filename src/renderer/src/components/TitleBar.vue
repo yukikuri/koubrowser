@@ -182,9 +182,10 @@ watch(
 /////////////////////////////////////////////////////////////////////////////////////
 // 
 let cb_port: number = 0
-let cb_map_start = 0
+let cb_map_start: number = 0
 let cb_map_next: number = 0
-let cb_battle_start = 0
+let cb_battle_start: number = 0
+let last_battle_rank_pushed: boolean = false
 const taiha_singeki = ref(false)
 const mapcell_labels = reactive<string[]>([])
 const inBattle = ref<boolean>(false)
@@ -458,6 +459,7 @@ function onPort(): void {
 function onMapStart(): void {
   replaceArray(mapcell_labels, [])
   taiha_singeki.value = checkTaihaSingeki(kcs_stuff.TaihaCheckPhase.afterMapNext)
+  last_battle_rank_pushed = false
   mapPushCell(MapPushCellPhase.normal)
 }
 
@@ -517,7 +519,10 @@ function mapPushCell(phase: MapPushCellPhaseType): void {
       }
 
       if (phase === MapPushCellPhase.port) {
-        appendRankText()
+        if (! last_battle_rank_pushed) {
+          last_battle_rank_pushed = true
+          appendRankText()
+        }
         return
       }
 
