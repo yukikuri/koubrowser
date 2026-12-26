@@ -1410,8 +1410,8 @@ const missionDetails: MissionDetail[] = [
     isCombat: false,
     requirements: {
       ship_count: 6,
-      flagship_lv: 30,
-      total_lv: 45,
+      flagship_lv: 50,
+      total_lv: 200,
       type_count: [
         {
           types: [
